@@ -37,7 +37,7 @@ const config: Config = {
   tagline:
     'Utilitários para manipulação de dados brasileiros, como CPF, CNPJ e outros',
   favicon: 'img/favicon.ico',
-  url: 'https://br-utils.vercel.app',
+  url: 'https://brutils.lacus.solutions',
   baseUrl: '/',
   staticDirectories: ['./public/'],
 

@@ -2,7 +2,7 @@
 
 This repository is the [Docusaurus](https://docusaurus.io/) site for the **BR Utils** initiative: format, generate, and validate Brazilian CPF and CNPJ identifiers across programming languages.
 
-Live site: <https://br-utils.vercel.app>
+Live site: <https://brutils.lacus.solutions>
 
 ## Setup
 
