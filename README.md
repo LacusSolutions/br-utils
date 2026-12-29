@@ -60,6 +60,10 @@ If a hook rejects your commit or push, fix the reported problem instead of bypas
 - Stats refresh on every build. Trigger a redeploy (or a scheduled deploy hook) to update them.
 - Keep `/` redirect logic and the canonical URL (`https://brutils.lacus.solutions`) intact.
 
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, Git hooks, validation, code style, and the pull request process.
+
 ## Agents
 
 AI agents should start with [`AGENTS.md`](AGENTS.md) for baseline rules and [`.agents/README.md`](.agents/README.md) for the catalog of task-specific context files (site architecture, docs authoring, components, design system, data & stats, CI). `.agents/` is the source of truth for task harnesses; `AGENTS.md` links to it.
