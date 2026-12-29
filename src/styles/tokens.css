@@ -1,0 +1,202 @@
+/*
+ * BR Utils Design System — "Verde-Amarelo"
+ * Primitives come straight from the Brazilian flag; semantic tokens map them per theme.
+ * Use semantic tokens (--br-*) in components; primitives only inside this file.
+ */
+:root {
+  /* ── Primitives: Verde (flag green #009C3B) */
+  --verde-50: #e7f8ee;
+  --verde-100: #c3edd4;
+  --verde-200: #8edcb0;
+  --verde-300: #4fc786;
+  --verde-400: #1fb565;
+  --verde-500: #009c3b;
+  --verde-600: #00802f;
+  --verde-700: #006326;
+  --verde-800: #04451d;
+  --verde-900: #032a13;
+  --verde-950: #01160a;
+
+  /* ── Primitives: Amarelo (flag yellow #FFDF00) */
+  --amarelo-50: #fffbe0;
+  --amarelo-100: #fff4b0;
+  --amarelo-200: #ffec70;
+  --amarelo-300: #ffe433;
+  --amarelo-400: #ffdf00;
+  --amarelo-500: #e6c400;
+  --amarelo-600: #b89a00;
+  --amarelo-700: #8a7300;
+  --amarelo-800: #5c4d00;
+
+  /* ── Primitives: Azul (flag blue #002776) */
+  --azul-50: #e8eeff;
+  --azul-100: #c5d3fb;
+  --azul-200: #93acf2;
+  --azul-300: #5c80e6;
+  --azul-400: #2f58cf;
+  --azul-500: #0c3aa8;
+  --azul-600: #002776;
+  --azul-700: #001d5a;
+  --azul-800: #00133d;
+  --azul-900: #000b24;
+
+  /* ── Primitives: neutrals (cool, slightly green-tinted) */
+  --cinza-0: #ffffff;
+  --cinza-50: #f5f8f6;
+  --cinza-100: #e9eeeb;
+  --cinza-200: #d3dbd6;
+  --cinza-300: #aab6af;
+  --cinza-400: #7c8a82;
+  --cinza-500: #56635c;
+  --cinza-600: #3a4540;
+  --cinza-700: #252e2a;
+  --cinza-800: #161d1a;
+  --cinza-900: #0c1210;
+  --cinza-950: #060a08;
+
+  /* ── Typography */
+  --br-font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --br-font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --br-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --br-text-xs: 0.75rem;
+  --br-text-sm: 0.875rem;
+  --br-text-md: 1rem;
+  --br-text-lg: 1.125rem;
+  --br-text-xl: 1.375rem;
+  --br-text-2xl: 1.75rem;
+  --br-text-3xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --br-text-display: clamp(2.6rem, 1.6rem + 4.6vw, 5.25rem);
+
+  /* ── Space, radius, motion */
+  --br-space-1: 0.25rem;
+  --br-space-2: 0.5rem;
+  --br-space-3: 0.75rem;
+  --br-space-4: 1rem;
+  --br-space-6: 1.5rem;
+  --br-space-8: 2rem;
+  --br-space-12: 3rem;
+  --br-space-16: 4rem;
+  --br-space-24: 6rem;
+  --br-radius-sm: 0.375rem;
+  --br-radius-md: 0.75rem;
+  --br-radius-lg: 1.25rem;
+  --br-radius-pill: 999px;
+  --br-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --br-duration: 240ms;
+
+  /* ── Signature gradients */
+  --br-gradient-flag: linear-gradient(120deg, var(--verde-500) 0%, var(--amarelo-400) 50%, var(--azul-500) 100%);
+  --br-gradient-text: linear-gradient(100deg, var(--verde-300) 0%, var(--amarelo-300) 55%, var(--azul-200) 100%);
+}
+
+/* ── Semantic tokens: dark (default) */
+:root,
+:root[data-theme='dark'] {
+  --br-bg: var(--cinza-950);
+  --br-bg-raised: var(--cinza-900);
+  --br-surface: color-mix(in oklab, var(--cinza-800) 70%, transparent);
+  --br-border: color-mix(in oklab, var(--verde-200) 14%, transparent);
+  --br-border-strong: color-mix(in oklab, var(--verde-200) 28%, transparent);
+  --br-text: var(--cinza-50);
+  --br-text-muted: var(--cinza-300);
+  --br-text-subtle: var(--cinza-400);
+  --br-primary: var(--verde-400);
+  --br-primary-strong: var(--verde-300);
+  --br-primary-contrast: var(--verde-950);
+  --br-highlight: var(--amarelo-400);
+  --br-highlight-contrast: var(--cinza-950);
+  --br-info: var(--azul-300);
+  --br-success: var(--verde-300);
+  --br-danger: #ff7a7a;
+  --br-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.8);
+  --br-glow: 0 0 0 1px var(--br-border), 0 10px 40px -10px color-mix(in oklab, var(--verde-500) 45%, transparent);
+}
+
+/* ── Semantic tokens: light */
+:root[data-theme='light'] {
+  --br-bg: var(--cinza-0);
+  --br-bg-raised: var(--cinza-50);
+  --br-surface: color-mix(in oklab, var(--cinza-0) 85%, transparent);
+  --br-border: color-mix(in oklab, var(--verde-900) 12%, transparent);
+  --br-border-strong: color-mix(in oklab, var(--verde-900) 24%, transparent);
+  --br-text: var(--cinza-900);
+  --br-text-muted: var(--cinza-600);
+  --br-text-subtle: var(--cinza-500);
+  --br-primary: var(--verde-600);
+  --br-primary-strong: var(--verde-700);
+  --br-primary-contrast: var(--cinza-0);
+  --br-highlight: var(--amarelo-400);
+  --br-highlight-contrast: var(--cinza-950);
+  --br-info: var(--azul-500);
+  --br-success: var(--verde-600);
+  --br-danger: #c62828;
+  --br-shadow: 0 1px 2px rgb(3 42 19 / 0.06), 0 16px 32px -20px rgb(3 42 19 / 0.25);
+  --br-glow: 0 0 0 1px var(--br-border), 0 12px 32px -14px color-mix(in oklab, var(--verde-600) 40%, transparent);
+  --br-gradient-text: linear-gradient(100deg, var(--verde-600) 0%, var(--amarelo-600) 55%, var(--azul-500) 100%);
+}
+
+/* ── Reusable primitives (opt-in classes) */
+.br-gradient-text {
+  background: var(--br-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.br-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--br-space-2);
+  padding: 0.8rem 1.35rem;
+  border-radius: var(--br-radius-pill);
+  font: 600 var(--br-text-md) / 1 var(--br-font-display);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--br-duration) var(--br-ease), box-shadow var(--br-duration) var(--br-ease),
+    background-color var(--br-duration) var(--br-ease);
+}
+.br-btn:hover { transform: translateY(-2px); }
+.br-btn:focus-visible { outline: 2px solid var(--br-highlight); outline-offset: 3px; }
+.br-btn--primary {
+  background: var(--br-highlight);
+  color: var(--br-highlight-contrast);
+  box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--amarelo-400) 70%, transparent);
+}
+.br-btn--ghost {
+  background: var(--br-surface);
+  color: var(--br-text);
+  border-color: var(--br-border-strong);
+  backdrop-filter: blur(8px);
+}
+.br-btn--ghost:hover { border-color: var(--br-primary); }
+
+.br-card {
+  background: var(--br-surface);
+  border: 1px solid var(--br-border);
+  border-radius: var(--br-radius-lg);
+  box-shadow: var(--br-shadow);
+  backdrop-filter: blur(10px);
+}
+
+.br-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--br-space-1);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--br-radius-pill);
+  font: 600 var(--br-text-xs) / 1.4 var(--br-font-mono);
+  letter-spacing: 0.02em;
+  border: 1px solid var(--br-border-strong);
+  color: var(--br-text-muted);
+}
+.br-chip--success { color: var(--br-success); border-color: color-mix(in oklab, var(--br-success) 45%, transparent); }
+.br-chip--highlight { color: var(--br-highlight-contrast); background: var(--br-highlight); border-color: transparent; }
+.br-chip--info { color: var(--br-info); border-color: color-mix(in oklab, var(--br-info) 45%, transparent); }
+
+.br-eyebrow {
+  font: 600 var(--br-text-xs) / 1 var(--br-font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--br-primary);
+}

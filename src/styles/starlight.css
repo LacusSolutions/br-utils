@@ -1,0 +1,93 @@
+/* Maps the BR Utils tokens onto Starlight's theme variables. */
+:root {
+  --sl-font: var(--br-font-body);
+  --sl-font-mono: var(--br-font-mono);
+  --sl-content-width: 48rem;
+  --sl-color-accent-low: var(--verde-900);
+  --sl-color-accent: var(--verde-400);
+  --sl-color-accent-high: var(--verde-100);
+  --sl-color-white: var(--cinza-0);
+  --sl-color-gray-1: var(--cinza-100);
+  --sl-color-gray-2: var(--cinza-200);
+  --sl-color-gray-3: var(--cinza-300);
+  --sl-color-gray-4: var(--cinza-400);
+  --sl-color-gray-5: var(--cinza-600);
+  --sl-color-gray-6: var(--cinza-800);
+  --sl-color-black: var(--cinza-950);
+  --sl-color-bg-nav: color-mix(in oklab, var(--cinza-950) 80%, transparent);
+  --sl-color-bg-sidebar: var(--cinza-950);
+  --sl-color-hairline-light: var(--br-border);
+  --sl-color-hairline: var(--br-border);
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: var(--verde-100);
+  --sl-color-accent: var(--verde-600);
+  --sl-color-accent-high: var(--verde-800);
+  --sl-color-white: var(--cinza-950);
+  --sl-color-gray-1: var(--cinza-800);
+  --sl-color-gray-2: var(--cinza-700);
+  --sl-color-gray-3: var(--cinza-600);
+  --sl-color-gray-4: var(--cinza-500);
+  --sl-color-gray-5: var(--cinza-300);
+  --sl-color-gray-6: var(--cinza-100);
+  --sl-color-gray-7: var(--cinza-50);
+  --sl-color-black: var(--cinza-0);
+  --sl-color-bg-nav: color-mix(in oklab, var(--cinza-0) 82%, transparent);
+  --sl-color-bg-sidebar: var(--cinza-50);
+}
+
+header.header {
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--br-border);
+}
+/* Thin flag stripe under the nav */
+header.header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: var(--br-gradient-flag);
+  opacity: 0.7;
+}
+
+h1, h2, h3, h4, .site-title {
+  font-family: var(--br-font-display);
+  letter-spacing: -0.02em;
+}
+.site-title { font-weight: 700; }
+
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--br-border);
+}
+
+.sl-markdown-content a:not(.br-btn, .card-link) {
+  text-decoration-color: color-mix(in oklab, var(--sl-color-accent) 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+}
+
+/* Sidebar active link: green pill with a yellow tick */
+.sidebar-content a[aria-current='page'] {
+  background: color-mix(in oklab, var(--sl-color-accent) 18%, transparent);
+  color: var(--sl-color-white);
+  box-shadow: inset 3px 0 0 var(--br-highlight);
+  font-weight: 600;
+}
+
+starlight-tabs [role='tab'][aria-selected='true'] {
+  border-color: var(--br-highlight);
+  color: var(--sl-color-white);
+}
+
+.sl-link-card, .card {
+  border-radius: var(--br-radius-md);
+}
+
+/* Language picker: don't truncate "Português" */
+starlight-lang-select { --sl-select-width: 7.5em; }
