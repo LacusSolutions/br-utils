@@ -3,7 +3,7 @@ import { defineConfig } from 'eslint/config';
 
 export default defineConfig([
   ...anyConfig.browser({
-    ignores: [...anyConfig.files.ignores, '**/.astro/**', '**/.docusaurus/**'],
+    ignores: [...anyConfig.files.ignores, '**/.astro/**'],
   }),
   {
     name: 'br-utils/ci-scripts',

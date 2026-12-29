@@ -53,7 +53,7 @@ The `test` job runs this before `sync`; keep it green and extending it when chan
 Mirrors `LacusSolutions/open-zap` (Semantic Release workflow/config) and `LacusSolutions/open-zap-js` (ESLint/Husky/commitlint):
 
 - `.releaserc` — semantic-release plugins: commit-analyzer (conventionalcommits + releaseRules), release-notes-generator, `@semantic-release/git` (`package.json` asset with `chore: deploy ... [skip ci]` message), `@semantic-release/github`.
-- `eslint.config.mjs` — `eslint-config-any` `browser` preset (adapted from `sharedNodeAndBrowser` for this frontend project), ignoring `.astro/` and `.docusaurus/`, plus the CI-scripts override.
+- `eslint.config.mjs` — `eslint-config-any` `browser` preset (adapted from `sharedNodeAndBrowser` for this frontend project), ignoring `.astro/`, plus the CI-scripts override.
 - `.lintstagedrc` — `eslint --fix` on staged `*.{js,cjs,mjs,ts,mts}`.
 - `.commitlintrc` — `@commitlint/config-conventional`.
 - `.husky/pre-commit` → `bun x lint-staged`; `.husky/commit-msg` → `bun x commitlint --edit $1`; `.husky/pre-push` → `bun run type-check` and `bun run build` (replaces the reference repo's `test` step, since this site has no unit test suite).

@@ -53,7 +53,7 @@ Astro + Starlight static site for the BR Utils documentation, deployed on Vercel
 
 ## Static assets
 
-- `public/` is served at root: `favicon.ico`, `img/` (covers, hero + `hero-2k.jpg`/`hero-4k.jpg` responsive variants, `logo-br-utils.svg`, `logo-lacus.svg`, language icons, `social-media.jpg`), `googleac9052d951903ca8.html` (Search Console verification), `.nojekyll`.
+- `public/` is served at root: `favicon.ico`, `img/` (covers used by external resources, hero + `hero-2k.jpg`/`hero-4k.jpg` responsive variants, `logo-br-utils.svg`, `logo-lacus.svg`, language icons, `social-media.jpg`), `googleac9052d951903ca8.html` (Search Console verification), `robots.txt`.
 - `src/assets/logo.svg` is imported by Starlight for the navbar logo (same artwork as `public/img/logo-br-utils.svg`, which serves as the SVG favicon).
 
 ## SEO, robots and AI discovery
