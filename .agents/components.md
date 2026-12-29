@@ -24,7 +24,7 @@ All UI is plain `.astro` components (no React/Vue/Svelte islands). Client intera
 | `src/components/docs/DesignTokens.astro`     | Live specimens (`show: 'colors' \| 'type' \| 'components'`) for the design system docs.                                                                                          |
 | `src/components/overrides/Head.astro`        | Wraps Starlight's `Head`, mounts `@vercel/analytics`, stores `br-utils:lang` in `localStorage` from `document.documentElement.lang`.                                             |
 | `src/components/overrides/Footer.astro`      | Wraps Starlight's `Footer`: custom columns (Docs, Community, …) and a same-page link to the other locale.                                                                        |
-| `src/components/overrides/Hero.astro`        | Intentionally empty — Home renders its own hero; frontmatter `hero` is silenced.                                                                                                 |
+| `src/components/overrides/Hero.astro`        | Renders Starlight's default `Hero` on non-home pages (404); returns nothing on the locale home pages, which draw their own hero.                                                 |
 
 ## Conventions
 

@@ -40,7 +40,7 @@ Before contributing, please:
 ### Prerequisites
 
 - **Bun 1.4+** — package management and scripts (`.bun-version` pins `1.4.x`).
-- **Node.js 26+** — required by the project (`engines.node >= 26.13`, `.nvmrc` pins `26`) and to run the Node scripts under `.github/scripts/`.
+- **Node.js 26.13+** — required by the project (`engines.node >= 26.13`, `.nvmrc` pins `26`) and to run the Node scripts under `.github/scripts/`.
 - **Git** — version control.
 
 The project is managed by **Bun**. Use `bun install` and `bun run <script>`; do not introduce `npm`, `pnpm`, or `yarn` lockfiles or scripts.
@@ -82,7 +82,7 @@ bun run release      # Run semantic-release (release.yml on main)
 
 Husky installs three Git hooks on `bun install`:
 
-- **pre-commit** — `lint-staged` runs `eslint --fix` on staged `*.{js,cjs,mjs,ts,mts}` files.
+- **pre-commit** — `lint-staged` runs `eslint --fix` on staged `*.{js,cjs,mjs,ts,mts,json,jsonc,md}` files.
 - **commit-msg** — `commitlint` validates the message against Conventional Commits (`.commitlintrc`).
 - **pre-push** — runs `bun run type-check` and `bun run build`.
 
@@ -208,7 +208,7 @@ git push origin feat/your-feature-name
 
 ## Validation
 
-There is no unit test suite for the site itself. A change is validated by:
+There is no unit test suite for the site itself. CI (`ci.yml`) runs the checks below on pushes and pull requests to `main`; a change is validated by:
 
 1. **Lint** — `bun run lint` (0 errors; warnings should not increase).
 2. **Types** — `bun run type-check` (`astro check`).

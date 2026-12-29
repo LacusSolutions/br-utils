@@ -6,7 +6,7 @@ Built with [Astro](https://astro.build) + [Starlight](https://starlight.astro.bu
 
 ## Setup
 
-Requires Node.js 26+ (see `.nvmrc`) and [Bun](https://bun.sh) 1.4+ (see `.bun-version`).
+Requires Node.js 26.13+ (see `.nvmrc`) and [Bun](https://bun.sh) 1.4+ (see `.bun-version`).
 
 ```sh
 bun install
@@ -23,7 +23,7 @@ bun run release   # Semantic Release (CI / maintainers only)
 
 Husky installs hooks on `bun install`:
 
-- **pre-commit** — `lint-staged` runs `eslint --fix` on staged `*.{js,cjs,mjs,ts,mts}` files.
+- **pre-commit** — `lint-staged` runs `eslint --fix` on staged `*.{js,cjs,mjs,ts,mts,json,jsonc,md}` files.
 - **commit-msg** — `commitlint` validates the message against Conventional Commits (`.commitlintrc`).
 - **pre-push** — runs `bun run type-check` and `bun run build`.
 
@@ -74,6 +74,7 @@ AI agents should start with [`AGENTS.md`](AGENTS.md) for baseline rules and [`.a
 
 | Workflow               | Trigger                         | What it does                                                                                                                                                                                      |
 | ---------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`               | Push/PR to `main` + manual      | Runs `bun run lint`, `bun run type-check`, `bun run build` and the project-dates Node tests.                                                                                                      |
 | `project-dates.yml`    | Daily cron (23:50 UTC) + manual | Reconciles Start/End dates on organization Project 1 from issue/PR timelines. Manual runs default to dry-run. Needs `PROJECTS_TOKEN`. See [`.github/PROJECT_DATES.md`](.github/PROJECT_DATES.md). |
 | `license-update.yml`   | Yearly (Jan 1) + manual         | Bumps the copyright year in every `LICENSE` file and opens a PR.                                                                                                                                  |
 | `pr-author-assign.yml` | PR opened/reopened/synchronized | Assigns the PR author.                                                                                                                                                                            |

@@ -54,7 +54,7 @@ All structured site content lives in `src/data/`. Components and docs read from 
   - RubyGems: `rubygems.org/api/v1/gems/<name>.json` (all-time total only; monthly is `null`)
   - GitHub: `api.github.com/repos/<owner>/<repo>` (stars)
 - `SiteStats`: `packages` (`LANGUAGES.length * PACKAGE_KEYS.length`), `monthlyDownloads`, `stars`, `languages[]` (`version`, `monthly`, `total`, `stars`), `fetchedAt`.
-- **Degradation rule**: any failed call returns `null` (404 short-circuits, other errors retry then `null`); the build must never fail because a registry is down. UI renders `—` for null.
+- **Degradation rule**: any failed call returns `null` (404 short-circuits, other errors retry then `null`); the build must never fail because a registry is down. Aggregates (`sum`) return `null` if any input is `null` rather than reporting a partial total; the headline monthly total sums npm, Packagist and PyPI (RubyGems exposes only all-time totals). UI renders `—` for null.
 - Numbers only refresh on rebuild — trigger a redeploy to update them. There is no test suite; sanity-check by running `bun run build` and checking the home page output (network access needed).
 
 ## Validation

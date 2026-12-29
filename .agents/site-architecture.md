@@ -46,27 +46,28 @@ Astro + Starlight static site for the BR Utils documentation, deployed on Vercel
 
 - `customCss`: `@fontsource-variable/inter`, `space-grotesk`, `jetbrains-mono`, then `./src/styles/tokens.css`, `./src/styles/starlight.css`.
 - `expressiveCode.themes`: `github-dark-default`, `github-light-default`.
-- Overrides: `Head` (analytics + locale memory), `Footer` (custom columns + mobile locale link), `Hero` (no-op).
+- Overrides: `Head` (analytics + locale memory), `Footer` (custom columns + mobile locale link), `Hero` (Starlight default on non-home pages, hidden on the locale home pages).
 - `favicon`: `/favicon.ico`; `head` adds the SVG icon `/img/logo-br-utils.svg`, `/llms.txt` alternate link, OG/Twitter image metadata (`social-media.jpg`, 1734×907 with alt), `author`, and `theme-color: #009c3b`.
 - `sidebar`: plain JS `group(label, pt, items)` helper adds `translations: { 'pt-BR': pt }`; groups are Start here, Languages, Playground, Concepts, Project. Items are doc slugs (e.g. `docs/installation`). Adding a page means adding its slug here.
 - `editLink.baseUrl` points to `github.com/LacusSolutions/br-utils/edit/main/` — keep the layout stable if files move (update this path when moving content).
 
 ## Static assets
 
-- `public/` is served at root: `favicon.ico`, `img/` (covers used by external resources, hero + `hero-2k.jpg`/`hero-4k.jpg` responsive variants, `logo-br-utils.svg`, `logo-lacus.svg`, language icons, `social-media.jpg`), `googleac9052d951903ca8.html` (Search Console verification), `robots.txt`.
+- `public/` is served at root: `favicon.ico` (multi-size 16/32/48/64), `img/` (covers used by external resources, hero + `hero-2k`/`hero-4k` responsive variants in JPEG and WebP, `logo-br-utils.svg`, `logo-lacus.svg`, language icons, `social-media.jpg`), `googleac9052d951903ca8.html` (Search Console verification), `robots.txt`.
 - `src/assets/logo.svg` is imported by Starlight for the navbar logo (same artwork as `public/img/logo-br-utils.svg`, which serves as the SVG favicon).
 
 ## SEO, robots and AI discovery
 
-- `src/components/overrides/Head.astro` emits the `robots` meta (`index, follow` with large image/snippet previews; `noindex, follow` on 404), site-wide `WebSite` + `Organization` JSON-LD, and a `TechArticle` JSON-LD block per docs page (headline, description, URL, locale, `dateModified`).
-- `src/pages/[lang]/index.astro` emits the home `SoftwareSourceCode` JSON-LD (repository, license, languages, publisher, image, `isPartOf`).
+- `src/components/overrides/Head.astro` emits the `robots` meta (`index, follow` with large image/snippet previews; `noindex, follow` on 404), site-wide `WebSite` + `Organization` JSON-LD (with `@context`, site-controlled `@id`s and `Article` JSON-LD per docs page with `datePublished`/`dateModified`). The locale-memory script is skipped on 404 so it cannot overwrite the saved language.
+- `src/pages/[lang]/index.astro` emits the home `SoftwareSourceCode` JSON-LD referencing the shared `#organization`/`#website` nodes.
+- `src/pages/index.astro` (`/`) is a `noindex, follow` language router with social metadata and no hreflang tags; the localized home pages carry the hreflang cluster (`x-default` → pt-BR).
 - Home page titles come from `homeStrings(lang).metaTitle` in `src/data/home.ts`; Starlight appends `| BR Utils`, so do not repeat the site name in `metaTitle`.
 - `public/robots.txt` allows all crawlers (including explicit AI crawler user-agents) and points to `https://brutils.lacus.solutions/sitemap-index.xml`.
-- `/llms.txt` and `/llms-full.txt` are generated at build time by `src/pages/llms.txt.ts` and `src/pages/llms-full.txt.ts` using `src/utils/llms.ts`. They read the `docs` collection, so new/edited pages and descriptions appear automatically; `llms-full.txt` contains the Markdown body of every page in both locales with absolute links.
-- Starlight generates the sitemap (`/sitemap-index.xml` → `/sitemap-0.xml`) automatically.
+- `/llms.txt` and `/llms-full.txt` are generated at build time by `src/pages/llms.txt.ts` and `src/pages/llms-full.txt.ts` using `src/utils/llms.ts`. They read the `docs` collection, so new/edited pages and descriptions appear automatically; `llms-full.txt` flattens MDX (code fences preserved, Starlight components converted, package tables/matrices generated from `src/data/site.ts`) and uses absolute links.
+- `@astrojs/sitemap` is configured explicitly in `astro.config.mjs`: it filters out `/` (noindex router) and maps `pt-br`/`en` alternates; output is `/sitemap-index.xml` → `/sitemap-0.xml`.
 
 ## Deployment
 
-- Vercel builds `bun run build` and serves `dist/`. `vercel.json` pins the Astro framework, Bun build/install commands, `dist` output directory, trailing slashes and legacy redirects.
+- Vercel builds `bun run build` and serves `dist/`. `vercel.json` pins the Astro framework, `bunVersion` `1.4.x`, Bun build/install commands, `dist` output directory, trailing slashes and legacy redirects (`/docs`, `/pt`, `/pt-BR`).
 - `@vercel/analytics` is mounted in `src/components/overrides/Head.astro` via its Astro component.
 - Build-time stats (`src/data/stats.ts`) call public registries/GitHub APIs; failures degrade to `null` and never break the static build.

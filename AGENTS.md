@@ -82,13 +82,14 @@ Ask the developer before adding any new dependency (runtime or dev). Run `bun in
 ## Linting and commit standards
 
 - **ESLint** (flat config in `eslint.config.mjs`) uses `eslint-config-any` with the `browser` preset for the site and adds a Node + CommonJS layer for `.github/scripts/**/*.js`. Run `bun run lint` / `bun run lint:fix`. Do not add separate Prettier config files — formatting is enforced through ESLint.
-- **Husky** hooks (`.husky/`) run on Git operations: `pre-commit` runs `lint-staged` (`eslint --fix` on staged `*.{js,cjs,mjs,ts,mts}`), `commit-msg` runs `commitlint --edit`, and `pre-push` runs `bun run type-check` and `bun run build`. Never bypass them with `--no-verify`.
+- **Husky** hooks (`.husky/`) run on Git operations: `pre-commit` runs `lint-staged` (`eslint --fix` on staged `*.{js,cjs,mjs,ts,mts,json,jsonc,md}`), `commit-msg` runs `commitlint --edit`, and `pre-push` runs `bun run type-check` and `bun run build`. Never bypass them with `--no-verify`.
 - **Conventional Commits** are enforced by `.commitlintrc` (`@commitlint/config-conventional`), e.g. `docs(en): ...`, `feat(components): ...`, `chore: ...`, `fix: ...`. Use `bun run commit` for the interactive prompt. Keep commits atomic and scoped to one concern. Do not commit build output, `.astro/`, or untracked local artifacts.
 
 ## CI and workflows
 
 See [`.agents/ci-and-workflows.md`](.agents/ci-and-workflows.md). Key points:
 
+- `ci.yml` — on push/PR to `main`: `bun run lint`, `bun run type-check`, `bun run build` (matrix) and `node --test .github/scripts/sync-project-dates.test.js`.
 - `project-dates.yml` + `.github/scripts/sync-project-dates.js` + `.test.js` — org Project 1 date sync. Tests run with `node --test .github/scripts/sync-project-dates.test.js`. The workflow lives **only** in this repo; do not copy it to language repos. Details in [`.github/PROJECT_DATES.md`](.github/PROJECT_DATES.md).
 - `license-update.yml` — bumps copyright year in every `LICENSE` on Jan 1 and opens a PR. Do not hand-edit license years.
 - `pr-author-assign.yml` — auto-assigns PR authors on `pull_request` events (same-repo PRs only).
