@@ -1,11 +1,12 @@
 ---
 id: ci-and-workflows
 title: CI workflows and repository automation
-scope: .github/workflows/**, .github/scripts/**, .github/PROJECT_DATES.md, vercel.json, eslint.config.mjs, .lintstagedrc, .commitlintrc, .husky/**
+scope: .github/workflows/**, .github/scripts/**, .github/PROJECT_DATES.md, vercel.json, eslint.config.mjs, .lintstagedrc, .commitlintrc, .husky/**, .releaserc, .nvmrc, .bun-version
 triggers:
   - editing files under .github/workflows/ or .github/scripts/
   - changing the project-dates sync or license-year automation
-  - editing ESLint, lint-staged, commitlint, or Husky hook configuration
+  - editing ESLint, lint-staged, commitlint, Husky hook, or Semantic Release configuration
+  - changing Node/Bun version pins (.nvmrc, .bun-version)
   - asking how CI validates changes or what to run locally before declaring done
 ---
 
@@ -15,11 +16,12 @@ The docs repo hosts org-level automation in addition to the Astro site.
 
 ## Workflows (`.github/workflows/`)
 
-| File                   | Trigger                                                                                             | Purpose                                                                                                                                                                                                                                                  |
-| ---------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `project-dates.yml`    | `schedule` daily 23:50 UTC (`50 23 * * *`), `workflow_dispatch` (`dry_run` boolean, default `true`) | Tests then syncs **Start date** / **End date** fields on every card in LacusSolutions Project 1 from issue/PR timeline events (`ProjectV2ItemStatusChangedEvent.createdAt`). Scheduled runs **write** (`DRY_RUN=false`); manual runs default to dry-run. |
-| `license-update.yml`   | Yearly Jan 1 15:00 UTC + manual                                                                     | Finds every `LICENSE` starting with `MIT License`, bumps `Copyright (c) YYYY` / `YYYY-YYYY` to the current year, opens a PR if changed.                                                                                                                  |
-| `pr-author-assign.yml` | `pull_request` opened/reopened/synchronize, same-repo PRs only                                      | Assigns the PR author via `toshimaru/auto-author-assign` (SHA-pinned).                                                                                                                                                                                   |
+| File                   | Trigger                                                                                             | Purpose                                                                                                                                                                                                                                                                                                                       |
+| ---------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `project-dates.yml`    | `schedule` daily 23:50 UTC (`50 23 * * *`), `workflow_dispatch` (`dry_run` boolean, default `true`) | Tests then syncs **Start date** / **End date** fields on every card in LacusSolutions Project 1 from issue/PR timeline events (`ProjectV2ItemStatusChangedEvent.createdAt`). Scheduled runs **write** (`DRY_RUN=false`); manual runs default to dry-run.                                                                      |
+| `license-update.yml`   | Yearly Jan 1 15:00 UTC + manual                                                                     | Finds every `LICENSE` starting with `MIT License`, bumps `Copyright (c) YYYY` / `YYYY-YYYY` to the current year, opens a PR if changed.                                                                                                                                                                                       |
+| `pr-author-assign.yml` | `pull_request` opened/reopened/synchronize, same-repo PRs only                                      | Assigns the PR author via `toshimaru/auto-author-assign` (SHA-pinned).                                                                                                                                                                                                                                                        |
+| `release.yml`          | Push to `main`, `workflow_dispatch`                                                                 | Runs `bun run release` (semantic-release) with Node from `.nvmrc` (`26`) and Bun from `.bun-version` (`1.4.x`). Analyzes Conventional Commits per `.releaserc`, creates the Git tag and GitHub Release (first release `v1.0.0`); `@semantic-release/git` commits `package.json` if changed. No npm publish (private package). |
 
 Notes:
 
@@ -29,6 +31,7 @@ Notes:
 - Project field names must be exactly `Start date`, `End date` and status options `Backlog`, `Ready`, `In progress`, `Done`; the script fails rather than guessing.
 - Full operational details (activation steps, limitations, dry-run instructions) are in [`.github/PROJECT_DATES.md`](../.github/PROJECT_DATES.md). Keep that doc updated when workflow behavior changes.
 - Scheduled workflows only run from the default branch (`main`).
+- Semantic Release owns versions, tags, and release notes. Do not bump `version` in `package.json` or push release tags manually. Release rules live in `.releaserc`: `feat` → minor, `BREAKING CHANGE` → major, every other conventional type → patch.
 
 ## Project-dates scripts (`.github/scripts/`)
 
@@ -47,8 +50,9 @@ The `test` job runs this before `sync`; keep it green and extending it when chan
 
 ## Git hooks and commit plumbing
 
-Mirrors `LacusSolutions/open-zap-js`:
+Mirrors `LacusSolutions/open-zap` (Semantic Release workflow/config) and `LacusSolutions/open-zap-js` (ESLint/Husky/commitlint):
 
+- `.releaserc` — semantic-release plugins: commit-analyzer (conventionalcommits + releaseRules), release-notes-generator, `@semantic-release/git` (`package.json` asset with `chore: deploy ... [skip ci]` message), `@semantic-release/github`.
 - `eslint.config.mjs` — `eslint-config-any` `browser` preset (adapted from `sharedNodeAndBrowser` for this frontend project), ignoring `.astro/` and `.docusaurus/`, plus the CI-scripts override.
 - `.lintstagedrc` — `eslint --fix` on staged `*.{js,cjs,mjs,ts,mts}`.
 - `.commitlintrc` — `@commitlint/config-conventional`.
@@ -68,4 +72,4 @@ bun run build
 
 and spot-check `bun run dev` in both locales (`/pt-br/`, `/en/`). For workflow/script changes run `bun run lint` plus the Node test command above (and, if practical, a dry-run via workflow_dispatch after merging to `main`).
 
-Do not trigger write-mode scheduled workflows or commit generated artifacts (`dist/`, `.astro/`). Deployment is handled by Vercel from `main`.
+Do not trigger write-mode scheduled workflows locally; do not run `bun run release` in write mode outside CI, and never create release tags manually. Do not commit generated artifacts (`dist/`, `.astro/`). Deployment is handled by Vercel from `main`, and releases/tags by `release.yml`.

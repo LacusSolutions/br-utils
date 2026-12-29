@@ -17,7 +17,7 @@ Load and apply every layer that applies to your task.
 
 The project is managed by **Bun**. Prefer Bun over Node and over package managers like `npm`, `pnpm`, and `yarn`. If another runtime or package manager is required, ask the developer first.
 
-Requires Node.js >= 22 and Bun.
+Requires Node.js >= 26.13 (`.nvmrc` pins 26) and Bun >= 1.4.0 (`.bun-version` pins 1.4.x).
 
 ## Commands
 
@@ -29,6 +29,7 @@ bun run preview    # serve the production build locally
 bun run lint       # ESLint (bun run lint:fix auto-fixes)
 bun run type-check # astro check
 bun run commit     # interactive conventional-commit prompt
+bun run release    # semantic-release (CI/main only; do not run in write mode locally)
 ```
 
 The build fetches npm / Packagist / PyPI / RubyGems / GitHub APIs at build time. A failed call degrades to `null`; a flaky network must never break the build. Do not commit `dist/` or `.astro/`.
@@ -91,6 +92,7 @@ See [`.agents/ci-and-workflows.md`](.agents/ci-and-workflows.md). Key points:
 - `project-dates.yml` + `.github/scripts/sync-project-dates.js` + `.test.js` — org Project 1 date sync. Tests run with `node --test .github/scripts/sync-project-dates.test.js`. The workflow lives **only** in this repo; do not copy it to language repos. Details in [`.github/PROJECT_DATES.md`](.github/PROJECT_DATES.md).
 - `license-update.yml` — bumps copyright year in every `LICENSE` on Jan 1 and opens a PR. Do not hand-edit license years.
 - `pr-author-assign.yml` — auto-assigns PR authors on `pull_request` events (same-repo PRs only).
+- `release.yml` — runs semantic-release (`.releaserc`) on push to `main`/manual dispatch using Node from `.nvmrc` and Bun from `.bun-version`; creates the version tag/GitHub Release from Conventional Commits (first release v1.0.0). The package is private — no npm publish. Do not edit `version` or create release tags by hand.
 
 Workflow files use SHA-pinned actions with version comments. Preserve that pattern when editing.
 
@@ -113,15 +115,16 @@ Task-specific instructions live in [`.agents/`](.agents/). Read the catalog at [
 
 ## Key paths
 
-| Purpose               | Path                                                             |
-| --------------------- | ---------------------------------------------------------------- |
-| Agent harnesses       | `.agents/`                                                       |
-| Site config / sidebar | `astro.config.mjs`                                               |
-| Docs content          | `src/content/docs/{pt-br,en}/docs/`                              |
-| Content schema        | `src/content.config.ts`                                          |
-| Shared package data   | `src/data/site.ts`                                               |
-| Design tokens         | `src/styles/tokens.css`, `src/styles/starlight.css`              |
-| Redirects             | `vercel.json`                                                    |
-| CI workflows          | `.github/workflows/`                                             |
-| Lint / git hooks      | `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/` |
-| Project-dates docs    | `.github/PROJECT_DATES.md`                                       |
+| Purpose               | Path                                                                    |
+| --------------------- | ----------------------------------------------------------------------- |
+| Agent harnesses       | `.agents/`                                                              |
+| Site config / sidebar | `astro.config.mjs`                                                      |
+| Docs content          | `src/content/docs/{pt-br,en}/docs/`                                     |
+| Content schema        | `src/content.config.ts`                                                 |
+| Shared package data   | `src/data/site.ts`                                                      |
+| Design tokens         | `src/styles/tokens.css`, `src/styles/starlight.css`                     |
+| Redirects             | `vercel.json`                                                           |
+| CI workflows          | `.github/workflows/`                                                    |
+| Lint / git hooks      | `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/`        |
+| Release / versions    | `.releaserc`, `.github/workflows/release.yml`, `.nvmrc`, `.bun-version` |
+| Project-dates docs    | `.github/PROJECT_DATES.md`                                              |

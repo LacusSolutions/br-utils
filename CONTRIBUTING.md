@@ -39,8 +39,8 @@ Before contributing, please:
 
 ### Prerequisites
 
-- **Bun** — package management and scripts.
-- **Node.js 22+** — required by the project (`engines.node >= 22`) and to run the Node scripts under `.github/scripts/`.
+- **Bun 1.4+** — package management and scripts (`.bun-version` pins `1.4.x`).
+- **Node.js 26+** — required by the project (`engines.node >= 26.13`, `.nvmrc` pins `26`) and to run the Node scripts under `.github/scripts/`.
 - **Git** — version control.
 
 The project is managed by **Bun**. Use `bun install` and `bun run <script>`; do not introduce `npm`, `pnpm`, or `yarn` lockfiles or scripts.
@@ -72,6 +72,12 @@ bun run commit       # Interactive conventional-commit prompt
 bun run astro        # Pass-through to the Astro CLI
 ```
 
+One script is reserved for maintainers and CI:
+
+```bash
+bun run release      # Run semantic-release (release.yml on main)
+```
+
 ## Git Hooks
 
 Husky installs three Git hooks on `bun install`:
@@ -89,7 +95,7 @@ br-utils/
 ├── .agents/                    # Task-specific harnesses for AI agents
 ├── .github/
 │   ├── scripts/                # Project-dates sync (CommonJS) and its tests
-│   └── workflows/              # Project dates, license years, PR author assignment
+│   └── workflows/              # Release, project dates, license years, PR author assignment
 ├── .husky/                     # Git hooks (pre-commit, commit-msg, pre-push)
 ├── public/                     # Static assets (img/, favicon, verification file)
 ├── src/
@@ -108,6 +114,8 @@ br-utils/
 │   └── content.config.ts       # Starlight content collections
 ├── astro.config.mjs            # Site URL, locales, sidebar, Starlight config
 ├── eslint.config.mjs           # ESLint flat config
+├── .releaserc                  # Semantic Release configuration
+├── .nvmrc / .bun-version       # Node 26 / Bun 1.4.x version pins
 ├── vercel.json                 # Trailing slashes and legacy URL redirects
 ├── AGENTS.md                   # AI agent guidelines
 ├── CONTRIBUTING.md             # This file
@@ -266,12 +274,24 @@ Commit messages are validated by **commitlint** (`@commitlint/config-conventiona
 | `refactor` | Internal restructuring without behavior change     |
 | `perf`     | Performance improvements                           |
 
+Releases are automated with **semantic-release** (`.releaserc`) on every push to `main` via `.github/workflows/release.yml`. Your commit messages determine the next version:
+
+| Commit type                                                       | Release |
+| ----------------------------------------------------------------- | ------- |
+| `feat`                                                            | minor   |
+| `fix`, `docs`, `chore`, `ci`, `style`, `refactor`, `perf`, `test` | patch   |
+| `BREAKING CHANGE:` / `BREAKING CHANGES:` footer                   | major   |
+
+The current version is `1.0.0`, so the first release from `main` is `v1.0.0`. The site is private and is not published to npm — releases are GitHub tags/Releases, and deployment to <https://brutils.lacus.solutions> still happens through Vercel from `main`.
+
 Rules:
 
 - Keep commits atomic and scoped to one concern.
 - Keep body lines under 100 characters (commitlint enforces this).
 - Do not commit generated files (`dist/`, `.astro/`, coverage, local dumps).
-- There is no automated release/versioning for this site; deployment to <https://brutils.lacus.solutions> happens through Vercel from `main`.
+- Do **not** edit the `version` field in `package.json` or create release commits/tags by hand; semantic-release owns them.
+- Do **not** edit generated release notes or tags.
+- Breaking changes must be described in the PR and marked with a `BREAKING CHANGE:` footer, so maintainers can plan the major release.
 - Breaking changes to public URLs must include redirects in `vercel.json` and be described in the PR.
 
 ## Pull Request Process
@@ -320,7 +340,7 @@ Brief description of the change and the motivation behind it.
 1. The `pr-author-assign` workflow assigns the PR author automatically.
 2. A maintainer reviews the change (Vercel previews help verify rendering).
 3. Address requested changes and keep the branch up to date with `main`.
-4. Once approved, the PR is merged; pushing to `main` triggers the Vercel deployment.
+4. Once approved, the PR is merged; pushing to `main` triggers the Vercel deployment and the `release` workflow (semantic-release).
 
 ## Issue Reporting
 
