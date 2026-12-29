@@ -41,7 +41,10 @@ export interface Language {
   slug: 'js' | 'php' | 'python' | 'ruby';
 }
 
-const same = (map: Partial<Record<PackageKey, string>> = {}, prefix = '') =>
+const same = (
+  map: Partial<Record<PackageKey, string>> = {},
+  prefix = '',
+): Record<PackageKey, string> =>
   Object.fromEntries(PACKAGE_KEYS.map((k) => [k, map[k] ?? `${prefix}${k}`])) as Record<
     PackageKey,
     string
@@ -111,7 +114,7 @@ export const PLANNED_LANGUAGES = [
 /**
  * Same-slug link in the given locale.
  */
-export const href = (lang: Lang, path = '') => `${`/${lang}/${path}`.replace(/\/+$/, '')}/`;
+export const href = (lang: Lang, path = ''): string => `${`/${lang}/${path}`.replace(/\/+$/, '')}/`;
 
 export type Tier = 'aggregator' | 'internal' | 'isolated';
 export const PACKAGE_INFO: Record<PackageKey, { en: string; pt: string; tier: Tier }> = {
@@ -164,10 +167,10 @@ export const PACKAGE_INFO: Record<PackageKey, { en: string; pt: string; tier: Ti
 /**
  * Repo folder of a package (differs from the JS key in Python/Ruby).
  */
-export const packageFolder = (lang: Language, key: PackageKey) =>
+export const packageFolder = (lang: Language, key: PackageKey): string =>
   lang.registry === 'npm' || lang.registry === 'packagist'
     ? key
     : lang.names[key].replace('lacus.utils', 'utils');
 // READMEs link to their pt-BR twin at the top; not every package has one, so always link the main file.
-export const readmeUrl = (lang: Language, key: PackageKey) =>
+export const readmeUrl = (lang: Language, key: PackageKey): string =>
   `${lang.repo}/blob/main/packages/${packageFolder(lang, key)}/README.md`;

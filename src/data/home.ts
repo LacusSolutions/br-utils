@@ -244,4 +244,4 @@ const strings = {
   },
 } satisfies Record<Lang, unknown>;
 
-export const homeStrings = (lang: Lang) => strings[lang];
+export const homeStrings = (lang: Lang): (typeof strings)[Lang] => strings[lang];

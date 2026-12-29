@@ -75,7 +75,7 @@ const memo = new Map<string, Promise<unknown>>();
 const json = <T>(url: string): Promise<null | T> =>
   (memo.get(url) ?? memo.set(url, fetchJson<unknown>(url)).get(url)!) as Promise<null | T>;
 
-const sum = (xs: Array<null | number>) => {
+const sum = (xs: Array<null | number>): null | number => {
   const ok = xs.filter((x): x is number => typeof x === 'number');
 
   return ok.length ? ok.reduce((a, b) => a + b, 0) : null;
@@ -192,4 +192,4 @@ let cached: Promise<SiteStats> | undefined;
 /**
  * Shared across both locale builds so each API is hit once.
  */
-export const getStats = () => (cached ??= load());
+export const getStats = (): Promise<SiteStats> => (cached ??= load());
