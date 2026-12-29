@@ -44,8 +44,8 @@ CnpjGen.cnpj_gen(format: true)               # => e.g. "1G.JTR.3J3/XSSA-96"`,
 ];
 
 export const INSTALL_COMMANDS = [
-  { id: 'npm', cmd: 'npm install br-utils' },
-  { id: 'composer', cmd: 'composer require lacus/br-utils' },
-  { id: 'pip', cmd: 'pip install br-utilities' },
-  { id: 'gem', cmd: 'gem install br-utilities' },
+  { id: 'js', label: 'JavaScript', cmd: 'npm install br-utils' },
+  { id: 'php', label: 'PHP', cmd: 'composer require lacus/br-utils' },
+  { id: 'python', label: 'Python', cmd: 'pip install br-utilities' },
+  { id: 'ruby', label: 'Ruby', cmd: 'gem install br-utilities' },
 ];

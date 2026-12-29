@@ -59,9 +59,9 @@ const icons: Record<string, string> = {
           <a class="br-btn br-btn--ghost" href={DOCS_REPO} rel="noopener">GitHub</a>
         </div>
         <div class="install" data-hero data-copy-label={t.copy} data-copied-label={t.copied}>
-          <div class="install-tabs" role="tablist" aria-label="Package manager">
+          <div class="install-tabs" role="tablist" aria-label={lang === 'en' ? 'Language' : 'Linguagem'}>
             {INSTALL_COMMANDS.map((c, i) => (
-              <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-cmd={c.cmd}>{c.id}</button>
+              <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-cmd={c.cmd}>{c.label}</button>
             ))}
           </div>
           <div class="install-line">
