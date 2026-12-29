@@ -1,0 +1,62 @@
+---
+title: Design system
+description: Verde-Amarelo, o design system do BR Utils. Cores da bandeira brasileira, tipografia, tokens e componentes.
+---
+
+import DesignTokens from '../../../../components/docs/DesignTokens.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+**Verde-Amarelo** é o design system deste site. Ele pega as três cores da bandeira do Brasil, reconstrói cada uma como uma escala acessível e combina tudo com uma tipografia técnica e moderna.
+
+Todos os tokens ficam em um único arquivo, [`src/styles/tokens.css`](https://github.com/LacusSolutions/br-utils/blob/main/src/styles/tokens.css), como CSS custom properties. As variáveis de tema do Starlight são mapeadas para eles em `src/styles/starlight.css`, então a documentação e as páginas personalizadas sempre combinam.
+
+## Princípios
+
+1. **Cores da bandeira, com intenção.** Verde é *ação e sucesso*, amarelo é *a coisa a clicar* (CTA principal, destaques), azul é *informação*. O espaço em branco faz o resto.
+2. **Escuro primeiro, claro pronto.** Todo token semântico tem um valor escuro e um claro. Troque o tema no cabeçalho para comparar.
+3. **Código é protagonista.** Fonte monoespaçada, superfícies que lembram um terminal e saídas reais das bibliotecas.
+4. **Movimento com propósito.** As animações revelam conteúdo e mostram as bibliotecas funcionando. Elas são desligadas quando `prefers-reduced-motion` está ativo.
+
+## Cores
+
+Escalas primitivas. A amostra com anel branco é a cor oficial da bandeira (`#009C3B`, `#FFDF00`, `#002776`).
+
+<DesignTokens show="colors" />
+
+Componentes nunca usam primitivos diretamente. Eles usam **tokens semânticos**:
+
+| Token | Papel |
+| --- | --- |
+| `--br-bg`, `--br-bg-raised`, `--br-surface` | Página, seções elevadas, cards |
+| `--br-text`, `--br-text-muted`, `--br-text-subtle` | Hierarquia de texto |
+| `--br-primary` | Links, sucesso, foco (verde) |
+| `--br-highlight` | CTA principal e destaque (amarelo) |
+| `--br-info` | Destaques informativos (azul) |
+| `--br-border`, `--br-border-strong` | Linhas finas e contornos |
+| `--br-gradient-flag`, `--br-gradient-text` | Gradientes de assinatura |
+
+## Tipografia
+
+<DesignTokens show="type" />
+
+| Token | Fonte | Uso |
+| --- | --- | --- |
+| `--br-font-display` | Space Grotesk | Títulos, números, botões |
+| `--br-font-body` | Inter | Texto corrido |
+| `--br-font-mono` | JetBrains Mono | Código, rótulos, dados |
+
+Os tamanhos vão de `--br-text-xs` a `--br-text-display`. Os dois maiores são fluidos e acompanham a largura da tela via `clamp()`.
+
+## Componentes
+
+<DesignTokens show="components" />
+
+<Aside type="tip">
+  Vai construir algo para o BR Utils? Use essas classes e tokens, não valores hexadecimais, para que tudo se adapte aos dois temas automaticamente.
+</Aside>
+
+## Espaçamento, bordas e movimento
+
+- **Espaço:** de `--br-space-1` (4px) até `--br-space-24` (96px), em uma grade de 4px.
+- **Bordas:** `sm` 6px para campos, `md` 12px para cards pequenos, `lg` 20px para painéis, `pill` para botões e chips.
+- **Movimento:** `--br-ease` (`cubic-bezier(0.22, 1, 0.36, 1)`) e `--br-duration` (240ms) para transições de interface. Animações de página usam [GSAP](https://gsap.com/).

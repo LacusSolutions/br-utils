@@ -1,0 +1,52 @@
+---
+title: JavaScript & TypeScript
+description: BR Utils para Node.js, Bun, Deno e navegador. Pacotes, início rápido e estilos de API.
+sidebar:
+  label: JavaScript / TypeScript
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import PackageTable from '../../../../components/docs/PackageTable.astro';
+
+Roda em **Node.js 16+**, **Bun**, **Deno** e em todo navegador moderno (até no IE 11, via build UMD). Escrito em TypeScript, publicado como ESM, CommonJS e UMD, e totalmente tree-shakeable.
+
+<LinkButton href="https://github.com/LacusSolutions/br-utils-js" icon="github" variant="secondary">br-utils-js</LinkButton>
+<LinkButton href="https://www.npmjs.com/package/br-utils" icon="external" variant="minimal">npm</LinkButton>
+
+## Instalação
+
+```sh
+npm install br-utils      # ou: pnpm add / yarn add / bun add / deno add npm:br-utils
+```
+
+## Três formas de usar
+
+```ts
+// 1. Instância padrão: chamadas rápidas
+import brUtils from 'br-utils'
+brUtils.cpf.format('11144477735')               // '111.444.777-35'
+brUtils.cnpj.isValid('12.ABC.345/01DE-35')      // true
+
+// 2. Funções auxiliares: amigáveis ao tree-shaking
+import { cpfFmt, cpfGen, cnpjVal } from 'br-utils'
+cpfFmt('11144477735', { hidden: true })         // '111.***.***-**'
+cpfGen({ prefix: '123456', format: true })      // ex.: '123.456.789-09'
+cnpjVal('98765432000198', { type: 'numeric' })  // true
+
+// 3. Classes: defina padrões uma vez e reutilize
+import { BrUtils } from 'br-utils'
+const utils = new BrUtils({ cpf: { formatter: { hidden: true, hiddenKey: '#' } } })
+utils.cpf.format('11144477735')                 // '111.###.###-##'
+```
+
+## Pacotes
+
+<PackageTable lang="js" />
+
+Os pacotes isolados ficam no escopo `@lacussoft`. Os três agregadores (`cpf-utils`, `cnpj-utils`, `br-utils`) não têm escopo.
+
+## Mais
+
+- [Changelog e releases](https://github.com/LacusSolutions/br-utils-js/releases)
+- [Reportar um problema](https://github.com/LacusSolutions/br-utils-js/issues/new/choose)
+- [Guia de contribuição](https://github.com/LacusSolutions/br-utils-js/blob/main/CONTRIBUTING.md)

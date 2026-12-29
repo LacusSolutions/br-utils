@@ -1,0 +1,102 @@
+---
+title: Primeiros passos
+description: O que é o BR Utils, quais pacotes ele oferece e como fazer a primeira chamada em JavaScript, PHP, Python ou Ruby.
+sidebar:
+  label: Primeiros passos
+---
+
+import { Tabs, TabItem, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
+
+O **BR Utils** é uma família de bibliotecas open source para lidar com dados brasileiros: hoje **CPF** e **CNPJ**, com outros tipos de dados no [roadmap](/pt-br/docs/roadmap/). Cada biblioteca **formata**, **valida**, **gera** e calcula **dígitos verificadores**, e funciona do mesmo jeito em todas as linguagens suportadas.
+
+<Aside type="tip" title="Pronto para o CNPJ alfanumérico">
+  A partir de julho de 2026, a Receita Federal passa a emitir CNPJs com letras nas 12 primeiras posições. Todos os pacotes de CNPJ do BR Utils suportam o novo formato e o numérico tradicional. [Saiba mais](/pt-br/docs/concepts/cnpj/).
+</Aside>
+
+## Por que BR Utils?
+
+- **Um modelo mental, várias linguagens.** JavaScript/TypeScript, PHP, Python e Ruby compartilham os mesmos pacotes, opções e comportamento. Veja a [paridade](/pt-br/docs/packages/#igual-em-todo-lugar).
+- **Use só o que precisa.** Instale um pacote pequeno e específico (`cpf-val`) ou o agregador completo (`br-utils`). [Pacotes isolados vs. agregadores](/pt-br/docs/packages/).
+- **Seguro por padrão.** Validadores retornam `false` para entradas ruins em vez de lançar erro; formatadores permitem mascarar dígitos sensíveis, escapar HTML e codificar para URL.
+- **Tipado e testado.** Definições TypeScript completas, type hints em PHP e Python e CI em todas as versões suportadas.
+- **Licença MIT.** Livre para uso pessoal e comercial.
+
+## Início rápido
+
+Instale o pacote principal da sua linguagem e use:
+
+<Tabs syncKey="lang">
+  <TabItem label="JavaScript" icon="seti:javascript">
+    ```sh
+    npm install br-utils
+    ```
+    ```ts
+    import brUtils from 'br-utils'
+
+    brUtils.cpf.isValid('111.444.777-35')        // true
+    brUtils.cpf.format('11144477735')            // '111.444.777-35'
+    brUtils.cnpj.generate({ format: true })      // ex.: 'AB.123.CDE/0001-96'
+    ```
+  </TabItem>
+  <TabItem label="PHP" icon="seti:php">
+    ```sh
+    composer require lacus/br-utils
+    ```
+    ```php
+    <?php
+    use Lacus\BrUtils;
+
+    $utils = new BrUtils();
+    $utils->cpf->isValid('111.444.777-35');   // true
+    $utils->cpf->format('11144477735');       // '111.444.777-35'
+    $utils->cnpj->generate();                 // ex.: '1GJTR3J3XSSA96'
+    ```
+  </TabItem>
+  <TabItem label="Python" icon="seti:python">
+    ```sh
+    pip install br-utilities
+    ```
+    ```python
+    from br_utils import br_utils
+
+    br_utils.cpf.is_valid('111.444.777-35')   # True
+    br_utils.cpf.format('11144477735')        # '111.444.777-35'
+    br_utils.cnpj.generate()                  # ex.: '1GJTR3J3XSSA96'
+    ```
+  </TabItem>
+  <TabItem label="Ruby" icon="seti:ruby">
+    ```sh
+    gem install br-utilities
+    ```
+    ```ruby
+    require 'br-utilities'
+
+    BrUtils.cpf.is_valid('111.444.777-35')    # => true
+    BrUtils.cpf.format('11144477735')         # => "111.444.777-35"
+    BrUtils.cnpj.generate(format: true)       # => ex.: "AB.123.CDE/0001-55"
+    ```
+  </TabItem>
+</Tabs>
+
+## O que vem na caixa
+
+Toda linguagem publica os mesmos **12 pacotes**, em camadas do mais básico ao mais completo:
+
+| Camada | Pacotes | Use quando… |
+| --- | --- | --- |
+| Agregador geral | `br-utils` | Você quer CPF **e** CNPJ (e futuros tipos) em um único import. |
+| Agregadores por domínio | `cpf-utils`, `cnpj-utils` | Você lida com um só tipo de documento, mas precisa de várias operações. |
+| Isolados | `cpf-fmt`, `cpf-gen`, `cpf-val`, `cnpj-fmt`, `cnpj-gen`, `cnpj-val` | Você precisa de uma única operação e do menor tamanho possível. |
+| Dígitos verificadores | `cpf-dv`, `cnpj-dv` | Você está construindo sua própria lógica em cima do algoritmo. |
+| Internos | `utils` | Utilitários compartilhados; você nunca precisa instalá-lo diretamente. |
+
+Os nomes publicados variam um pouco em cada ecossistema (por exemplo, `br-utilities` no PyPI e no RubyGems). A [página de pacotes](/pt-br/docs/packages/#nomes-dos-pacotes) lista todos.
+
+## Próximos passos
+
+<CardGrid>
+  <LinkCard title="Instalação" description="Todos os gerenciadores de pacotes, todas as linguagens." href="/pt-br/docs/installation/" />
+  <LinkCard title="Playground" description="Formate, valide, gere e calcule dígitos verificadores no navegador." href="/pt-br/docs/playground/cpf/" />
+  <LinkCard title="Isolados vs. agregadores" description="Tudo igual, mas diferente: escolha o pacote certo." href="/pt-br/docs/packages/" />
+  <LinkCard title="Como funcionam CPF e CNPJ" description="Estrutura, cálculo dos dígitos e o CNPJ alfanumérico de 2026." href="/pt-br/docs/concepts/cpf/" />
+</CardGrid>

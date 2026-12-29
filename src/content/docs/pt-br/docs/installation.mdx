@@ -1,0 +1,179 @@
+---
+title: Instalação
+description: Instale o BR Utils com npm, pnpm, Yarn, Bun, Deno, Composer, pip, uv, Poetry, RubyGems ou Bundler.
+---
+
+import { Tabs, TabItem, Aside, Steps } from '@astrojs/starlight/components';
+
+Escolha sua linguagem e depois o gerenciador de pacotes. Os exemplos instalam o pacote principal (`br-utils` / `br-utilities`), que traz tudo de CPF e CNPJ. Para instalar apenas um recurso, veja [instalando só o que precisa](#instalando-só-o-que-precisa).
+
+<Tabs syncKey="lang">
+  <TabItem label="JavaScript" icon="seti:javascript">
+    **Requisitos:** Node.js 16+, Bun 1.0+ ou qualquer navegador moderno. Distribuído como ESM, CommonJS, UMD e com tipos TypeScript.
+
+    <Tabs syncKey="pm-js">
+      <TabItem label="npm">
+        ```sh
+        npm install br-utils
+        ```
+      </TabItem>
+      <TabItem label="pnpm">
+        ```sh
+        pnpm add br-utils
+        ```
+      </TabItem>
+      <TabItem label="Yarn">
+        ```sh
+        yarn add br-utils
+        ```
+      </TabItem>
+      <TabItem label="Bun">
+        ```sh
+        bun add br-utils
+        ```
+      </TabItem>
+      <TabItem label="Deno">
+        ```sh
+        deno add npm:br-utils
+        ```
+      </TabItem>
+      <TabItem label="CDN">
+        Sem build: o pacote UMD expõe a variável global `brUtils`.
+
+        ```html
+        <script src="https://cdn.jsdelivr.net/npm/br-utils@3/dist/br-utils.min.js"></script>
+        <script>
+          brUtils.cpf.isValid('111.444.777-35') // true
+        </script>
+        ```
+      </TabItem>
+    </Tabs>
+
+    ```ts
+    // ES modules
+    import brUtils, { cpfFmt, cnpjVal } from 'br-utils'
+    // CommonJS
+    const brUtils = require('br-utils')
+    ```
+  </TabItem>
+
+  <TabItem label="PHP" icon="seti:php">
+    **Requisitos:** PHP 8.2 ou mais recente (testado do 8.2 ao 8.5).
+
+    ```sh
+    composer require lacus/br-utils
+    ```
+
+    O autoloader do Composer cuida do resto:
+
+    ```php
+    <?php
+    require 'vendor/autoload.php';
+
+    use Lacus\BrUtils;
+    use function Lacus\BrUtils\Cpf\cpf_val;
+
+    cpf_val('111.444.777-35'); // true
+    ```
+  </TabItem>
+
+  <TabItem label="Python" icon="seti:python">
+    **Requisitos:** Python 3.10 ou mais recente (testado do 3.10 ao 3.14).
+
+    <Tabs syncKey="pm-py">
+      <TabItem label="pip">
+        ```sh
+        pip install br-utilities
+        ```
+      </TabItem>
+      <TabItem label="uv">
+        ```sh
+        uv add br-utilities
+        ```
+      </TabItem>
+      <TabItem label="Poetry">
+        ```sh
+        poetry add br-utilities
+        ```
+      </TabItem>
+      <TabItem label="Pipenv">
+        ```sh
+        pipenv install br-utilities
+        ```
+      </TabItem>
+    </Tabs>
+
+    ```python
+    from br_utils import br_utils
+    from br_utils.cpf import cpf_val
+
+    cpf_val('111.444.777-35')  # True
+    ```
+
+    <Aside>A distribuição se chama `br-utilities`, mas o nome de importação é `br_utils`.</Aside>
+  </TabItem>
+
+  <TabItem label="Ruby" icon="seti:ruby">
+    **Requisitos:** Ruby 3.1 ou mais recente (testado do 3.1 ao 4.0).
+
+    <Tabs syncKey="pm-rb">
+      <TabItem label="Bundler">
+        ```sh
+        bundle add br-utilities
+        ```
+        ou adicione ao seu `Gemfile` e rode `bundle install`:
+        ```ruby
+        gem 'br-utilities'
+        ```
+      </TabItem>
+      <TabItem label="RubyGems">
+        ```sh
+        gem install br-utilities
+        ```
+      </TabItem>
+    </Tabs>
+
+    ```ruby
+    require 'br-utilities'
+
+    CpfVal.cpf_val('111.444.777-35') # => true
+    ```
+  </TabItem>
+</Tabs>
+
+## Instalando só o que precisa
+
+Cada recurso também é publicado separadamente. Se você só valida CPF em um formulário, instale apenas o validador:
+
+<Tabs syncKey="lang">
+  <TabItem label="JavaScript">
+    ```sh
+    npm install @lacussoft/cpf-val
+    ```
+  </TabItem>
+  <TabItem label="PHP">
+    ```sh
+    composer require lacus/cpf-val
+    ```
+  </TabItem>
+  <TabItem label="Python">
+    ```sh
+    pip install cpf-val
+    ```
+  </TabItem>
+  <TabItem label="Ruby">
+    ```sh
+    gem install cpf-val
+    ```
+  </TabItem>
+</Tabs>
+
+Veja [pacotes isolados vs. agregadores](/pt-br/docs/packages/) para escolher, e as páginas de cada linguagem ([JavaScript](/pt-br/docs/js/), [PHP](/pt-br/docs/php/), [Python](/pt-br/docs/python/), [Ruby](/pt-br/docs/ruby/)) para todos os nomes de pacotes.
+
+## Confira a instalação
+
+<Steps>
+1. Instale o pacote com um dos comandos acima.
+2. Valide um CPF conhecido, como `111.444.777-35`. O resultado deve ser `true`.
+3. Valide `111.444.777-36`. O resultado deve ser `false`, sem exceção.
+</Steps>

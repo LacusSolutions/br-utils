@@ -1,0 +1,25 @@
+---
+title: Playground de CNPJ
+description: Valide, formate, gere e calcule os dígitos verificadores de CNPJ numérico e alfanumérico no navegador, com a mesma chamada em JavaScript, PHP, Python ou Ruby.
+sidebar:
+  label: CNPJ
+---
+
+import Playground from '../../../../../components/playground/Playground.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+O pacote real [`br-utils`](https://www.npmjs.com/package/br-utils), rodando **no seu navegador**, com suporte completo ao [CNPJ alfanumérico](/pt-br/docs/concepts/cnpj/#o-cnpj-alfanumérico).
+
+<Playground kind="cnpj" />
+
+## Experimente
+
+- **Valide** `12.ABC.345/01DE-35` (alfanumérico) e mude o *Tipo de caractere* para `numeric`. Ele passa a ser inválido.
+- **Valide** `12abc34501de35` com *Diferenciar maiúsculas* desligado. Letras minúsculas são aceitas e convertidas antes.
+- **Formate** um valor cru como `03603568000195` e troque o `slashKey` por `|`.
+- **Gere** CNPJs `numeric` para sistemas legados, ou `alphabetic` para testar os limites da sua interface.
+- **Dígitos verificadores**: digite 12 caracteres, como `12ABC34501DE`. Letras valem o código ASCII menos 48. [Veja o cálculo](/pt-br/docs/concepts/cnpj/#dígitos-verificadores).
+
+<Aside type="caution">
+  Números gerados servem apenas para testes. Veja os [termos de uso](/pt-br/docs/license/#termos-de-uso).
+</Aside>
