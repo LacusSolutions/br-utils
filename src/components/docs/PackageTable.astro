@@ -1,0 +1,31 @@
+---
+/** The 12 packages of one language, with registry + README links. */
+import { LANGUAGES, PACKAGE_KEYS, PACKAGE_INFO, readmeUrl, type Language } from '../../data/site';
+
+interface Props { lang: Language['slug'] }
+const language = LANGUAGES.find((l) => l.slug === Astro.props.lang)!;
+const en = Astro.locals.starlightRoute.locale === 'en';
+const tierLabel = { internal: en ? 'internal' : 'interno', isolated: en ? 'isolated' : 'isolado', aggregator: en ? 'aggregator' : 'agregador' };
+const order = ['aggregator', 'isolated', 'internal'] as const;
+const keys = [...PACKAGE_KEYS].sort((a, b) => order.indexOf(PACKAGE_INFO[a].tier) - order.indexOf(PACKAGE_INFO[b].tier));
+---
+
+<table>
+  <thead>
+    <tr><th>{en ? 'Package' : 'Pacote'}</th><th>{en ? 'Type' : 'Tipo'}</th><th>{en ? 'Description' : 'Descrição'}</th><th>Docs</th></tr>
+  </thead>
+  <tbody>
+    {keys.map((k) => {
+      const info = PACKAGE_INFO[k];
+      const name = language.names[k];
+      return (
+        <tr>
+          <td><a href={language.packageUrl(name)} rel="noopener"><code>{name}</code></a></td>
+          <td><span class={`br-chip ${info.tier === 'aggregator' ? 'br-chip--success' : info.tier === 'isolated' ? 'br-chip--info' : ''}`}>{tierLabel[info.tier]}</span></td>
+          <td>{en ? info.en : info.pt}</td>
+          <td><a href={readmeUrl(language, k)} rel="noopener">README</a></td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>

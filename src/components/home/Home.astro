@@ -1,0 +1,587 @@
+---
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+import { LANGUAGES, PLANNED_LANGUAGES, DOCS_REPO, href, type Lang } from '../../data/site';
+import { homeStrings, ROADMAP, type RoadmapStatus } from '../../data/home';
+import { PARITY_SNIPPETS, INSTALL_COMMANDS } from '../../data/snippets';
+import { getStats } from '../../data/stats';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = homeStrings(lang);
+const stats = await getStats();
+const nf = new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'pt-BR');
+const fmt = (n: number | null) => (n == null ? '—' : nf.format(n));
+const statByLang = Object.fromEntries(stats.languages.map((s) => [s.slug, s]));
+
+const statItems = [
+  { value: stats.packages, label: t.statPackages },
+  { value: LANGUAGES.length, label: t.statLanguages },
+  { value: stats.monthlyDownloads, label: t.statDownloads },
+  { value: stats.stars, label: t.statStars },
+];
+
+const phases: { status: RoadmapStatus; label: string }[] = [
+  { status: 'done', label: t.roadDone },
+  { status: 'next', label: t.roadNext },
+  { status: 'exploring', label: t.roadExploring },
+];
+
+const icons: Record<string, string> = {
+  format: '<path d="M4 7h16M4 12h10M4 17h7"/><path d="m15 15 2 2 4-4"/>',
+  validate: '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  generate: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  dv: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h2M11 10h2M7 14h6M16 12.5h2"/>',
+};
+---
+
+<div class="home not-content" data-lang={lang}>
+  <!-- ═════════ HERO ═════════ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true">
+      <picture class="hero-img">
+        <source
+          type="image/webp"
+          srcset="/img/hero.webp 1620w, /img/hero-2k.webp 2048w, /img/hero-4k.webp 4096w"
+          sizes="100vw"
+        />
+        <img
+          src="/img/hero.jpg"
+          srcset="/img/hero.jpg 1620w, /img/hero-2k.jpg 2048w, /img/hero-4k.jpg 4096w"
+          sizes="100vw"
+          alt=""
+          width="1620"
+          height="1080"
+          fetchpriority="high"
+        />
+      </picture>
+      <canvas class="hero-rain"></canvas>
+      <div class="hero-shade"></div>
+    </div>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <a class="br-chip br-chip--highlight hero-badge" href={href(lang, 'docs/concepts/cnpj')} data-hero>
+          <span aria-hidden="true">★</span> {t.badge}
+        </a>
+        <h1 id="hero-title" class="hero-title" data-hero>
+          <span>{t.titleA}</span>
+          <span class="br-gradient-text">{t.titleB}</span>
+        </h1>
+        <p class="hero-sub" data-hero>{t.subtitle}</p>
+        <div class="hero-ctas" data-hero>
+          <a class="br-btn br-btn--primary" href={href(lang, 'docs')}>{t.ctaStart} <span aria-hidden="true">→</span></a>
+          <a class="br-btn br-btn--ghost" href={href(lang, 'docs/playground/cpf')}>{t.ctaPlay}</a>
+          <a class="br-btn br-btn--ghost" href={DOCS_REPO} rel="noopener">GitHub</a>
+        </div>
+        <div class="install" data-hero data-copy-label={t.copy} data-copied-label={t.copied}>
+          <div class="install-tabs" role="tablist" aria-label={lang === 'en' ? 'Language' : 'Linguagem'}>
+            {INSTALL_COMMANDS.map((c, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`install-tab-${c.id}`}
+                aria-controls="install-panel"
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                data-cmd={c.cmd}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+          <div class="install-line" id="install-panel" role="tabpanel" aria-labelledby="install-tab-js" tabindex="0">
+            <span class="install-prompt" aria-hidden="true">$</span>
+            <code class="install-cmd">{INSTALL_COMMANDS[0].cmd}</code>
+            <button type="button" class="install-copy" aria-live="polite">{t.copy}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo br-card" data-hero>
+        <div class="demo-bar">
+          <span class="dot g"></span><span class="dot y"></span><span class="dot b"></span>
+          <span class="demo-title">{t.demoTitle}</span>
+        </div>
+        <pre class="demo-body" data-valid={t.demoValid}><code>
+<span class="c">// cpf</span>
+<span class="l"><span class="p">›</span> <span class="in">cpfGen()</span></span>
+<span class="out">'83745910283'</span>
+<span class="l"><span class="p">›</span> <span class="in">cpfFmt(cpf)</span></span>
+<span class="out">'837.459.102-83'</span>
+<span class="l"><span class="p">›</span> <span class="in">cpfVal(cpf)</span></span>
+<span class="out ok">true</span>
+<span class="c">// cnpj · alphanumeric</span>
+<span class="l"><span class="p">›</span> <span class="in">cnpjGen({'{ format: true }'})</span></span>
+<span class="out">'1G.JTR.3J3/XSSA-96'</span>
+<span class="l"><span class="p">›</span> <span class="in">cnpjVal(cnpj)</span></span>
+<span class="out ok">true</span></code></pre>
+      </div>
+    </div>
+    <div class="hero-stripe" aria-hidden="true"></div>
+  </section>
+
+  <!-- ═════════ STATS ═════════ -->
+  <section class="stats" aria-label={t.statsEyebrow}>
+    <div class="wrap">
+      <ul class="stats-grid">
+        {statItems.map((s) => (
+          <li class="stat" data-reveal>
+            <span class="stat-value" data-count={s.value ?? ''}>{fmt(s.value)}</span>
+            <span class="stat-label">{s.label}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="stats-note">{t.statsNote}</p>
+    </div>
+  </section>
+
+  <!-- ═════════ FEATURES ═════════ -->
+  <section class="section" aria-labelledby="feat-title">
+    <div class="wrap">
+      <p class="br-eyebrow" data-reveal>{t.featEyebrow}</p>
+      <h2 id="feat-title" class="section-title" data-reveal>{t.featTitle}</h2>
+      <ul class="features">
+        {t.features.map((f) => (
+          <li class="feature br-card" data-reveal>
+            <svg viewBox="0 0 24 24" class="feature-icon" aria-hidden="true" set:html={icons[f.k]} />
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═════════ PARITY ═════════ -->
+  <section class="section parity" aria-labelledby="parity-title">
+    <div class="wrap parity-grid">
+      <div>
+        <p class="br-eyebrow" data-reveal>{t.parityEyebrow}</p>
+        <h2 id="parity-title" class="section-title" data-reveal>{t.parityTitle}</h2>
+        <p class="section-text" data-reveal>{t.parityText}</p>
+        <a class="br-btn br-btn--ghost" href={href(lang, 'docs/packages')} data-reveal>
+          {lang === 'en' ? 'Isolated vs. aggregator packages' : 'Pacotes isolados vs. agregadores'} →
+        </a>
+      </div>
+      <div class="parity-code" data-reveal>
+        <Tabs syncKey="lang">
+          {PARITY_SNIPPETS.map((s) => (
+            <TabItem label={s.label}><Code code={s.code} lang={s.lang} /></TabItem>
+          ))}
+        </Tabs>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ LANGUAGES ═════════ -->
+  <section class="section" aria-labelledby="lang-title">
+    <div class="wrap">
+      <p class="br-eyebrow" data-reveal>{t.langEyebrow}</p>
+      <h2 id="lang-title" class="section-title" data-reveal>{t.langTitle}</h2>
+      <ul class="langs">
+        {LANGUAGES.map((l) => {
+          const s = statByLang[l.slug];
+          return (
+            <li class="lang br-card" style={`--lang:${l.color}`} data-reveal>
+              <img src={l.icon} alt="" width="40" height="40" loading="lazy" />
+              <h3>{l.name}</h3>
+              <p class="lang-meta">
+                <span class="br-chip br-chip--success">v{s?.version ?? '—'}</span>
+                <span class="br-chip">{l.registryLabel}</span>
+              </p>
+              <p class="lang-dl">
+                {s?.monthly != null
+                  ? <><strong>{fmt(s.monthly)}</strong> {t.langDownloads}</>
+                  : <><strong>{fmt(s?.total ?? null)}</strong> {t.langTotal}</>}
+              </p>
+              <div class="lang-links">
+                <a href={href(lang, `docs/${l.slug}`)}>{t.langDocs} →</a>
+                <a href={l.repo} rel="noopener">GitHub</a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="soon" data-reveal>
+        <span class="br-eyebrow">{t.langSoon}</span>
+        <ul class="soon-list">
+          {PLANNED_LANGUAGES.map((l) => (
+            <li class="br-chip"><img src={l.icon} alt="" width="16" height="16" loading="lazy" />{l.name}</li>
+          ))}
+        </ul>
+        <p>{t.langSoonText} <a href={href(lang, 'docs/contributing')}>{t.ctaContribute} →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ ROADMAP ═════════ -->
+  <section class="section roadmap" aria-labelledby="road-title">
+    <div class="wrap">
+      <p class="br-eyebrow" data-reveal>{t.roadEyebrow}</p>
+      <h2 id="road-title" class="section-title" data-reveal>{t.roadTitle}</h2>
+      <ol class="phases">
+        {phases.map((p) => (
+          <li class={`phase phase--${p.status}`} data-reveal>
+            <h3><span class="phase-dot" aria-hidden="true"></span>{p.label}</h3>
+            <ul>
+              {ROADMAP.filter((r) => r.status === p.status).map((r) => (
+                <li class="road-item">
+                  <strong>{r.name[lang]}</strong>
+                  <span>{r.hint[lang]}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      <p data-reveal><a class="br-btn br-btn--ghost" href={href(lang, 'docs/roadmap')}>{t.roadMore} →</a></p>
+    </div>
+  </section>
+
+  <!-- ═════════ CTA ═════════ -->
+  <section class="section cta" aria-labelledby="cta-title">
+    <div class="wrap cta-box" data-reveal>
+      <h2 id="cta-title" class="section-title">{t.ctaTitle}</h2>
+      <p class="section-text">{t.ctaText}</p>
+      <div class="hero-ctas">
+        <a class="br-btn br-btn--primary" href={href(lang, 'docs/contributing')}>{t.ctaContribute}</a>
+        <a class="br-btn br-btn--ghost" href={`${DOCS_REPO}/issues/new/choose`} rel="noopener">{t.ctaIssue}</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .home {
+    --wrap: 76rem;
+    font-family: var(--br-font-body);
+    color: var(--br-text);
+    overflow-x: clip;
+  }
+  /* Break out of Starlight's centered content column. */
+  .home > section {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+  .wrap {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: max(1rem, 4vw);
+  }
+
+  /* ── Hero (always dark: it sits on the flag photo) */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: min(56rem, calc(100svh - var(--sl-nav-height, 4rem)));
+    display: grid;
+    align-items: center;
+    padding-block: 5rem 6rem;
+    margin-top: calc(-1 * var(--sl-content-pad-y, 1.5rem) - 1.5rem);
+    color: var(--cinza-50);
+    overflow: hidden;
+    background: var(--cinza-950);
+  }
+  .hero-bg, .hero-img, .hero-rain, .hero-shade { position: absolute; inset: 0; }
+  .hero-bg { z-index: -1; }
+  .hero-img { display: block; width: 100%; height: 100%; opacity: 0.55; transform-origin: 30% 50%; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 30% center; }
+  .hero-rain { width: 100%; height: 100%; mix-blend-mode: screen; }
+  .hero-shade {
+    background:
+      radial-gradient(60rem 40rem at 15% 40%, rgb(1 22 10 / 0.25), transparent 70%),
+      linear-gradient(90deg, rgb(6 10 8 / 0.92) 0%, rgb(6 10 8 / 0.7) 45%, rgb(6 10 8 / 0.35) 100%),
+      linear-gradient(0deg, var(--cinza-950) 0%, transparent 30%);
+  }
+  .hero-stripe { position: absolute; inset: auto 0 0 0; height: 4px; background: var(--br-gradient-flag); }
+  .hero-grid { display: grid; gap: 3rem; grid-template-columns: 1fr; align-items: center; width: 100%; }
+  @media (min-width: 64rem) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; } }
+
+  .hero-badge { text-decoration: none; font-size: 0.78rem; padding: 0.35rem 0.8rem; }
+  .hero-title {
+    margin: 1.25rem 0 0;
+    font: 700 var(--br-text-display) / 1.02 var(--br-font-display);
+    letter-spacing: -0.035em;
+    color: #fff;
+  }
+  .hero-title span { display: block; }
+  .hero .br-gradient-text { background-image: linear-gradient(100deg, var(--verde-300), var(--amarelo-300) 60%, var(--azul-200)); }
+  .hero-sub { margin: 1.5rem 0 0; max-width: 38rem; font-size: var(--br-text-lg); line-height: 1.6; color: var(--cinza-200); }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .hero .br-btn--ghost { color: #fff; background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.18); }
+
+  .install { margin-top: 2rem; max-width: 30rem; }
+  .install-tabs { display: flex; gap: 0.25rem; }
+  .install-tabs button {
+    font: 600 0.75rem/1 var(--br-font-mono); padding: 0.45rem 0.7rem; cursor: pointer;
+    color: var(--cinza-300); background: transparent; border: 1px solid transparent; border-bottom: 0;
+    border-radius: 0.5rem 0.5rem 0 0;
+  }
+  .install-tabs button[aria-selected='true'] { color: var(--amarelo-300); background: rgb(0 0 0 / 0.45); border-color: rgb(255 255 255 / 0.12); }
+  .install-line {
+    display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.7rem 0.7rem 1rem;
+    background: rgb(0 0 0 / 0.45); border: 1px solid rgb(255 255 255 / 0.12); border-radius: 0 0.75rem 0.75rem 0.75rem;
+    backdrop-filter: blur(8px);
+  }
+  .install-prompt { color: var(--verde-300); font-family: var(--br-font-mono); }
+  .install-cmd { flex: 1; font: 500 0.95rem var(--br-font-mono); color: #fff; background: none; overflow-x: auto; white-space: nowrap; }
+  .install-copy {
+    font: 600 0.75rem/1 var(--br-font-body); padding: 0.5rem 0.75rem; border-radius: 0.5rem; cursor: pointer;
+    color: var(--verde-950); background: var(--verde-300); border: 0;
+  }
+
+  .demo { background: rgb(6 10 8 / 0.72); border-color: rgb(255 255 255 / 0.1); overflow: hidden; }
+  .demo-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.7rem 1rem; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
+  .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+  .dot.g { background: var(--verde-400); } .dot.y { background: var(--amarelo-400); } .dot.b { background: var(--azul-400); }
+  .demo-title { margin-left: 0.5rem; font: 500 0.72rem var(--br-font-mono); color: var(--cinza-400); }
+  .demo-body {
+    margin: 0; padding: 1rem 1.25rem 1.25rem; min-height: 21rem;
+    font: 0.88rem/1.7 var(--br-font-mono); color: var(--cinza-100); background: none; white-space: pre-wrap; word-break: break-all;
+  }
+  .demo-body :global(.c) { color: var(--cinza-500); }
+  .demo-body :global(.p) { color: var(--amarelo-400); }
+  .demo-body :global(.in) { color: #fff; }
+  .demo-body :global(.out) { color: var(--verde-300); padding-left: 1.1rem; }
+  .demo-body :global(.ok)::after { content: '  ✓ ' attr(data-label); color: var(--verde-400); }
+  .demo-body :global(.caret) { display: inline-block; width: 0.55em; height: 1.1em; vertical-align: text-bottom; background: var(--amarelo-400); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ── Stats */
+  .stats { padding-block: 3rem; background: var(--br-bg-raised); border-bottom: 1px solid var(--br-border); }
+  .stats-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  @media (min-width: 50rem) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat { display: flex; flex-direction: column; gap: 0.25rem; padding-left: 1rem; border-left: 3px solid var(--br-primary); }
+  .stat:nth-child(2) { border-color: var(--br-highlight); }
+  .stat:nth-child(3) { border-color: var(--br-info); }
+  .stat-value { font: 700 var(--br-text-3xl) / 1 var(--br-font-display); font-variant-numeric: tabular-nums; }
+  .stat-label { color: var(--br-text-muted); font-size: var(--br-text-sm); }
+  .stats-note { margin: 1.5rem 0 0; font-size: var(--br-text-xs); color: var(--br-text-subtle); }
+
+  /* ── Sections */
+  .section { padding-block: clamp(4rem, 8vw, 7rem); }
+  .section-title { margin: 0.75rem 0 0; font: 700 var(--br-text-3xl) / 1.1 var(--br-font-display); letter-spacing: -0.03em; max-width: 40rem; }
+  .section-text { margin: 1rem 0 1.5rem; color: var(--br-text-muted); font-size: var(--br-text-lg); line-height: 1.6; max-width: 34rem; }
+
+  .features { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .feature { padding: 1.5rem; transition: transform var(--br-duration) var(--br-ease), box-shadow var(--br-duration) var(--br-ease); }
+  .feature:hover { transform: translateY(-4px); box-shadow: var(--br-glow); }
+  .feature-icon { width: 2.5rem; height: 2.5rem; padding: 0.5rem; border-radius: 0.75rem; fill: none; stroke: var(--br-primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; background: color-mix(in oklab, var(--br-primary) 14%, transparent); }
+  .feature:nth-child(2) .feature-icon { stroke: var(--br-info); background: color-mix(in oklab, var(--br-info) 14%, transparent); }
+  .feature:nth-child(3) .feature-icon { stroke: var(--amarelo-500); background: color-mix(in oklab, var(--amarelo-400) 16%, transparent); }
+  .feature h3 { margin: 1rem 0 0.4rem; font: 600 var(--br-text-xl) var(--br-font-display); }
+  .feature p { margin: 0; color: var(--br-text-muted); line-height: 1.55; }
+
+  .parity { background: radial-gradient(50rem 30rem at 85% 50%, color-mix(in oklab, var(--azul-500) 18%, transparent), transparent 70%); }
+  .parity-grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 64rem) { .parity-grid { grid-template-columns: 0.8fr 1.2fr; } }
+  .parity-code { min-width: 0; }
+
+  .langs { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .lang { position: relative; padding: 1.5rem; overflow: hidden; }
+  .lang::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--lang); }
+  .lang h3 { margin: 1rem 0 0.5rem; font: 600 var(--br-text-lg) var(--br-font-display); }
+  .lang-meta { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0; }
+  .lang-dl { margin: 1rem 0; color: var(--br-text-muted); font-size: var(--br-text-sm); }
+  .lang-dl strong { color: var(--br-text); font: 700 var(--br-text-xl) var(--br-font-display); }
+  .lang-links { display: flex; gap: 1rem; font-weight: 600; font-size: var(--br-text-sm); }
+  .lang-links a { color: var(--br-primary); text-decoration: none; }
+  .lang-links a:hover { text-decoration: underline; }
+  .soon { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 1px dashed var(--br-border-strong); border-radius: var(--br-radius-lg); }
+  .soon-list { list-style: none; padding: 0; margin: 0.75rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .soon-list img { margin-right: 0.25rem; }
+  .soon p { margin: 0; color: var(--br-text-muted); }
+  .soon a { color: var(--br-primary); }
+
+  .roadmap { background: var(--br-bg-raised); border-block: 1px solid var(--br-border); }
+  .phases { list-style: none; padding: 0; margin: 2.5rem 0 2rem; display: grid; gap: 1.5rem; }
+  @media (min-width: 56rem) { .phases { grid-template-columns: repeat(3, 1fr); } }
+  .phase h3 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; font: 600 var(--br-text-lg) var(--br-font-display); }
+  .phase-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--br-success); box-shadow: 0 0 0 4px color-mix(in oklab, var(--br-success) 25%, transparent); }
+  .phase--next .phase-dot { background: var(--br-highlight); box-shadow: 0 0 0 4px color-mix(in oklab, var(--br-highlight) 25%, transparent); }
+  .phase--exploring .phase-dot { background: var(--br-info); box-shadow: 0 0 0 4px color-mix(in oklab, var(--br-info) 25%, transparent); }
+  .phase ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .road-item { display: flex; flex-direction: column; padding: 0.75rem 1rem; border-radius: var(--br-radius-md); background: var(--br-surface); border: 1px solid var(--br-border); }
+  .phase--done .road-item { border-left: 3px solid var(--br-success); }
+  .phase--next .road-item { border-left: 3px solid var(--br-highlight); }
+  .phase--exploring .road-item { border-left: 3px solid var(--br-info); }
+  .road-item span { font-size: var(--br-text-sm); color: var(--br-text-muted); }
+
+  .cta-box {
+    text-align: center; padding-block: 3.5rem; border-radius: var(--br-radius-lg); position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--verde-800), var(--azul-700)); color: #fff;
+  }
+  .cta-box .section-title, .cta-box .section-text { margin-inline: auto; }
+  .cta-box .section-text { color: var(--cinza-200); }
+  .cta-box .hero-ctas { justify-content: center; }
+  .cta-box .br-btn--ghost { color: #fff; background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.25); }
+  .cta { padding-inline: max(1rem, 4vw); }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { cpfGen, cpfFmt, cpfVal, cnpjGen, cnpjVal } from 'br-utils';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.querySelector<HTMLElement>('.home')!;
+  const locale = root.dataset.lang === 'en' ? 'en-US' : 'pt-BR';
+
+  // ── Install command switcher + copy
+  const install = root.querySelector<HTMLElement>('.install')!;
+  const cmdEl = install.querySelector('.install-cmd')!;
+  const panelEl = install.querySelector<HTMLElement>('.install-line')!;
+  const copyBtn = install.querySelector<HTMLButtonElement>('.install-copy')!;
+  const cmdTabs = [...install.querySelectorAll<HTMLButtonElement>('[data-cmd]')];
+  const selectCmd = (btn: HTMLButtonElement): void => {
+    for (const b of cmdTabs) {
+      const selected = b === btn;
+      b.setAttribute('aria-selected', String(selected));
+      b.tabIndex = selected ? 0 : -1;
+    }
+    panelEl.setAttribute('aria-labelledby', btn.id);
+    cmdEl.textContent = btn.dataset.cmd!;
+  };
+  for (const btn of cmdTabs) {
+    btn.addEventListener('click', () => selectCmd(btn));
+    btn.addEventListener('keydown', (event) => {
+      const current = cmdTabs.indexOf(btn);
+      const next =
+        event.key === 'ArrowRight' ? (current + 1) % cmdTabs.length
+        : event.key === 'ArrowLeft' ? (current - 1 + cmdTabs.length) % cmdTabs.length
+        : event.key === 'Home' ? 0
+        : event.key === 'End' ? cmdTabs.length - 1
+        : null;
+      if (next === null) return;
+      event.preventDefault();
+      cmdTabs[next].focus();
+      selectCmd(cmdTabs[next]);
+    });
+  }
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(cmdEl.textContent ?? '');
+      copyBtn.textContent = install.dataset.copiedLabel!;
+      setTimeout(() => (copyBtn.textContent = install.dataset.copyLabel!), 1600);
+    } catch { /* clipboard blocked: the command stays selectable */ }
+  });
+
+  // ── Binary rain (canvas), paused when off-screen
+  const canvas = root.querySelector<HTMLCanvasElement>('.hero-rain')!;
+  const ctx = canvas.getContext('2d')!;
+  const size = 16;
+  let drops: number[] = [];
+  let running = false;
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = canvas.clientHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drops = Array.from({ length: Math.ceil(canvas.clientWidth / size) }, () => Math.random() * -50);
+  };
+  const draw = () => {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    ctx.fillStyle = 'rgba(6, 10, 8, 0.12)';
+    ctx.fillRect(0, 0, w, h);
+    ctx.font = `600 ${size - 2}px "JetBrains Mono Variable", monospace`;
+    drops.forEach((y, i) => {
+      const x = i * size;
+      if (x < w * 0.4) return; // keep the copy side calm
+      const fade = Math.min(1, (x - w * 0.4) / (w * 0.25));
+      const r = Math.random();
+      ctx.fillStyle = r > 0.97 ? `rgba(255,223,0,${fade})` : r > 0.9 ? `rgba(143,220,176,${fade})` : `rgba(31,181,101,${0.75 * fade})`;
+      ctx.fillText(Math.random() > 0.5 ? '1' : '0', x, y * size);
+      drops[i] = y * size > h && Math.random() > 0.975 ? 0 : y + 1;
+    });
+  };
+  let last = 0;
+  const loop = (t: number) => {
+    if (!running) return;
+    if (t - last > 55) { draw(); last = t; }
+    requestAnimationFrame(loop);
+  };
+  resize();
+  addEventListener('resize', resize);
+  if (reduced) {
+    for (let i = 0; i < 60; i++) draw();
+  } else {
+    new IntersectionObserver(([e]) => {
+      running = e.isIntersecting;
+      if (running) requestAnimationFrame(loop);
+    }).observe(canvas);
+  }
+
+  // ── Live demo: real br-utils output, typed out by a GSAP timeline
+  const demo = root.querySelector<HTMLElement>('.demo-body code')!;
+  const validLabel = root.querySelector<HTMLElement>('.demo-body')!.dataset.valid!;
+  const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
+  const script = () => {
+    const cpf = cpfGen();
+    const cnpj = cnpjGen({ format: true });
+    return [
+      { c: '// cpf' },
+      { in: 'cpfGen()', out: `'${cpf}'` },
+      { in: 'cpfFmt(cpf)', out: `'${cpfFmt(cpf)}'` },
+      { in: 'cpfVal(cpf)', out: String(cpfVal(cpf)), ok: true },
+      { c: '// cnpj · alphanumeric' },
+      { in: 'cnpjGen({ format: true })', out: `'${cnpj}'` },
+      { in: 'cnpjVal(cnpj)', out: String(cnpjVal(cnpj)), ok: true },
+    ];
+  };
+  const play = () => {
+    const lines = script();
+    demo.innerHTML = '';
+    const tl = gsap.timeline({ onComplete: () => void gsap.delayedCall(3.5, play) });
+    for (const line of lines) {
+      const el = document.createElement('span');
+      el.style.display = 'block';
+      demo.append(el);
+      if ('c' in line) {
+        tl.call(() => (el.innerHTML = `<span class="c">${line.c}</span>`));
+        continue;
+      }
+      const typed = { n: 0 };
+      tl.call(() => (el.innerHTML = '<span class="p">›</span> <span class="in"></span><span class="caret"></span>'))
+        .to(typed, {
+          n: line.in.length, duration: line.in.length * 0.045, ease: 'none',
+          onUpdate: () => (el.querySelector('.in')!.textContent = line.in.slice(0, Math.round(typed.n))),
+        })
+        .call(() => {
+          el.querySelector('.caret')?.remove();
+          const out = document.createElement('span');
+          out.className = `out${line.ok ? ' ok' : ''}`;
+          out.style.display = 'block';
+          if (line.ok) out.dataset.label = validLabel;
+          out.innerHTML = esc(line.out!);
+          el.append(out);
+          gsap.from(out, { opacity: 0, x: -8, duration: 0.3 });
+        })
+        .to({}, { duration: 0.35 });
+    }
+  };
+
+  // ── Entrance + scroll animations (content is visible without JS; GSAP only animates *from* hidden)
+  if (!reduced) {
+    gsap.from('[data-hero]', { y: 28, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1 });
+    gsap.fromTo('.hero-img', { scale: 1.12 }, { scale: 1, duration: 2.4, ease: 'power2.out' });
+    gsap.to('.hero-img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    ScrollTrigger.batch('[data-reveal]', {
+      start: 'top 88%',
+      once: true,
+      onEnter: (els) => gsap.from(els, { y: 32, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 }),
+    });
+    const nf = new Intl.NumberFormat(locale);
+    root.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+      const end = Number(el.dataset.count);
+      if (!el.dataset.count || Number.isNaN(end)) return;
+      const v = { n: 0 };
+      gsap.to(v, {
+        n: end, duration: 1.6, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        onUpdate: () => (el.textContent = nf.format(Math.round(v.n))),
+      });
+    });
+    play();
+  }
+</script>

@@ -1,93 +1,90 @@
 # BR Utils documentation site
 
-This repository is the [Docusaurus](https://docusaurus.io/) site for the **BR Utils** initiative: format, generate, and validate Brazilian CPF and CNPJ identifiers across programming languages.
+Source of <https://brutils.lacus.solutions>: the docs for the **BR Utils** libraries (CPF/CNPJ for JavaScript, PHP, Python and Ruby).
 
-Live site: <https://brutils.lacus.solutions>
+Built with [Astro](https://astro.build) + [Starlight](https://starlight.astro.build), animated with [GSAP](https://gsap.com), deployed on Vercel.
 
 ## Setup
 
-Requires **Node.js >= 22** and [Bun](https://bun.sh/).
+Requires Node.js 26.13+ (see `.nvmrc`) and [Bun](https://bun.sh) 1.4+ (see `.bun-version`).
 
-```bash
+```sh
 bun install
-bun run dev      # sync READMEs, then start the local server
-bun run build    # sync READMEs, then production build
-bun run serve    # preview the production build
+bun run dev       # http://localhost:4321
+bun run build     # static output in dist/ (fetches live registry stats)
+bun run preview   # serves the production build locally
+bun run lint      # ESLint (use lint:fix to auto-fix)
+bun run type-check
+bun run commit    # interactive conventional-commit prompt
+bun run release   # Semantic Release (CI / maintainers only)
 ```
 
-## Architecture
+## Git hooks
 
-| URL | What |
-|-----|------|
-| `/` | Marketing homepage |
-| `/docs` | Language picker |
-| `/docs/js`, `/docs/php`, `/docs/python`, `/docs/ruby` | Per-language docs (independently versioned) |
-| `/en/...` | English locale (default locale is **pt-BR**, unprefixed) |
+Husky installs hooks on `bun install`:
 
-Each supported language is its own `@docusaurus/plugin-content-docs` instance (`docs-js`, `docs-php`, `docs-python`, `docs-ruby`). Java, Go, and Rust appear on the homepage as “coming soon” and do not have a docs instance yet.
+- **pre-commit** — `lint-staged` runs `eslint --fix` on staged `*.{js,cjs,mjs,ts,mts,json,jsonc,md}` files.
+- **commit-msg** — `commitlint` validates the message against Conventional Commits (`.commitlintrc`).
+- **pre-push** — runs `bun run type-check` and `bun run build`.
 
-## Internationalization
+If a hook rejects your commit or push, fix the reported problem instead of bypassing it with `--no-verify`.
 
-- Default locale: `pt-BR` at `/` (no prefix). English is `/en/`.
-- Do **not** use `/pt` or `/pt-BR` — those aliases redirect to the unprefixed path.
-- English translations live in `i18n/en/`.
-- `docusaurus start` serves **one locale at a time**. Use `bun run dev` for Portuguese and `bun run dev:en` for English (`http://localhost:3000/en/`). To try the navbar locale switch, use `bun run build && bun run serve`.
-- English Getting Started pages live under:
+## Structure
 
-  `i18n/en/docusaurus-plugin-content-docs-<pluginId>/current/`
+| Path                                                             | What                                                                                       |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `astro.config.mjs`                                               | Site URL, locales, sidebar, Starlight overrides and custom CSS.                            |
+| `src/content/docs/{pt-br,en}/docs/`                              | All doc pages, Markdown/MDX. Same file names in both locales.                              |
+| `src/content.config.ts`                                          | Starlight content collections (`docs` and `i18n`).                                         |
+| `src/pages/index.astro`                                          | `/`: redirects to the visitor's language (saved choice → browser language → pt-BR).        |
+| `src/pages/[lang]/index.astro`                                   | Home page per locale (`src/components/home/Home.astro`).                                   |
+| `src/components/home/`                                           | Landing page sections, roadmap, stats and snippets.                                        |
+| `src/components/playground/`                                     | Interactive playground, runs the real `br-utils` npm package client-side.                  |
+| `src/components/docs/`                                           | Package tables, name matrix, dependency graph, design-system specimens.                    |
+| `src/components/overrides/`                                      | Starlight overrides: `Head` (analytics + locale memory), `Footer`, `Hero`.                 |
+| `src/data/site.ts`                                               | Languages, package names per registry, links. **Single source for package data.**          |
+| `src/data/stats.ts`                                              | npm / Packagist / PyPI / RubyGems / GitHub stats, fetched at build time.                   |
+| `src/data/home.ts`                                               | Home copy (both locales) and roadmap items.                                                |
+| `src/data/snippets.ts`                                           | The same calls in every language (API parity) and install commands.                        |
+| `src/styles/tokens.css`                                          | "Verde-Amarelo" design tokens. `starlight.css` maps them onto Starlight.                   |
+| `vercel.json`                                                    | Trailing-slash policy and redirects for legacy URLs.                                       |
+| `.github/`                                                       | Workflows (release, project dates, license years, PR author assignment) and their scripts. |
+| `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/` | Linting, staged-file checks, commit-message validation and Git hooks.                      |
+| `.releaserc`, `.nvmrc`, `.bun-version`                           | Semantic Release config and Node/Bun version pins.                                         |
+| `AGENTS.md`, `.agents/`                                          | AI agent guidelines and task-specific context harnesses.                                   |
 
-## README sync
+## Writing docs
 
-Docs Getting Started pages are **generated** from each language repo’s root README. Do not edit the generated markdown by hand — change the README in `br-utils-js` (etc.) instead.
+- Edit the Markdown under `src/content/docs/`. Update **both** `pt-br` and `en`.
+- New page: add the file in both locales with matching paths, then add its slug to `sidebar` in `astro.config.mjs`.
+- Frontmatter requires at least `title` and `description`; use `sidebar.label` for the nav label.
+- Links between pages use locale-relative paths (`/pt-br/docs/...`, `/en/docs/...`) — there is no unprefixed default locale.
+- Stats refresh on every build. Trigger a redeploy (or a scheduled deploy hook) to update them.
+- Keep `/` redirect logic and the canonical URL (`https://brutils.lacus.solutions`) intact.
 
-```bash
-bun run sync
-```
+## Contributing
 
-This also runs automatically as `predev` and `prebuild`.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, Git hooks, validation, code style, and the pull request process.
 
-**Read order:** local sibling folder first (`../js/README.md`, `../php`, `../python`, `../ruby`), then GitHub raw content (`https://raw.githubusercontent.com/LacusSolutions/<repo>/main/...`) when the sibling clone is missing (CI / Vercel).
+## Agents
 
-| Locale | Source file | Output |
-|--------|-------------|--------|
-| pt-BR | `README.pt.md` | `docs/<lang>/getting-started.md` |
-| en | `README.md` | `i18n/en/docusaurus-plugin-content-docs-docs-<lang>/current/getting-started.md` |
+AI agents should start with [`AGENTS.md`](AGENTS.md) for baseline rules and [`.agents/README.md`](.agents/README.md) for the catalog of task-specific context files (site architecture, docs authoring, components, design system, data & stats, CI). `.agents/` is the source of truth for task harnesses; `AGENTS.md` links to it.
 
-The shared transform (`scripts/transform-readme.mjs`):
+## CI
 
-- strips the cover image, CI/license badge rows, and “read in the other language” blockquotes
-- rewrites remaining relative links/images to GitHub blob/raw URLs
-- injects Docusaurus front matter (`id: getting-started`, `slug: /` so the page is `/docs/<lang>`)
-- adds an MDX comment (`{/* AUTO-GENERATED ... */}`) rather than an HTML `<!-- -->` comment, which MDX rejects
+| Workflow               | Trigger                         | What it does                                                                                                                                                                                      |
+| ---------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`               | Push/PR to `main` + manual      | Runs `bun run lint`, `bun run type-check`, `bun run build` and the project-dates Node tests.                                                                                                      |
+| `project-dates.yml`    | Daily cron (23:50 UTC) + manual | Reconciles Start/End dates on organization Project 1 from issue/PR timelines. Manual runs default to dry-run. Needs `PROJECTS_TOKEN`. See [`.github/PROJECT_DATES.md`](.github/PROJECT_DATES.md). |
+| `license-update.yml`   | Yearly (Jan 1) + manual         | Bumps the copyright year in every `LICENSE` file and opens a PR.                                                                                                                                  |
+| `pr-author-assign.yml` | PR opened/reopened/synchronized | Assigns the PR author.                                                                                                                                                                            |
+| `release.yml`          | Push to `main` + manual         | Runs **semantic-release** (`.releaserc`): analyzes Conventional Commits, tags the release and creates a GitHub Release. First release is `v1.0.0`.                                                |
 
-Shared pipeline: `scripts/transform-readme.mjs`. Orchestration: `scripts/sync-readmes.mjs`.
+The project-dates workflow lives only in this repository so a single job covers the whole organization Project — do not copy it into language repos.
 
-## Versioning
+## Releases
 
-Each language versions independently. Do not run this until you are ready to freeze a snapshot:
-
-```bash
-bunx docusaurus docs:version:docs-js 1.2.0
-bunx docusaurus docs:version:docs-php 1.2.0
-bunx docusaurus docs:version:docs-python 1.2.0
-bunx docusaurus docs:version:docs-ruby 1.2.0
-```
-
-That creates `<pluginId>_versions.json`, `<pluginId>_versioned_docs/`, and `<pluginId>_versioned_sidebars/` at the site root. The navbar version dropdown stays hidden until a language has more than one version.
-
-## File map
-
-| Path | Role |
-|------|------|
-| `src/data/languages.ts` | Language registry (homepage, `/docs`, navbar) |
-| `src/pages/index.tsx` | Homepage |
-| `src/pages/docs/index.tsx` | Language picker |
-| `src/theme/NavbarItem/` | Programming-language + scoped version dropdowns |
-| `scripts/sync-readmes.mjs` | README → Getting Started |
-| `docs/<lang>/` | Default-locale (pt-BR) docs |
-| `sidebars/<lang>.ts` | Autogenerated sidebars |
-| `docusaurus.config.ts` | Multi-instance plugins, i18n, navbar |
-
-## License
-
-MIT. See [LICENSE](./LICENSE).
+- Versioning uses **semantic-release** (`.releaserc`): `feat` → minor, `fix`/`docs`/`chore`/`ci`/`style`/`refactor`/`perf`/`test` → patch, `BREAKING CHANGE` → major.
+- `release.yml` runs `bun run release` on every push to `main` (or manually via `workflow_dispatch`), using Node from `.nvmrc` and Bun from `.bun-version`.
+- The package is private — nothing is published to npm; releases are GitHub Releases/tags plus the Vercel deployment to <https://brutils.lacus.solutions>.
+- Do not bump `version` in `package.json` or create release tags by hand; semantic-release owns them.

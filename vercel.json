@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "bunVersion": "1.4.x",
+  "buildCommand": "bun run build",
+  "installCommand": "bun install",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/docs/:lang/getting-started",
+      "destination": "/pt-br/docs/:lang/",
+      "permanent": true
+    },
+    {
+      "source": "/en/docs/:lang/getting-started",
+      "destination": "/en/docs/:lang/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/docs/:lang/getting-started",
+      "destination": "/pt-br/docs/:lang/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-BR/docs/:lang/getting-started",
+      "destination": "/pt-br/docs/:lang/",
+      "permanent": true
+    },
+    { "source": "/docs", "destination": "/pt-br/docs/", "permanent": true },
+    { "source": "/docs/:path*", "destination": "/pt-br/docs/:path*", "permanent": true },
+    { "source": "/pt/:path*", "destination": "/pt-br/:path*", "permanent": true },
+    { "source": "/pt-BR/:path*", "destination": "/pt-br/:path*", "permanent": true }
+  ]
+}

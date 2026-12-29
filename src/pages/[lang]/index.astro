@@ -1,0 +1,45 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Home from '../../components/home/Home.astro';
+import { homeStrings } from '../../data/home';
+import { DOCS_REPO, LOCALES, SITE_PUBLISHED, type Lang } from '../../data/site';
+
+export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
+const t = homeStrings(lang);
+const site = Astro.site ?? new URL('https://brutils.lacus.solutions');
+const orgId = `${site.origin}/#organization`;
+const websiteId = `${site.origin}/#website`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'BR Utils',
+  description: t.metaDescription,
+  codeRepository: DOCS_REPO,
+  license: 'https://opensource.org/license/mit',
+  programmingLanguage: ['JavaScript', 'TypeScript', 'PHP', 'Python', 'Ruby'],
+  inLanguage: lang === 'en' ? 'en' : 'pt-BR',
+  url: new URL(Astro.url.pathname, site).href,
+  image: new URL('/img/social-media.jpg', site).href,
+  datePublished: SITE_PUBLISHED,
+  author: { '@id': orgId },
+  publisher: { '@id': orgId },
+  isPartOf: { '@id': websiteId },
+};
+const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+---
+
+<StarlightPage
+  frontmatter={{
+    title: t.metaTitle,
+    description: t.metaDescription,
+    template: 'splash',
+    hero: { title: t.metaTitle }, /* rendered as nothing by the Hero override; Home draws its own */
+    editUrl: false,
+    lastUpdated: false,
+    head: [{ tag: 'script', attrs: { type: 'application/ld+json' }, content: jsonLdString }],
+  }}
+>
+  <Home lang={lang} />
+</StarlightPage>

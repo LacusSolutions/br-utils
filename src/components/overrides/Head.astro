@@ -1,0 +1,80 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+import Analytics from '@vercel/analytics/astro';
+import { DOCS_REPO, ORG, SITE_PUBLISHED } from '../../data/site';
+
+const site = Astro.site ?? new URL('https://brutils.lacus.solutions');
+const pathname = Astro.url.pathname;
+const route = Astro.locals.starlightRoute;
+const is404 = route?.id === '404' || pathname === '/404/' || pathname.startsWith('/404.');
+const canonical = new URL(pathname, site).href;
+const lang = route?.entryMeta?.lang ?? 'pt-BR';
+const isHome = /^\/(?:pt-br|en)\/?$/.test(pathname);
+const orgId = `${site.origin}/#organization`;
+const websiteId = `${site.origin}/#website`;
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': orgId,
+  name: 'Lacus Solutions',
+  url: ORG,
+  sameAs: [ORG, DOCS_REPO],
+  logo: {
+    '@type': 'ImageObject',
+    url: new URL('/img/logo-lacus.svg', site).href,
+  },
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': websiteId,
+  name: 'BR Utils',
+  url: new URL('/', site).href,
+  inLanguage: ['pt-BR', 'en'],
+  publisher: { '@id': orgId },
+};
+
+const pageTitle = route?.entry?.data?.title;
+const pageDescription = route?.entry?.data?.description;
+const article =
+  !is404 && !isHome && pageTitle
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        articleSection: 'Documentation',
+        headline: pageTitle,
+        description: pageDescription ?? '',
+        url: canonical,
+        mainEntityOfPage: canonical,
+        inLanguage: lang,
+        isPartOf: { '@id': websiteId },
+        author: { '@id': orgId },
+        publisher: { '@id': orgId },
+        image: new URL('/img/social-media.jpg', site).href,
+        datePublished: SITE_PUBLISHED,
+        dateModified: route?.lastUpdated?.toISOString() ?? SITE_PUBLISHED,
+      }
+    : null;
+
+const robots = is404
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const jsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+---
+
+<Default />
+<Analytics />
+<meta name="robots" content={robots} />
+<script type="application/ld+json" set:html={jsonLd(website)} />
+<script type="application/ld+json" set:html={jsonLd(organization)} />
+{article && <script type="application/ld+json" set:html={jsonLd(article)} />}
+<!-- Remember the last locale the visitor read, so "/" sends them back to it. -->
+{!is404 && (
+  <script is:inline>
+    try {
+      localStorage.setItem('br-utils:lang', document.documentElement.lang);
+    } catch {}
+  </script>
+)}

@@ -1,55 +1,57 @@
 {
   "name": "@br-utils/docs",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "author": {
     "name": "Julio L. Muller",
     "url": "https://github.com/juliolmuller"
   },
   "scripts": {
-    "sync": "node scripts/sync-readmes.mjs",
-    "predev": "node scripts/sync-readmes.mjs",
-    "prebuild": "node scripts/sync-readmes.mjs",
-    "dev": "docusaurus start",
-    "dev:en": "docusaurus start --locale en",
-    "build": "docusaurus build",
-    "swizzle": "docusaurus swizzle",
-    "deploy": "docusaurus deploy",
-    "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "prepare": "husky",
+    "commit": "commit",
+    "release": "semantic-release",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "type-check": "astro check",
+    "lint": "eslint",
+    "lint:fix": "bun run lint --fix"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=26.13",
+    "bun": ">=1.4.0"
   },
   "dependencies": {
-    "@docusaurus/core": "3.10.2",
-    "@docusaurus/faster": "3.10.2",
-    "@docusaurus/plugin-vercel-analytics": "^3.10.2",
-    "@docusaurus/preset-classic": "3.10.2",
-    "@mdx-js/react": "^3.1.1",
-    "clsx": "^2.1.1",
-    "prism-react-renderer": "^2.4.1",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "@astrojs/starlight": "0.43.4",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@lacussoft/cnpj-dv": "1.1.1",
+    "@lacussoft/cpf-dv": "1.0.2",
+    "@vercel/analytics": "^2.0.1",
+    "astro": "7.5.4",
+    "br-utils": "3.0.2",
+    "gsap": "3.15.1",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "3.10.2",
-    "@docusaurus/tsconfig": "3.10.2",
-    "@docusaurus/types": "3.10.2",
-    "typescript": "~5.6.2"
-  },
-  "browserslist": {
-    "production": [
-      ">0.5%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 3 chrome version",
-      "last 3 firefox version",
-      "last 5 safari version"
-    ]
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/prompt-cli": "^21.3.0",
+    "@semantic-release/commit-analyzer": "^14.0.0",
+    "@semantic-release/git": "^12.0.0",
+    "@semantic-release/github": "^13.0.2",
+    "@semantic-release/npm": "^14.0.1",
+    "@semantic-release/release-notes-generator": "^15.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-any": "^3.0.0-beta.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "semantic-release": "^26.0.3",
+    "typescript": "~6.0.3"
   }
 }

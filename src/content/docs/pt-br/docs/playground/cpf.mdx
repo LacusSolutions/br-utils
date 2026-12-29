@@ -1,0 +1,25 @@
+---
+title: Playground de CPF
+description: Valide, formate, gere e calcule os dígitos verificadores de CPF no navegador, e copie a mesma chamada em JavaScript, PHP, Python ou Ruby.
+sidebar:
+  label: CPF
+---
+
+import Playground from '../../../../../components/playground/Playground.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Tudo abaixo roda o pacote real [`br-utils`](https://www.npmjs.com/package/br-utils) **no seu navegador**. Nada do que você digita sai da sua máquina. Escolha uma ferramenta, mude a entrada ou as opções e copie a chamada equivalente na sua linguagem.
+
+<Playground kind="cpf" />
+
+## Experimente
+
+- **Valide** `111.444.777-35` e depois troque o último dígito. A pontuação é ignorada, então `11144477735` também funciona.
+- **Valide** `111.111.111-11`. Os dígitos batem, mas sequências repetidas são rejeitadas.
+- **Formate** com *Mascarar dígitos* ligado e mude o intervalo. Coloque o início acima de `10` para ver o erro `CpfFormatterOptionsHiddenRangeInvalidException`.
+- **Gere** com o prefixo `123456` para obter CPFs válidos que começam com esses dígitos.
+- **Dígitos verificadores**: digite 9 dígitos quaisquer e veja como os dois últimos são calculados. [Como funciona](/pt-br/docs/concepts/cpf/#dígitos-verificadores).
+
+<Aside type="caution">
+  Os números gerados são matematicamente válidos, mas aleatórios. Podem pertencer a uma pessoa real. Use apenas em testes e nunca para se passar por alguém. Veja os [termos de uso](/pt-br/docs/license/#termos-de-uso).
+</Aside>

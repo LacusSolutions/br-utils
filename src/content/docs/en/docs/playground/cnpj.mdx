@@ -1,0 +1,25 @@
+---
+title: CNPJ playground
+description: Validate, format, generate and compute check digits of numeric and alphanumeric CNPJ in your browser, with the same call in JavaScript, PHP, Python or Ruby.
+sidebar:
+  label: CNPJ
+---
+
+import Playground from '../../../../../components/playground/Playground.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+The real [`br-utils`](https://www.npmjs.com/package/br-utils) package, running **in your browser**, with full support for the [alphanumeric CNPJ](/en/docs/concepts/cnpj/#the-alphanumeric-cnpj).
+
+<Playground kind="cnpj" />
+
+## Things to try
+
+- **Validate** `12.ABC.345/01DE-35` (alphanumeric), then switch *Character type* to `numeric`. It becomes invalid.
+- **Validate** `12abc34501de35` with *Case sensitive* off. Lowercase letters are accepted and upper-cased first.
+- **Format** a raw value like `03603568000195`, then change `slashKey` to `|`.
+- **Generate** `numeric` CNPJs for legacy systems, or `alphabetic` ones to stress-test your UI.
+- **Check digits**: type 12 characters such as `12ABC34501DE`. Letters count as their ASCII code minus 48. [Show me the math](/en/docs/concepts/cnpj/#check-digits).
+
+<Aside type="caution">
+  Generated numbers are for testing only. See the [terms of use](/en/docs/license/#terms-of-use).
+</Aside>

@@ -1,0 +1,52 @@
+---
+title: JavaScript & TypeScript
+description: BR Utils for Node.js, Bun, Deno and the browser. Packages, quick start and API styles.
+sidebar:
+  label: JavaScript / TypeScript
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import PackageTable from '../../../../components/docs/PackageTable.astro';
+
+Runs on **Node.js 16+**, **Bun**, **Deno** and every modern browser (even IE 11 through the UMD build). Written in TypeScript, published as ESM, CommonJS and UMD, and fully tree-shakeable.
+
+<LinkButton href="https://github.com/LacusSolutions/br-utils-js" icon="github" variant="secondary">br-utils-js</LinkButton>
+<LinkButton href="https://www.npmjs.com/package/br-utils" icon="external" variant="minimal">npm</LinkButton>
+
+## Install
+
+```sh
+npm install br-utils      # or: pnpm add / yarn add / bun add / deno add npm:br-utils
+```
+
+## Three ways to call it
+
+```ts
+// 1. Default instance: quick one-off calls
+import brUtils from 'br-utils'
+brUtils.cpf.format('11144477735')               // '111.444.777-35'
+brUtils.cnpj.isValid('12.ABC.345/01DE-35')      // true
+
+// 2. Helper functions: tree-shake friendly
+import { cpfFmt, cpfGen, cnpjVal } from 'br-utils'
+cpfFmt('11144477735', { hidden: true })         // '111.***.***-**'
+cpfGen({ prefix: '123456', format: true })      // e.g. '123.456.789-09'
+cnpjVal('98765432000198', { type: 'numeric' })  // true
+
+// 3. Classes: set defaults once, reuse everywhere
+import { BrUtils } from 'br-utils'
+const utils = new BrUtils({ cpf: { formatter: { hidden: true, hiddenKey: '#' } } })
+utils.cpf.format('11144477735')                 // '111.###.###-##'
+```
+
+## Packages
+
+<PackageTable lang="js" />
+
+The isolated packages live under the `@lacussoft` scope. The three aggregators (`cpf-utils`, `cnpj-utils`, `br-utils`) are unscoped.
+
+## More
+
+- [Changelog and releases](https://github.com/LacusSolutions/br-utils-js/releases)
+- [Report an issue](https://github.com/LacusSolutions/br-utils-js/issues/new/choose)
+- [Contributing guide](https://github.com/LacusSolutions/br-utils-js/blob/main/CONTRIBUTING.md)

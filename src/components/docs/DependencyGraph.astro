@@ -1,0 +1,35 @@
+---
+/** utils → *-dv → *-{fmt,gen,val} → *-utils → br-utils, drawn as layered rows. */
+const en = Astro.locals.starlightRoute.locale === 'en';
+const rows = [
+  { label: en ? 'Umbrella aggregator' : 'Agregador geral', items: ['br-utils'], tone: 'agg' },
+  { label: en ? 'Domain aggregators' : 'Agregadores por domínio', items: ['cpf-utils', 'cnpj-utils'], tone: 'agg' },
+  { label: en ? 'Isolated: one job each' : 'Isolados: uma tarefa cada', items: ['cpf-fmt', 'cpf-gen', 'cpf-val', 'cnpj-fmt', 'cnpj-gen', 'cnpj-val'], tone: 'iso' },
+  { label: en ? 'Isolated: check digits' : 'Isolados: dígitos verificadores', items: ['cpf-dv', 'cnpj-dv'], tone: 'iso' },
+  { label: en ? 'Shared internals' : 'Internos compartilhados', items: ['utils'], tone: 'int' },
+];
+---
+
+<figure class="graph not-content" aria-label={en ? 'Package dependency layers' : 'Camadas de dependência dos pacotes'}>
+  {rows.map((r, i) => (
+    <>
+      <div class="row">
+        <span class="label">{r.label}</span>
+        <div class="items">{r.items.map((it) => <code class={`node ${r.tone}`}>{it}</code>)}</div>
+      </div>
+      {i < rows.length - 1 && <div class="arrow" aria-hidden="true">▼ {en ? 'depends on' : 'depende de'}</div>}
+    </>
+  ))}
+</figure>
+
+<style>
+  .graph { margin: 1.5rem 0; padding: 1.25rem; border: 1px solid var(--br-border-strong); border-radius: var(--br-radius-lg); background: var(--br-bg-raised); display: grid; gap: 0.4rem; }
+  .row { display: grid; gap: 0.5rem; justify-items: center; }
+  .label { font: 600 var(--br-text-xs) var(--br-font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sl-color-gray-3); }
+  .items { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  .node { padding: 0.4rem 0.8rem; border-radius: var(--br-radius-md); font-size: var(--br-text-sm); border: 1px solid var(--br-border-strong); background: var(--sl-color-black); }
+  .node.agg { border-color: var(--br-success); color: var(--br-success); }
+  .node.iso { border-color: var(--br-info); color: var(--br-info); }
+  .node.int { color: var(--sl-color-gray-3); border-style: dashed; }
+  .arrow { text-align: center; font-size: var(--br-text-xs); color: var(--sl-color-gray-4); }
+</style>

@@ -1,0 +1,26 @@
+# BR Utils — https://brutils.lacus.solutions
+# Public documentation site. Search engines and AI agents are welcome to crawl
+# and cite the content. See /llms.txt for a machine-friendly documentation index.
+
+User-agent: *
+Allow: /
+
+# AI crawlers and assistants
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: CCBot
+User-agent: cohere-ai
+User-agent: DuckAssistBot
+User-agent: meta-externalagent
+Allow: /
+
+Sitemap: https://brutils.lacus.solutions/sitemap-index.xml

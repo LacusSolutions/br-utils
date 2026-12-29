@@ -1,0 +1,109 @@
+---
+title: Pacotes isolados vs. agregadores
+description: Tudo igual, mas diferente. Como os pacotes do BR Utils são organizados em camadas e qual instalar.
+sidebar:
+  label: Pacotes
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import DependencyGraph from '../../../../components/docs/DependencyGraph.astro';
+import NameMatrix from '../../../../components/docs/NameMatrix.astro';
+
+O BR Utils é feito de **pacotes pequenos que fazem uma coisa só**, mais **agregadores** que os reúnem. O código é o mesmo. Muda o quanto você instala e como você chama.
+
+<DependencyGraph />
+
+## Pacotes isolados
+
+Um pacote isolado faz **uma operação para um tipo de documento**: `cpf-fmt` formata CPF, `cnpj-val` valida CNPJ, `cpf-dv` calcula os dígitos verificadores do CPF.
+
+- **Menor tamanho possível.** Ideal para bundles de navegador, funções serverless e bibliotecas que não devem carregar código extra.
+- **API enxuta e estável.** Uma função auxiliar (`cpfFmt` / `cpf_fmt`), uma classe (`CpfFormatter`) e um objeto de opções.
+- **Versões independentes.** Uma mudança no gerador nunca obriga a atualizar o validador.
+
+## Pacotes agregadores
+
+Um agregador **reexporta os pacotes isolados** e adiciona uma fachada conveniente.
+
+- **Agregadores por domínio** (`cpf-utils`, `cnpj-utils`) oferecem `format`, `generate` e `isValid` (ou `is_valid`) em um único objeto, com opções padrão que você define uma vez.
+- **O agregador geral** (`br-utils`, ou `br-utilities` no PyPI e no RubyGems) expõe os submódulos `cpf` e `cnpj` e todas as classes, funções, opções e erros das camadas abaixo. Novos tipos de dados (CEP, PIS, …) também chegarão aqui.
+
+## Tudo igual, mas diferente
+
+O agregador chama o código isolado. Estas linhas produzem **exatamente o mesmo resultado**:
+
+<Tabs syncKey="lang">
+  <TabItem label="JavaScript">
+    ```ts
+    import { cpfFmt } from '@lacussoft/cpf-fmt'  // isolado
+    import { cpfUtils } from 'cpf-utils'         // agregador por domínio
+    import brUtils from 'br-utils'               // agregador geral
+
+    cpfFmt('11144477735')              // '111.444.777-35'
+    cpfUtils.format('11144477735')     // '111.444.777-35'
+    brUtils.cpf.format('11144477735')  // '111.444.777-35'
+    ```
+  </TabItem>
+  <TabItem label="PHP">
+    ```php
+    <?php
+    use Lacus\BrUtils;
+    use Lacus\BrUtils\Cpf\CpfUtils;
+    use function Lacus\BrUtils\Cpf\cpf_fmt;
+
+    cpf_fmt('11144477735');                  // '111.444.777-35'
+    (new CpfUtils())->format('11144477735'); // '111.444.777-35'
+    (new BrUtils())->cpf->format('11144477735');
+    ```
+  </TabItem>
+  <TabItem label="Python">
+    ```python
+    from cpf_fmt import cpf_fmt         # isolado
+    from cpf_utils import cpf_utils     # agregador por domínio
+    from br_utils import br_utils       # agregador geral
+
+    cpf_fmt('11144477735')              # '111.444.777-35'
+    cpf_utils.format('11144477735')     # '111.444.777-35'
+    br_utils.cpf.format('11144477735')  # '111.444.777-35'
+    ```
+  </TabItem>
+  <TabItem label="Ruby">
+    ```ruby
+    require 'br-utilities'
+
+    CpfFmt.cpf_fmt('11144477735')       # => "111.444.777-35"
+    CpfUtils.format('11144477735')      # => "111.444.777-35"
+    BrUtils.cpf.format('11144477735')   # => "111.444.777-35"
+    ```
+  </TabItem>
+</Tabs>
+
+## Qual devo instalar?
+
+| Você está… | Instale |
+| --- | --- |
+| Validando um campo de CPF em um formulário web | `cpf-val` |
+| Construindo um back-office que lida com pessoas **e** empresas | `br-utils` |
+| Escrevendo uma integração só de CNPJ (formatação + validação) | `cnpj-utils` |
+| Populando um banco de testes com documentos falsos, mas válidos | `cpf-gen` e `cnpj-gen`, ou `br-utils` |
+| Escrevendo seu próprio validador ou um novo tipo de dado | `cpf-dv` / `cnpj-dv` |
+
+<Aside type="tip">
+  Na dúvida, comece pelo pacote geral. Trocar por um pacote isolado depois é só mudar uma linha de import, porque as funções são idênticas.
+</Aside>
+
+## Igual em todo lugar
+
+Paridade é regra de design: os **mesmos 12 pacotes**, **as mesmas opções** e **o mesmo comportamento** existem em todas as linguagens. Só os nomes seguem as convenções de cada ecossistema (`camelCase` em JavaScript e PHP, `snake_case` em Python e Ruby).
+
+| Conceito | JavaScript | PHP | Python | Ruby |
+| --- | --- | --- | --- | --- |
+| Função de formatação | `cpfFmt(v, { hidden: true })` | `cpf_fmt($v, hidden: true)` | `cpf_fmt(v, hidden=True)` | `CpfFmt.cpf_fmt(v, hidden: true)` |
+| Função de validação | `cpfVal(v)` | `cpf_val($v)` | `cpf_val(v)` | `CpfVal.cpf_val(v)` |
+| Função de geração | `cpfGen({ format: true })` | `cpf_gen(format: true)` | `cpf_gen(format=True)` | `CpfGen.cpf_gen(format: true)` |
+| Classe formatadora | `new CpfFormatter()` | `new CpfFormatter()` | `CpfFormatter()` | `CpfFmt::CpfFormatter.new` |
+| Dígitos verificadores | `new CpfCheckDigits(v)` | `new CpfCheckDigits($v)` | `CpfCheckDigits(v)` | `CpfDV::CpfCheckDigits.new(v)` |
+
+## Nomes dos pacotes
+
+<NameMatrix />

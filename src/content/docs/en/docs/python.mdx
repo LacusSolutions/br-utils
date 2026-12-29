@@ -1,0 +1,50 @@
+---
+title: Python
+description: BR Utils for Python 3.10+. Packages, quick start and API styles.
+---
+
+import { LinkButton, Aside } from '@astrojs/starlight/components';
+import PackageTable from '../../../../components/docs/PackageTable.astro';
+
+Requires **Python 3.10+** (tested on 3.10 – 3.14). Fully type-hinted, with keyword options and both object-oriented and functional APIs.
+
+<LinkButton href="https://github.com/LacusSolutions/br-utils-py" icon="github" variant="secondary">br-utils-py</LinkButton>
+<LinkButton href="https://pypi.org/project/br-utilities/" icon="external" variant="minimal">PyPI</LinkButton>
+
+## Install
+
+```sh
+pip install br-utilities      # or: uv add / poetry add / pipenv install
+```
+
+<Aside>The `br-utils` name was taken on PyPI, so the umbrella package is published as **`br-utilities`**. It is imported as `br_utils`.</Aside>
+
+## Three ways to call it
+
+```python
+# 1. Default singleton
+from br_utils import br_utils
+br_utils.cpf.format('11144477735')            # '111.444.777-35'
+br_utils.cnpj.is_valid('12.ABC.345/01DE-35')  # True
+
+# 2. Helper functions
+from br_utils.cpf import cpf_fmt
+from br_utils.cnpj import cnpj_gen
+cpf_fmt('11144477735', hidden=True)           # '111.***.***-**'
+cnpj_gen(format=True, type='numeric')
+
+# 3. Classes with defaults
+from br_utils.cpf import CpfFormatter
+formatter = CpfFormatter(hidden=True, hidden_key='#')
+formatter.format('11144477735')               # '111.###.###-##'
+```
+
+## Packages
+
+<PackageTable lang="python" />
+
+## More
+
+- [Changelog and releases](https://github.com/LacusSolutions/br-utils-py/releases)
+- [Report an issue](https://github.com/LacusSolutions/br-utils-py/issues/new/choose)
+- [Contributing guide](https://github.com/LacusSolutions/br-utils-py/blob/main/CONTRIBUTING.md)

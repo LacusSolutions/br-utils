@@ -1,0 +1,54 @@
+---
+title: PHP
+description: BR Utils para PHP 8.2+. Pacotes, início rápido e estilos de API.
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import PackageTable from '../../../../components/docs/PackageTable.astro';
+
+Requer **PHP 8.2+** (testado do 8.2 ao 8.5). Usa argumentos nomeados para opções, enums para os tipos de CNPJ e oferece API orientada a objetos e funcional.
+
+<LinkButton href="https://github.com/LacusSolutions/br-utils-php" icon="github" variant="secondary">br-utils-php</LinkButton>
+<LinkButton href="https://packagist.org/packages/lacus/br-utils" icon="external" variant="minimal">Packagist</LinkButton>
+
+## Instalação
+
+```sh
+composer require lacus/br-utils
+```
+
+## Três formas de usar
+
+```php
+<?php
+use Lacus\BrUtils;
+use Lacus\BrUtils\Cpf\CpfFormatter;
+use Lacus\BrUtils\Cnpj\Enums\CnpjType;
+use function Lacus\BrUtils\Cpf\cpf_fmt;
+use function Lacus\BrUtils\Cnpj\cnpj_gen;
+
+// 1. Fachada
+$utils = new BrUtils();
+$utils->cpf->format('11144477735');           // '111.444.777-35'
+$utils->cnpj->isValid('12.ABC.345/01DE-35');  // true
+
+// 2. Funções auxiliares
+cpf_fmt('11144477735', hidden: true);         // '111.***.***-**'
+cnpj_gen(format: true, type: CnpjType::Numeric);
+
+// 3. Classes com padrões
+$formatter = new CpfFormatter(hidden: true, hiddenKey: '#');
+$formatter->format('11144477735');            // '111.###.###-##'
+```
+
+## Pacotes
+
+<PackageTable lang="php" />
+
+Todos os pacotes ficam sob o vendor `lacus/` no Packagist e compartilham o namespace `Lacus\BrUtils\…`.
+
+## Mais
+
+- [Changelog e releases](https://github.com/LacusSolutions/br-utils-php/releases)
+- [Reportar um problema](https://github.com/LacusSolutions/br-utils-php/issues/new/choose)
+- [Guia de contribuição](https://github.com/LacusSolutions/br-utils-php/blob/main/CONTRIBUTING.md)

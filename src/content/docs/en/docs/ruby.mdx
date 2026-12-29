@@ -1,0 +1,48 @@
+---
+title: Ruby
+description: BR Utils for Ruby 3.1+. Gems, quick start and API styles.
+---
+
+import { LinkButton, Aside } from '@astrojs/starlight/components';
+import PackageTable from '../../../../components/docs/PackageTable.astro';
+
+Requires **Ruby 3.1+** (tested on 3.1 – 4.0). Idiomatic keyword arguments and both object-oriented and functional APIs.
+
+<LinkButton href="https://github.com/LacusSolutions/br-utils-ruby" icon="github" variant="secondary">br-utils-ruby</LinkButton>
+<LinkButton href="https://rubygems.org/gems/br-utilities" icon="external" variant="minimal">RubyGems</LinkButton>
+
+## Install
+
+```sh
+bundle add br-utilities      # or: gem install br-utilities
+```
+
+<Aside>Some names were taken on RubyGems, so aggregators use the `-utilities` suffix (`br-utilities`, `cpf-utilities`, `cnpj-utilities`).</Aside>
+
+## Three ways to call it
+
+```ruby
+require 'br-utilities'
+
+# 1. Aggregator class helpers
+BrUtils.cpf.format('11144477735')             # => "111.444.777-35"
+BrUtils.cnpj.is_valid('12.ABC.345/01DE-35')   # => true
+
+# 2. Helper functions
+CpfFmt.cpf_fmt('11144477735', hidden: true)   # => "111.***.***-**"
+CnpjGen.cnpj_gen(format: true, type: 'numeric')
+
+# 3. Classes with defaults
+formatter = CpfFmt::CpfFormatter.new(hidden: true, hidden_key: '#')
+formatter.format('11144477735')               # => "111.###.###-##"
+```
+
+## Packages
+
+<PackageTable lang="ruby" />
+
+## More
+
+- [Changelog and releases](https://github.com/LacusSolutions/br-utils-ruby/releases)
+- [Report an issue](https://github.com/LacusSolutions/br-utils-ruby/issues/new/choose)
+- [Contributing guide](https://github.com/LacusSolutions/br-utils-ruby/blob/main/CONTRIBUTING.md)
