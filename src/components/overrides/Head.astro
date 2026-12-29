@@ -1,0 +1,11 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+import Analytics from '@vercel/analytics/astro';
+---
+
+<Default />
+<Analytics />
+<!-- Remember the last locale the visitor read, so "/" sends them back to it. -->
+<script is:inline>
+  try { localStorage.setItem('br-utils:lang', document.documentElement.lang); } catch {}
+</script>

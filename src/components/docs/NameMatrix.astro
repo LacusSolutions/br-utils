@@ -1,0 +1,15 @@
+---
+/** Published name of every package in every language — parity at a glance. */
+import { LANGUAGES, PACKAGE_KEYS } from '../../data/site';
+---
+
+<div style="overflow-x:auto">
+  <table>
+    <thead><tr>{LANGUAGES.map((l) => <th>{l.name.split(' /')[0]} <small>({l.registryLabel})</small></th>)}</tr></thead>
+    <tbody>
+      {[...PACKAGE_KEYS].reverse().map((k) => (
+        <tr>{LANGUAGES.map((l) => <td><a href={l.packageUrl(l.names[k])} rel="noopener"><code>{l.names[k]}</code></a></td>)}</tr>
+      ))}
+    </tbody>
+  </table>
+</div>

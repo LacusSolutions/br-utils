@@ -1,0 +1,311 @@
+---
+/**
+ * Interactive playground running the real JS packages in the browser.
+ * One component serves every data type; `kind` picks the rules.
+ */
+interface Props { kind: 'cpf' | 'cnpj' }
+const { kind } = Astro.props;
+const en = Astro.locals.starlightRoute.locale === 'en';
+const isCnpj = kind === 'cnpj';
+const L = en
+  ? { validate: 'Validate', format: 'Format', generate: 'Generate', dv: 'Check digits', input: 'Input', output: 'Result',
+      valid: 'Valid', invalid: 'Invalid', empty: 'Type something to start', options: 'Options', hidden: 'Mask digits',
+      hiddenKey: 'Mask key', hiddenStart: 'Mask start', hiddenEnd: 'Mask end', escape: 'Escape HTML', encode: 'URL-encode',
+      prefix: 'Prefix', count: 'How many', type: 'Character type', caseSensitive: 'Case sensitive', run: 'Generate',
+      base: 'Base', first: '1st digit', second: '2nd digit', full: 'Full value', code: 'Same call in your language', copy: 'Copy' }
+  : { validate: 'Validar', format: 'Formatar', generate: 'Gerar', dv: 'Dígitos verificadores', input: 'Entrada', output: 'Resultado',
+      valid: 'Válido', invalid: 'Inválido', empty: 'Digite algo para começar', options: 'Opções', hidden: 'Mascarar dígitos',
+      hiddenKey: 'Caractere da máscara', hiddenStart: 'Início da máscara', hiddenEnd: 'Fim da máscara', escape: 'Escapar HTML', encode: 'Codificar para URL',
+      prefix: 'Prefixo', count: 'Quantidade', type: 'Tipo de caractere', caseSensitive: 'Diferenciar maiúsculas', run: 'Gerar',
+      base: 'Base', first: '1º dígito', second: '2º dígito', full: 'Valor completo', code: 'A mesma chamada na sua linguagem', copy: 'Copiar' };
+const sample = isCnpj ? '12ABC34501DE35' : '11144477735';
+const maxIdx = isCnpj ? 13 : 10;
+---
+
+<div class="pg not-content" data-kind={kind} data-labels={JSON.stringify(L)}>
+  <div class="pg-tabs" role="tablist" aria-label={kind.toUpperCase()}>
+    <button role="tab" aria-selected="true" data-tool="validate">{L.validate}</button>
+    <button role="tab" aria-selected="false" data-tool="format">{L.format}</button>
+    <button role="tab" aria-selected="false" data-tool="generate">{L.generate}</button>
+    <button role="tab" aria-selected="false" data-tool="dv">{L.dv}</button>
+  </div>
+
+  <div class="pg-body">
+    <!-- validate -->
+    <section data-panel="validate">
+      <label class="field">
+        <span>{L.input}</span>
+        <input name="value" value={isCnpj ? '12.ABC.345/01DE-35' : '111.444.777-35'} autocomplete="off" spellcheck="false" />
+      </label>
+      {isCnpj && (
+        <div class="opts">
+          <label class="check"><input type="checkbox" name="caseSensitive" checked /> {L.caseSensitive}</label>
+          <label class="field inline"><span>{L.type}</span>
+            <select name="type"><option>alphanumeric</option><option>numeric</option></select>
+          </label>
+        </div>
+      )}
+    </section>
+
+    <!-- format -->
+    <section data-panel="format" hidden>
+      <label class="field"><span>{L.input}</span><input name="value" value={sample} autocomplete="off" spellcheck="false" /></label>
+      <fieldset class="opts">
+        <legend>{L.options}</legend>
+        <label class="check"><input type="checkbox" name="hidden" /> {L.hidden}</label>
+        <label class="field inline"><span>{L.hiddenKey}</span><input name="hiddenKey" value="*" size="3" /></label>
+        <label class="field inline"><span>{L.hiddenStart}</span><input name="hiddenStart" type="number" min="0" max={maxIdx} value={isCnpj ? 5 : 3} /></label>
+        <label class="field inline"><span>{L.hiddenEnd}</span><input name="hiddenEnd" type="number" min="0" max={maxIdx} value={maxIdx} /></label>
+        <label class="field inline"><span>dotKey</span><input name="dotKey" value="." size="3" /></label>
+        {isCnpj && <label class="field inline"><span>slashKey</span><input name="slashKey" value="/" size="3" /></label>}
+        <label class="field inline"><span>dashKey</span><input name="dashKey" value="-" size="3" /></label>
+        <label class="check"><input type="checkbox" name="escape" /> {L.escape}</label>
+        <label class="check"><input type="checkbox" name="encode" /> {L.encode}</label>
+      </fieldset>
+    </section>
+
+    <!-- generate -->
+    <section data-panel="generate" hidden>
+      <div class="opts">
+        <label class="check"><input type="checkbox" name="format" checked /> format</label>
+        <label class="field inline"><span>{L.prefix}</span><input name="prefix" placeholder={isCnpj ? '12ABC' : '123'} maxlength={isCnpj ? 12 : 9} size="12" /></label>
+        {isCnpj && (
+          <label class="field inline"><span>{L.type}</span>
+            <select name="type"><option>alphanumeric</option><option>numeric</option><option>alphabetic</option></select>
+          </label>
+        )}
+        <label class="field inline"><span>{L.count}</span><input name="count" type="number" min="1" max="20" value="5" /></label>
+        <button type="button" class="br-btn br-btn--primary run">{L.run}</button>
+      </div>
+    </section>
+
+    <!-- check digits -->
+    <section data-panel="dv" hidden>
+      <label class="field">
+        <span>{L.base} ({isCnpj ? '12' : '9'})</span>
+        <input name="value" value={isCnpj ? '12ABC34501DE' : '111444777'} maxlength="20" autocomplete="off" spellcheck="false" />
+      </label>
+    </section>
+
+    <div class="pg-out" aria-live="polite">
+      <span class="pg-out-label">{L.output}</span>
+      <div class="pg-result"></div>
+    </div>
+  </div>
+
+  <div class="pg-code">
+    <div class="pg-code-head">
+      <span>{L.code}</span>
+      <div class="pg-langs" role="tablist">
+        <button role="tab" aria-selected="true" data-lang="js">JavaScript</button>
+        <button role="tab" aria-selected="false" data-lang="php">PHP</button>
+        <button role="tab" aria-selected="false" data-lang="py">Python</button>
+        <button role="tab" aria-selected="false" data-lang="rb">Ruby</button>
+      </div>
+    </div>
+    <pre><code class="pg-snippet"></code></pre>
+  </div>
+</div>
+
+<style>
+  .pg { border: 1px solid var(--br-border-strong); border-radius: var(--br-radius-lg); overflow: hidden; background: var(--br-bg-raised); margin-block: 1.5rem; }
+  .pg-tabs, .pg-langs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .pg-tabs { padding: 0.5rem; border-bottom: 1px solid var(--br-border); background: var(--br-surface); }
+  .pg-tabs button, .pg-langs button {
+    font: 600 var(--br-text-sm) var(--br-font-body); padding: 0.5rem 0.9rem; border-radius: var(--br-radius-pill);
+    border: 1px solid transparent; background: none; color: var(--sl-color-gray-3); cursor: pointer;
+  }
+  .pg-langs button { font-size: var(--br-text-xs); padding: 0.3rem 0.65rem; }
+  .pg-tabs button[aria-selected='true'], .pg-langs button[aria-selected='true'] {
+    color: var(--sl-color-white); background: color-mix(in oklab, var(--sl-color-accent) 20%, transparent); border-color: color-mix(in oklab, var(--sl-color-accent) 45%, transparent);
+  }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--br-highlight); outline-offset: 2px; }
+  .pg-body { padding: 1.25rem; display: grid; gap: 1rem; }
+  .field { display: grid; gap: 0.35rem; font-size: var(--br-text-sm); color: var(--sl-color-gray-2); }
+  .field.inline { display: inline-grid; }
+  input:not([type='checkbox']), select {
+    font: 500 var(--br-text-md) var(--br-font-mono); padding: 0.6rem 0.8rem; border-radius: var(--br-radius-sm);
+    border: 1px solid var(--br-border-strong); background: var(--sl-color-black); color: var(--sl-color-white); min-width: 0;
+  }
+  .field:not(.inline) input { font-size: var(--br-text-xl); padding: 0.75rem 1rem; }
+  .field.inline input { width: 6.5rem; font-size: var(--br-text-sm); }
+  .opts { display: flex; flex-wrap: wrap; align-items: end; gap: 0.9rem 1.1rem; border: 0; padding: 0; margin: 0; }
+  legend { width: 100%; margin-bottom: 0.5rem; font: 600 var(--br-text-xs) var(--br-font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sl-color-gray-3); }
+  .check { display: inline-flex; gap: 0.4rem; align-items: center; font-size: var(--br-text-sm); padding-bottom: 0.6rem; }
+  .check input { accent-color: var(--sl-color-accent); width: 1rem; height: 1rem; }
+  .run { padding: 0.65rem 1.2rem; }
+  .pg-out { border-top: 1px dashed var(--br-border-strong); padding-top: 1rem; }
+  .pg-out-label { font: 600 var(--br-text-xs) var(--br-font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sl-color-gray-3); }
+  .pg-result { margin-top: 0.5rem; font: 600 var(--br-text-xl) var(--br-font-mono); color: var(--sl-color-white); word-break: break-all; min-height: 2rem; }
+  .pg-result :global(.muted) { font: 400 var(--br-text-sm) var(--br-font-body); color: var(--sl-color-gray-3); }
+  .pg-result :global(.badge) { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.8rem; border-radius: var(--br-radius-pill); font-size: var(--br-text-md); }
+  .pg-result :global(.ok) { background: color-mix(in oklab, var(--br-success) 18%, transparent); color: var(--br-success); }
+  .pg-result :global(.bad) { background: color-mix(in oklab, var(--br-danger) 16%, transparent); color: var(--br-danger); }
+  .pg-result :global(.err) { font: 500 var(--br-text-sm) var(--br-font-mono); color: var(--br-danger); }
+  .pg-result :global(ol) { margin: 0; padding-left: 1.5rem; font-size: var(--br-text-md); display: grid; gap: 0.25rem; }
+  .pg-result :global(ol button) { margin-left: 0.6rem; font: 500 var(--br-text-xs) var(--br-font-body); border: 1px solid var(--br-border-strong); border-radius: var(--br-radius-sm); background: none; color: var(--sl-color-gray-2); cursor: pointer; padding: 0.1rem 0.45rem; }
+  .pg-result :global(dl) { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 0; font-size: var(--br-text-md); }
+  .pg-result :global(dt) { font: 400 var(--br-text-sm) var(--br-font-body); color: var(--sl-color-gray-3); align-self: center; }
+  .pg-result :global(mark) { background: var(--br-highlight); color: var(--br-highlight-contrast); border-radius: 3px; padding: 0 2px; }
+  .pg-code { border-top: 1px solid var(--br-border); background: var(--sl-color-black); }
+  .pg-code-head { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; padding: 0.6rem 1rem; font-size: var(--br-text-xs); color: var(--sl-color-gray-3); border-bottom: 1px solid var(--br-border); }
+  .pg-code pre { margin: 0; padding: 1rem 1.25rem; overflow-x: auto; font: 0.85rem/1.6 var(--br-font-mono); background: none; border: 0; }
+</style>
+
+<script>
+  import { cpfVal, cpfFmt, cpfGen, cnpjVal, cnpjFmt, cnpjGen } from 'br-utils';
+  import { CpfCheckDigits } from '@lacussoft/cpf-dv';
+  import { CnpjCheckDigits } from '@lacussoft/cnpj-dv';
+
+  type Lang = 'js' | 'php' | 'py' | 'rb';
+  type Opts = Record<string, string | number | boolean>;
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const errorHtml = (e: unknown) => {
+    const err = e as Error;
+    return `<span class="err">${esc(err?.name || 'Error')}: ${esc(err?.message || String(e))}</span>`;
+  };
+
+  /** Renders an options object in each language's idiom (JS object, PHP named args, Python/Ruby kwargs). */
+  const snake = (k: string) => k.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+  const lit = (lang: Lang, v: unknown) =>
+    typeof v === 'boolean' ? (lang === 'py' ? (v ? 'True' : 'False') : String(v)) : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "\\'")}'`;
+  const args = (lang: Lang, value: string | null, opts: Opts) => {
+    const parts: string[] = value == null ? [] : [lit(lang, value)];
+    const entries = Object.entries(opts);
+    if (!entries.length) return parts.join(', ');
+    if (lang === 'js') parts.push(`{ ${entries.map(([k, v]) => `${k}: ${lit(lang, v)}`).join(', ')} }`);
+    if (lang === 'php') parts.push(...entries.map(([k, v]) => `${k}: ${lit(lang, v)}`));
+    if (lang === 'py') parts.push(...entries.map(([k, v]) => `${snake(k)}=${lit(lang, v)}`));
+    if (lang === 'rb') parts.push(...entries.map(([k, v]) => `${snake(k)}: ${lit(lang, v)}`));
+    return parts.join(', ');
+  };
+  const call = (lang: Lang, kind: string, verb: 'fmt' | 'gen' | 'val', a: string) => {
+    const cap = kind[0].toUpperCase() + kind.slice(1);
+    const vcap = verb[0].toUpperCase() + verb.slice(1);
+    const domain = kind === 'cpf' ? 'Cpf' : 'Cnpj';
+    switch (lang) {
+      case 'js': return `import { ${kind}${vcap} } from 'br-utils'\n\n${kind}${vcap}(${a})`;
+      case 'php': return `<?php\nuse function Lacus\\BrUtils\\${domain}\\${kind}_${verb};\n\n${kind}_${verb}(${a});`;
+      case 'py': return `from br_utils.${kind} import ${kind}_${verb}\n\n${kind}_${verb}(${a})`;
+      case 'rb': return `require 'br-utilities'\n\n${cap}${vcap}.${kind}_${verb}(${a})`;
+    }
+  };
+  const dvCall = (lang: Lang, kind: string, v: string) => {
+    const cls = kind === 'cpf' ? 'CpfCheckDigits' : 'CnpjCheckDigits';
+    const pkg = `${kind}-dv`;
+    switch (lang) {
+      case 'js': return `import { ${cls} } from '@lacussoft/${pkg}'\n\nconst dv = new ${cls}('${v}')\ndv.first; dv.second; dv.${kind}`;
+      case 'php': return `<?php\nuse Lacus\\BrUtils\\${kind === 'cpf' ? 'Cpf' : 'Cnpj'}\\${cls};\n\n$dv = new ${cls}('${v}');\n$dv->first; $dv->second; $dv->${kind};`;
+      case 'py': return `from ${kind}_dv import ${cls}\n\ndv = ${cls}('${v}')\ndv.first, dv.second, dv.${kind}`;
+      case 'rb': return `require '${pkg}'\n\ndv = ${kind === 'cpf' ? 'CpfDV' : 'CnpjDV'}::${cls}.new('${v}')\ndv.first; dv.second; dv.${kind}`;
+    }
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>('.pg')) {
+    const kind = root.dataset.kind as 'cpf' | 'cnpj';
+    const L = JSON.parse(root.dataset.labels!);
+    const out = root.querySelector<HTMLElement>('.pg-result')!;
+    const snippet = root.querySelector<HTMLElement>('.pg-snippet')!;
+    const api = kind === 'cpf'
+      ? { val: cpfVal, fmt: cpfFmt, gen: cpfGen, Dv: CpfCheckDigits }
+      : { val: cnpjVal, fmt: cnpjFmt, gen: cnpjGen, Dv: CnpjCheckDigits };
+    let tool = 'validate';
+    let codeLang: Lang = 'js';
+    let code: (l: Lang) => string = () => '';
+
+    const panel = () => root.querySelector<HTMLElement>(`[data-panel="${tool}"]`)!;
+    const field = (name: string) => panel().querySelector<HTMLInputElement>(`[name="${name}"]`);
+    const val = (name: string) => field(name)?.value ?? '';
+    const on = (name: string) => !!field(name)?.checked;
+
+    const renderCode = () => (snippet.textContent = code(codeLang));
+
+    const run = () => {
+      try {
+        if (tool === 'validate') {
+          const value = val('value');
+          const opts: Opts = {};
+          if (kind === 'cnpj') {
+            if (!on('caseSensitive')) opts.caseSensitive = false;
+            if (val('type') !== 'alphanumeric') opts.type = val('type');
+          }
+          code = (l) => call(l, kind, 'val', args(l, value, opts));
+          out.innerHTML = !value
+            ? `<span class="muted">${L.empty}</span>`
+            : api.val(value, opts as never)
+              ? `<span class="badge ok">✓ ${L.valid}</span>`
+              : `<span class="badge bad">✗ ${L.invalid}</span>`;
+        }
+        if (tool === 'format') {
+          const value = val('value');
+          const opts: Opts = {};
+          const defaults: Opts = kind === 'cpf'
+            ? { hiddenKey: '*', hiddenStart: 3, hiddenEnd: 10, dotKey: '.', dashKey: '-' }
+            : { hiddenKey: '*', hiddenStart: 5, hiddenEnd: 13, dotKey: '.', slashKey: '/', dashKey: '-' };
+          if (on('hidden')) opts.hidden = true;
+          for (const [k, d] of Object.entries(defaults)) {
+            const raw = val(k);
+            const v = typeof d === 'number' ? Number(raw) : raw;
+            if (v !== d && !(k.startsWith('hidden') && !opts.hidden)) opts[k] = v;
+          }
+          if (on('escape')) opts.escape = true;
+          if (on('encode')) opts.encode = true;
+          code = (l) => call(l, kind, 'fmt', args(l, value, opts));
+          const result = api.fmt(value, opts as never);
+          out.innerHTML = result ? esc(result) : `<span class="muted">'' (onFail)</span>`;
+        }
+        if (tool === 'generate') {
+          const opts: Opts = {};
+          if (on('format')) opts.format = true;
+          if (val('prefix')) opts.prefix = val('prefix');
+          if (kind === 'cnpj' && val('type') !== 'alphanumeric') opts.type = val('type');
+          const n = Math.min(20, Math.max(1, Number(val('count')) || 1));
+          code = (l) => call(l, kind, 'gen', args(l, null, opts));
+          const items = Array.from({ length: n }, () => api.gen(opts as never));
+          out.innerHTML = `<ol>${items.map((v) => `<li>${esc(v)}<button type="button" data-copy="${esc(v)}">${L.copy}</button></li>`).join('')}</ol>`;
+        }
+        if (tool === 'dv') {
+          const value = val('value');
+          code = (l) => dvCall(l, kind, value);
+          if (!value) { out.innerHTML = `<span class="muted">${L.empty}</span>`; }
+          else {
+            const dv = new api.Dv(value);
+            const full = kind === 'cpf' ? (dv as CpfCheckDigits).cpf : (dv as CnpjCheckDigits).cnpj;
+            out.innerHTML = `<dl><dt>${L.first}</dt><dd>${esc(dv.first)}</dd><dt>${L.second}</dt><dd>${esc(dv.second)}</dd>
+              <dt>${L.full}</dt><dd>${esc(full.slice(0, -2))}<mark>${esc(dv.both)}</mark></dd></dl>`;
+          }
+        }
+      } catch (e) {
+        out.innerHTML = errorHtml(e);
+      }
+      renderCode();
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-tool]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        tool = btn.dataset.tool!;
+        root.querySelectorAll('[data-tool]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== tool));
+        run();
+      }),
+    );
+    root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        codeLang = btn.dataset.lang as Lang;
+        root.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        renderCode();
+      }),
+    );
+    root.querySelector('.pg-body')!.addEventListener('input', (e) => {
+      if ((e.target as HTMLElement).closest('[data-panel="generate"]')) return; // generate runs on click
+      run();
+    });
+    root.querySelector('.run')!.addEventListener('click', run);
+    out.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]');
+      if (b) navigator.clipboard?.writeText(b.dataset.copy!).catch(() => {});
+    });
+    run();
+  }
+</script>

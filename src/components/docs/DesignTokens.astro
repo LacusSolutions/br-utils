@@ -1,0 +1,74 @@
+---
+/** Live specimen of the design tokens in src/styles/tokens.css. */
+interface Props { show: 'colors' | 'type' | 'components' }
+const { show } = Astro.props;
+const scales = {
+  verde: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
+  amarelo: [50, 100, 200, 300, 400, 500, 600, 700, 800],
+  azul: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900],
+  cinza: [0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950],
+};
+const flagStops: Record<string, number> = { verde: 500, amarelo: 400, azul: 600 };
+---
+
+<div class="ds not-content">
+  {show === 'colors' && Object.entries(scales).map(([name, steps]) => (
+    <div class="scale">
+      <p class="scale-name">{name}</p>
+      <div class="swatches">
+        {steps.map((s) => (
+          <div class:list={['sw', { flag: flagStops[name] === s }]} style={`--c: var(--${name}-${s})`} title={`--${name}-${s}`}>
+            <span>{s}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+
+  {show === 'type' && (
+    <div class="type">
+      <p style="font: 700 var(--br-text-display)/1 var(--br-font-display); letter-spacing:-0.035em">Ordem &amp; código</p>
+      <p style="font: 700 var(--br-text-3xl)/1.1 var(--br-font-display)">Space Grotesk · display</p>
+      <p style="font: 400 var(--br-text-lg)/1.6 var(--br-font-body)">Inter · body text for long reading, tuned for documentation.</p>
+      <p style="font: 500 var(--br-text-md) var(--br-font-mono)">JetBrains Mono · 111.444.777-35</p>
+      <p class="br-gradient-text" style="font: 700 var(--br-text-2xl) var(--br-font-display)">.br-gradient-text</p>
+    </div>
+  )}
+
+  {show === 'components' && (
+    <div class="comps">
+      <div class="row">
+        <a class="br-btn br-btn--primary" href="#">.br-btn--primary</a>
+        <a class="br-btn br-btn--ghost" href="#">.br-btn--ghost</a>
+      </div>
+      <div class="row">
+        <span class="br-chip">.br-chip</span>
+        <span class="br-chip br-chip--success">--success</span>
+        <span class="br-chip br-chip--info">--info</span>
+        <span class="br-chip br-chip--highlight">--highlight</span>
+        <span class="br-eyebrow">.br-eyebrow</span>
+      </div>
+      <div class="br-card card-demo">
+        <strong>.br-card</strong>
+        <p>Glassy surface with hairline border, used for features, languages and the playground.</p>
+      </div>
+      <div class="stripe" aria-hidden="true"></div>
+      <code>--br-gradient-flag</code>
+    </div>
+  )}
+</div>
+
+<style>
+  .ds { margin: 1.25rem 0 2rem; display: grid; gap: 1.25rem; }
+  .scale-name { margin: 0 0 0.4rem; font: 600 var(--br-text-xs) var(--br-font-mono); text-transform: uppercase; letter-spacing: 0.14em; color: var(--sl-color-gray-3); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.2rem, 1fr)); border-radius: var(--br-radius-md); overflow: hidden; border: 1px solid var(--br-border); }
+  .sw { height: 4rem; background: var(--c); display: flex; align-items: flex-end; padding: 0.3rem; }
+  .sw span { font: 600 0.65rem var(--br-font-mono); padding: 0.1rem 0.3rem; border-radius: 4px; background: rgb(0 0 0 / 0.45); color: #fff; }
+  .sw.flag { box-shadow: inset 0 0 0 3px #fff; }
+  .type p { margin: 0 0 0.75rem; color: var(--sl-color-white); }
+  .comps { display: grid; gap: 1rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .card-demo { padding: 1.25rem; }
+  .card-demo p { margin: 0.4rem 0 0; color: var(--sl-color-gray-3); }
+  .stripe { height: 6px; border-radius: 3px; background: var(--br-gradient-flag); }
+</style>

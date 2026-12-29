@@ -1,0 +1,81 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { DOCS_REPO, ORG, href, type Lang } from '../../data/site';
+
+const lang = (Astro.locals.starlightRoute.locale ?? 'pt-br') as Lang;
+const en = lang === 'en';
+// Same page in the other locale: Starlight hides its language picker on mobile splash pages.
+const otherLocale = Astro.url.pathname.replace(/^\/(en|pt-br)\//, en ? '/pt-br/' : '/en/');
+const cols = [
+  {
+    title: en ? 'Docs' : 'Documentação',
+    links: [
+      [en ? 'Getting started' : 'Primeiros passos', href(lang, 'docs')],
+      [en ? 'Installation' : 'Instalação', href(lang, 'docs/installation')],
+      ['Playground', href(lang, 'docs/playground/cpf')],
+      ['Roadmap', href(lang, 'docs/roadmap')],
+    ],
+  },
+  {
+    title: en ? 'Community' : 'Comunidade',
+    links: [
+      [en ? 'Contributing' : 'Como contribuir', href(lang, 'docs/contributing')],
+      [en ? 'Report an issue' : 'Reportar um problema', `${DOCS_REPO}/issues/new/choose`],
+      [en ? 'Discussions' : 'Discussões', `${DOCS_REPO}/discussions`],
+      ['GitHub', ORG],
+    ],
+  },
+  {
+    title: en ? 'Legal' : 'Legal',
+    links: [
+      [en ? 'MIT License' : 'Licença MIT', href(lang, 'docs/license')],
+      [en ? 'Terms of use' : 'Termos de uso', href(lang, 'docs/license') + '#' + (en ? 'terms-of-use' : 'termos-de-uso')],
+      [en ? 'Design system' : 'Design system', href(lang, 'docs/design-system')],
+    ],
+  },
+];
+---
+
+<Default />
+<nav class="site-footer not-content" aria-label={en ? 'Site' : 'Site'}>
+  <div class="brand">
+    <strong>BR Utils</strong>
+    <p>{en ? 'Brazilian data utilities, open source and MIT licensed.' : 'Utilitários para dados brasileiros, open source e licença MIT.'}</p>
+    <p><a href={otherLocale} hreflang={en ? 'pt-BR' : 'en'}>🌐 {en ? 'Ler em português' : 'Read in English'}</a></p>
+    <p class="made">{en ? 'Made with 💚💛 by' : 'Feito com 💚💛 por'} <a href={ORG} rel="noopener">Lacus Solutions</a></p>
+  </div>
+  {cols.map((c) => (
+    <div>
+      <p class="col-title">{c.title}</p>
+      <ul>{c.links.map(([label, url]) => <li><a href={url}>{label}</a></li>)}</ul>
+    </div>
+  ))}
+</nav>
+
+<style>
+  .site-footer {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--br-border);
+    font-size: var(--br-text-sm);
+    position: relative;
+  }
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 6rem;
+    height: 2px;
+    background: var(--br-gradient-flag);
+  }
+  .brand strong { font: 700 var(--br-text-lg) var(--br-font-display); color: var(--sl-color-white); }
+  .brand p { margin: 0.5rem 0 0; color: var(--sl-color-gray-3); }
+  .col-title { margin: 0 0 0.5rem; font: 600 var(--br-text-xs) var(--br-font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sl-color-gray-3); }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+  a { color: var(--sl-color-gray-2); text-decoration: none; }
+  a:hover { color: var(--sl-color-accent); }
+</style>
