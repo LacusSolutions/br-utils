@@ -30,26 +30,26 @@ If a hook rejects your commit or push, fix the reported problem instead of bypas
 
 ## Structure
 
-| Path | What |
-| --- | --- |
-| `astro.config.mjs` | Site URL, locales, sidebar, Starlight overrides and custom CSS. |
-| `src/content/docs/{pt-br,en}/docs/` | All doc pages, Markdown/MDX. Same file names in both locales. |
-| `src/content.config.ts` | Starlight content collections (`docs` and `i18n`). |
-| `src/pages/index.astro` | `/`: redirects to the visitor's language (saved choice → browser language → pt-BR). |
-| `src/pages/[lang]/index.astro` | Home page per locale (`src/components/home/Home.astro`). |
-| `src/components/home/` | Landing page sections, roadmap, stats and snippets. |
-| `src/components/playground/` | Interactive playground, runs the real `br-utils` npm package client-side. |
-| `src/components/docs/` | Package tables, name matrix, dependency graph, design-system specimens. |
-| `src/components/overrides/` | Starlight overrides: `Head` (analytics + locale memory), `Footer`, `Hero`. |
-| `src/data/site.ts` | Languages, package names per registry, links. **Single source for package data.** |
-| `src/data/stats.ts` | npm / Packagist / PyPI / RubyGems / GitHub stats, fetched at build time. |
-| `src/data/home.ts` | Home copy (both locales) and roadmap items. |
-| `src/data/snippets.ts` | The same calls in every language (API parity) and install commands. |
-| `src/styles/tokens.css` | "Verde-Amarelo" design tokens. `starlight.css` maps them onto Starlight. |
-| `vercel.json` | Trailing-slash policy and redirects for legacy URLs. |
-| `.github/` | Workflows (project dates, license years, PR author assignment) and their scripts (CommonJS). |
-| `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/` | Linting, staged-file checks, commit-message validation and Git hooks. |
-| `AGENTS.md`, `.agents/` | AI agent guidelines and task-specific context harnesses. |
+| Path                                                             | What                                                                                         |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `astro.config.mjs`                                               | Site URL, locales, sidebar, Starlight overrides and custom CSS.                              |
+| `src/content/docs/{pt-br,en}/docs/`                              | All doc pages, Markdown/MDX. Same file names in both locales.                                |
+| `src/content.config.ts`                                          | Starlight content collections (`docs` and `i18n`).                                           |
+| `src/pages/index.astro`                                          | `/`: redirects to the visitor's language (saved choice → browser language → pt-BR).          |
+| `src/pages/[lang]/index.astro`                                   | Home page per locale (`src/components/home/Home.astro`).                                     |
+| `src/components/home/`                                           | Landing page sections, roadmap, stats and snippets.                                          |
+| `src/components/playground/`                                     | Interactive playground, runs the real `br-utils` npm package client-side.                    |
+| `src/components/docs/`                                           | Package tables, name matrix, dependency graph, design-system specimens.                      |
+| `src/components/overrides/`                                      | Starlight overrides: `Head` (analytics + locale memory), `Footer`, `Hero`.                   |
+| `src/data/site.ts`                                               | Languages, package names per registry, links. **Single source for package data.**            |
+| `src/data/stats.ts`                                              | npm / Packagist / PyPI / RubyGems / GitHub stats, fetched at build time.                     |
+| `src/data/home.ts`                                               | Home copy (both locales) and roadmap items.                                                  |
+| `src/data/snippets.ts`                                           | The same calls in every language (API parity) and install commands.                          |
+| `src/styles/tokens.css`                                          | "Verde-Amarelo" design tokens. `starlight.css` maps them onto Starlight.                     |
+| `vercel.json`                                                    | Trailing-slash policy and redirects for legacy URLs.                                         |
+| `.github/`                                                       | Workflows (project dates, license years, PR author assignment) and their scripts (CommonJS). |
+| `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/` | Linting, staged-file checks, commit-message validation and Git hooks.                        |
+| `AGENTS.md`, `.agents/`                                          | AI agent guidelines and task-specific context harnesses.                                     |
 
 ## Writing docs
 
@@ -70,10 +70,10 @@ AI agents should start with [`AGENTS.md`](AGENTS.md) for baseline rules and [`.a
 
 ## CI
 
-| Workflow | Trigger | What it does |
-| --- | --- | --- |
-| `project-dates.yml` | Daily cron (23:50 UTC) + manual | Reconciles Start/End dates on organization Project 1 from issue/PR timelines. Manual runs default to dry-run. Needs `PROJECTS_TOKEN`. See [`.github/PROJECT_DATES.md`](.github/PROJECT_DATES.md). |
-| `license-update.yml` | Yearly (Jan 1) + manual | Bumps the copyright year in every `LICENSE` file and opens a PR. |
-| `pr-author-assign.yml` | PR opened/reopened/synchronized | Assigns the PR author. |
+| Workflow               | Trigger                         | What it does                                                                                                                                                                                      |
+| ---------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `project-dates.yml`    | Daily cron (23:50 UTC) + manual | Reconciles Start/End dates on organization Project 1 from issue/PR timelines. Manual runs default to dry-run. Needs `PROJECTS_TOKEN`. See [`.github/PROJECT_DATES.md`](.github/PROJECT_DATES.md). |
+| `license-update.yml`   | Yearly (Jan 1) + manual         | Bumps the copyright year in every `LICENSE` file and opens a PR.                                                                                                                                  |
+| `pr-author-assign.yml` | PR opened/reopened/synchronized | Assigns the PR author.                                                                                                                                                                            |
 
 The project-dates workflow lives only in this repository so a single job covers the whole organization Project — do not copy it into language repos.

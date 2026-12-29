@@ -15,13 +15,14 @@ The docs repo hosts org-level automation in addition to the Astro site.
 
 ## Workflows (`.github/workflows/`)
 
-| File | Trigger | Purpose |
-| --- | --- | --- |
-| `project-dates.yml` | `schedule` daily 23:50 UTC (`50 23 * * *`), `workflow_dispatch` (`dry_run` boolean, default `true`) | Tests then syncs **Start date** / **End date** fields on every card in LacusSolutions Project 1 from issue/PR timeline events (`ProjectV2ItemStatusChangedEvent.createdAt`). Scheduled runs **write** (`DRY_RUN=false`); manual runs default to dry-run. |
-| `license-update.yml` | Yearly Jan 1 15:00 UTC + manual | Finds every `LICENSE` starting with `MIT License`, bumps `Copyright (c) YYYY` / `YYYY-YYYY` to the current year, opens a PR if changed. |
-| `pr-author-assign.yml` | `pull_request` opened/reopened/synchronize, same-repo PRs only | Assigns the PR author via `toshimaru/auto-author-assign` (SHA-pinned). |
+| File                   | Trigger                                                                                             | Purpose                                                                                                                                                                                                                                                  |
+| ---------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `project-dates.yml`    | `schedule` daily 23:50 UTC (`50 23 * * *`), `workflow_dispatch` (`dry_run` boolean, default `true`) | Tests then syncs **Start date** / **End date** fields on every card in LacusSolutions Project 1 from issue/PR timeline events (`ProjectV2ItemStatusChangedEvent.createdAt`). Scheduled runs **write** (`DRY_RUN=false`); manual runs default to dry-run. |
+| `license-update.yml`   | Yearly Jan 1 15:00 UTC + manual                                                                     | Finds every `LICENSE` starting with `MIT License`, bumps `Copyright (c) YYYY` / `YYYY-YYYY` to the current year, opens a PR if changed.                                                                                                                  |
+| `pr-author-assign.yml` | `pull_request` opened/reopened/synchronize, same-repo PRs only                                      | Assigns the PR author via `toshimaru/auto-author-assign` (SHA-pinned).                                                                                                                                                                                   |
 
 Notes:
+
 - Actions are SHA-pinned with a version comment (e.g. `uses: actions/checkout@<sha> # v7.0.1`). Preserve this pattern; do not switch to floating tags.
 - `project-dates.yml` requires secret `PROJECTS_TOKEN` (classic PAT scopes `repo` + `project`, or fine-grained Organization Projects read/write). `GITHUB_TOKEN` cannot access org Projects.
 - The project-dates workflow lives **only in this repository** so one job covers the whole org Project. Do not copy it into `br-utils-js`, `br-utils-php`, `br-utils-py`, `br-utils-ruby`, etc.

@@ -255,16 +255,16 @@ Do not add a JavaScript test framework (Jest, Vitest, etc.) without discussing i
 
 Commit messages are validated by **commitlint** (`@commitlint/config-conventional`) through the `commit-msg` hook. Use the conventional format `type(scope): subject`; scope is optional. Common types:
 
-| Type | Use for |
-| --- | --- |
-| `feat` | New pages, components, or site features |
-| `fix` | Bug fixes (routing, rendering, links, CI scripts) |
-| `docs` | README, AGENTS, CONTRIBUTING, or docs-site content |
-| `style` | Formatting/lint-only changes |
-| `chore` | Tooling, dependencies, configuration |
-| `ci` | Workflows and `.github/scripts/` |
-| `refactor` | Internal restructuring without behavior change |
-| `perf` | Performance improvements |
+| Type       | Use for                                            |
+| ---------- | -------------------------------------------------- |
+| `feat`     | New pages, components, or site features            |
+| `fix`      | Bug fixes (routing, rendering, links, CI scripts)  |
+| `docs`     | README, AGENTS, CONTRIBUTING, or docs-site content |
+| `style`    | Formatting/lint-only changes                       |
+| `chore`    | Tooling, dependencies, configuration               |
+| `ci`       | Workflows and `.github/scripts/`                   |
+| `refactor` | Internal restructuring without behavior change     |
+| `perf`     | Performance improvements                           |
 
 Rules:
 
@@ -338,7 +338,7 @@ Examples: broken links, wrong code samples, stale registry stats, layout issues,
 
 ### Bug report template
 
-````markdown
+```markdown
 **Describe the bug**
 
 A clear description of the problem.
@@ -364,7 +364,7 @@ What you expected to happen.
 - Browser:
 - Bun/Node version:
 - OS:
-````
+```
 
 ## Feature Requests
 

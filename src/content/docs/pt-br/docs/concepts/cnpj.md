@@ -24,11 +24,11 @@ O CNPJ tem **14 caracteres**, escritos como `00.000.000/0000-00`:
 
 Os CNPJs numéricos estão acabando. Conforme a [IN RFB nº 2.229/2024](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico), novas inscrições a partir de **julho de 2026** podem usar **letras maiúsculas (A–Z) nas 12 primeiras posições**. Os dígitos verificadores continuam numéricos, e os CNPJs numéricos existentes continuam válidos.
 
-| | Exemplo | Aceito pelo BR Utils |
-| --- | --- | --- |
-| Numérico (tradicional) | `03.603.568/0001-95` | ✅ |
-| Alfanumérico | `12.ABC.345/01DE-35` | ✅ |
-| Entrada em minúsculas | `12.abc.345/01de-35` | ✅ com `caseSensitive: false` |
+|                        | Exemplo              | Aceito pelo BR Utils          |
+| ---------------------- | -------------------- | ----------------------------- |
+| Numérico (tradicional) | `03.603.568/0001-95` | ✅                            |
+| Alfanumérico           | `12.ABC.345/01DE-35` | ✅                            |
+| Entrada em minúsculas  | `12.abc.345/01de-35` | ✅ com `caseSensitive: false` |
 
 O que revisar nos seus sistemas:
 

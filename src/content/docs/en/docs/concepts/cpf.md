@@ -5,7 +5,7 @@ sidebar:
   label: CPF
 ---
 
-The **CPF** (*Cadastro de Pessoas Físicas*) is the individual taxpayer ID issued by Brazil's Receita Federal. Every resident who pays taxes, opens a bank account or signs a contract has one.
+The **CPF** (_Cadastro de Pessoas Físicas_) is the individual taxpayer ID issued by Brazil's Receita Federal. Every resident who pays taxes, opens a bank account or signs a contract has one.
 
 ## Structure
 

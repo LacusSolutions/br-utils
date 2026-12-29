@@ -5,7 +5,7 @@ sidebar:
   label: CNPJ
 ---
 
-The **CNPJ** (*Cadastro Nacional da Pessoa Jurídica*) identifies companies and other legal entities in Brazil.
+The **CNPJ** (_Cadastro Nacional da Pessoa Jurídica_) identifies companies and other legal entities in Brazil.
 
 ## Structure
 
@@ -17,18 +17,18 @@ A CNPJ has **14 characters**, written as `00.000.000/0000-00`:
 ```
 
 - **Positions 1–8**: the company root, shared by the headquarters and all its branches.
-- **Positions 9–12**: the branch (*filial*). `0001` is usually the headquarters.
+- **Positions 9–12**: the branch (_filial_). `0001` is usually the headquarters.
 - **Positions 13–14**: two numeric check digits.
 
 ## The alphanumeric CNPJ
 
 Brazil is running out of numeric CNPJs. Following [IN RFB nº 2.229/2024](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico), new registrations from **July 2026** may use **uppercase letters (A–Z) in the first 12 positions**. The check digits stay numeric, and existing numeric CNPJs remain valid.
 
-| | Example | Accepted by BR Utils |
-| --- | --- | --- |
-| Numeric (classic) | `03.603.568/0001-95` | ✅ |
-| Alphanumeric | `12.ABC.345/01DE-35` | ✅ |
-| Lowercase input | `12.abc.345/01de-35` | ✅ with `caseSensitive: false` |
+|                   | Example              | Accepted by BR Utils           |
+| ----------------- | -------------------- | ------------------------------ |
+| Numeric (classic) | `03.603.568/0001-95` | ✅                             |
+| Alphanumeric      | `12.ABC.345/01DE-35` | ✅                             |
+| Lowercase input   | `12.abc.345/01de-35` | ✅ with `caseSensitive: false` |
 
 Things to review in your own systems:
 

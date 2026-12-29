@@ -9,45 +9,45 @@ O roadmap é uma direção, não uma promessa. As prioridades mudam com o retorn
 
 ### ✅ Disponível
 
-| Tipo | O que é | Operações |
-| --- | --- | --- |
-| **CPF** | Cadastro de Pessoas Físicas | formatar · validar · gerar · dígitos verificadores |
-| **CNPJ** | Cadastro Nacional da Pessoa Jurídica, numérico | formatar · validar · gerar · dígitos verificadores |
-| **CNPJ alfanumérico** | Novo formato a partir de julho de 2026 | formatar · validar · gerar · dígitos verificadores |
+| Tipo                  | O que é                                        | Operações                                          |
+| --------------------- | ---------------------------------------------- | -------------------------------------------------- |
+| **CPF**               | Cadastro de Pessoas Físicas                    | formatar · validar · gerar · dígitos verificadores |
+| **CNPJ**              | Cadastro Nacional da Pessoa Jurídica, numérico | formatar · validar · gerar · dígitos verificadores |
+| **CNPJ alfanumérico** | Novo formato a partir de julho de 2026         | formatar · validar · gerar · dígitos verificadores |
 
 ### 🟡 Próximos
 
-| Tipo | O que é | Observações |
-| --- | --- | --- |
-| **CEP** | Código de Endereçamento Postal (`00000-000`) | Formatar, validar o formato e a faixa por UF. Um adaptador opcional de consulta de endereço está em avaliação. |
-| **PIS / PASEP / NIT** | Número de inscrição social | Dígito verificador módulo 11, mesma família do CPF. |
-| **Título de Eleitor** | Documento eleitoral | Dois dígitos verificadores, mais a UF emissora codificada no número. |
-| **CNH** | Carteira Nacional de Habilitação | 11 dígitos, dois dígitos verificadores. |
-| **RENAVAM** | Registro Nacional de Veículos | 11 dígitos, um dígito verificador. |
-| **Placa de veículo** | Padrão antigo `ABC-1234` e Mercosul `ABC1D23` | Validar, formatar e converter do padrão antigo para o Mercosul. |
+| Tipo                  | O que é                                       | Observações                                                                                                    |
+| --------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **CEP**               | Código de Endereçamento Postal (`00000-000`)  | Formatar, validar o formato e a faixa por UF. Um adaptador opcional de consulta de endereço está em avaliação. |
+| **PIS / PASEP / NIT** | Número de inscrição social                    | Dígito verificador módulo 11, mesma família do CPF.                                                            |
+| **Título de Eleitor** | Documento eleitoral                           | Dois dígitos verificadores, mais a UF emissora codificada no número.                                           |
+| **CNH**               | Carteira Nacional de Habilitação              | 11 dígitos, dois dígitos verificadores.                                                                        |
+| **RENAVAM**           | Registro Nacional de Veículos                 | 11 dígitos, um dígito verificador.                                                                             |
+| **Placa de veículo**  | Padrão antigo `ABC-1234` e Mercosul `ABC1D23` | Validar, formatar e converter do padrão antigo para o Mercosul.                                                |
 
 ### 🔵 Em estudo
 
-| Tipo | O que é | Por que é mais difícil |
-| --- | --- | --- |
-| **Chave PIX** | Chave de pagamento instantâneo | É preciso detectar o tipo de chave (CPF, CNPJ, e-mail, telefone, aleatória) antes. |
-| **Boleto** | Boleto bancário | Conversão entre linha digitável e código de barras, formatos bancário e de arrecadação. |
-| **Inscrição Estadual** | Cadastro de contribuinte estadual | 27 regras estaduais diferentes. |
-| **RG** | Registro Geral | Sem padrão nacional; só alguns estados usam dígito verificador. |
-| **CNS** | Cartão Nacional de Saúde | Duas faixas de numeração com regras diferentes. |
-| **Telefones** | Fixo e celular brasileiros | DDD, nono dígito, formatação. |
+| Tipo                   | O que é                           | Por que é mais difícil                                                                  |
+| ---------------------- | --------------------------------- | --------------------------------------------------------------------------------------- |
+| **Chave PIX**          | Chave de pagamento instantâneo    | É preciso detectar o tipo de chave (CPF, CNPJ, e-mail, telefone, aleatória) antes.      |
+| **Boleto**             | Boleto bancário                   | Conversão entre linha digitável e código de barras, formatos bancário e de arrecadação. |
+| **Inscrição Estadual** | Cadastro de contribuinte estadual | 27 regras estaduais diferentes.                                                         |
+| **RG**                 | Registro Geral                    | Sem padrão nacional; só alguns estados usam dígito verificador.                         |
+| **CNS**                | Cartão Nacional de Saúde          | Duas faixas de numeração com regras diferentes.                                         |
+| **Telefones**          | Fixo e celular brasileiros        | DDD, nono dígito, formatação.                                                           |
 
 ## Linguagens
 
-| Linguagem | Status |
-| --- | --- |
+| Linguagem               | Status        |
+| ----------------------- | ------------- |
 | JavaScript / TypeScript | ✅ Disponível |
-| PHP | ✅ Disponível |
-| Python | ✅ Disponível |
-| Ruby | ✅ Disponível |
-| Java / Kotlin | 📅 Planejada |
-| Go | 📅 Planejada |
-| Rust | 📅 Planejada |
+| PHP                     | ✅ Disponível |
+| Python                  | ✅ Disponível |
+| Ruby                    | ✅ Disponível |
+| Java / Kotlin           | 📅 Planejada  |
+| Go                      | 📅 Planejada  |
+| Rust                    | 📅 Planejada  |
 
 ## Projeto
 

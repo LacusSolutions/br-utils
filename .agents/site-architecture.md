@@ -33,7 +33,7 @@ Astro + Starlight static site for the BR Utils documentation, deployed on Vercel
   - `/docs` → `/pt-br/docs/`
   - `/docs/:path*` → `/pt-br/docs/:path*`
   - `/pt-BR/:path*` → `/pt-br/:path*`
-  Keep these when changing routes; add a redirect whenever an existing URL moves.
+    Keep these when changing routes; add a redirect whenever an existing URL moves.
 
 ## Content collections
 

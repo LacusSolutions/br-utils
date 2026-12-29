@@ -8,10 +8,10 @@ This directory is the **source of truth** for specialized AI agent instructions 
 
 When instructions conflict, **the more specific scope wins**:
 
-| Priority | Location | Applies when |
-|----------|----------|--------------|
+| Priority    | Location                                | Applies when                       |
+| ----------- | --------------------------------------- | ---------------------------------- |
 | 1 (highest) | `.agents/<harness>.md` (this directory) | A harness trigger matches the task |
-| 2 (lowest) | Repository [`AGENTS.md`](../AGENTS.md) | Always (baseline rules) |
+| 2 (lowest)  | Repository [`AGENTS.md`](../AGENTS.md)  | Always (baseline rules)            |
 
 Load and apply every layer relevant to the task. A harness **overrides** `AGENTS.md` on the same topic when both mention it.
 
@@ -23,14 +23,14 @@ Load and apply every layer relevant to the task. A harness **overrides** `AGENTS
 
 ## Available harnesses
 
-| ID | File | Use when |
-|----|------|----------|
-| `site-architecture` | [`site-architecture.md`](site-architecture.md) | Changing routing, locales, redirects, `astro.config.mjs`, pages, Starlight overrides, `vercel.json`, or deployment behavior |
-| `docs-authoring` | [`docs-authoring.md`](docs-authoring.md) | Creating, editing, translating, or reviewing docs under `src/content/docs/`; sidebar entries; MDX components in docs |
-| `components` | [`components.md`](components.md) | Implementing or changing `src/components/**` — home sections, playground, docs widgets, Starlight overrides |
-| `design-system` | [`design-system.md`](design-system.md) | Editing `src/styles/tokens.css` or `src/styles/starlight.css`; colors, typography, spacing, motion, light/dark parity |
-| `data-and-stats` | [`data-and-stats.md`](data-and-stats.md) | Editing `src/data/**`: package/language metadata, home copy, roadmap, snippets, build-time registry/GitHub stats |
-| `ci-and-workflows` | [`ci-and-workflows.md`](ci-and-workflows.md) | Editing `.github/workflows/`, `.github/scripts/`, `PROJECT_DATES.md`, `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/`; local validation before declaring done |
+| ID                  | File                                           | Use when                                                                                                                                                                       |
+| ------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `site-architecture` | [`site-architecture.md`](site-architecture.md) | Changing routing, locales, redirects, `astro.config.mjs`, pages, Starlight overrides, `vercel.json`, or deployment behavior                                                    |
+| `docs-authoring`    | [`docs-authoring.md`](docs-authoring.md)       | Creating, editing, translating, or reviewing docs under `src/content/docs/`; sidebar entries; MDX components in docs                                                           |
+| `components`        | [`components.md`](components.md)               | Implementing or changing `src/components/**` — home sections, playground, docs widgets, Starlight overrides                                                                    |
+| `design-system`     | [`design-system.md`](design-system.md)         | Editing `src/styles/tokens.css` or `src/styles/starlight.css`; colors, typography, spacing, motion, light/dark parity                                                          |
+| `data-and-stats`    | [`data-and-stats.md`](data-and-stats.md)       | Editing `src/data/**`: package/language metadata, home copy, roadmap, snippets, build-time registry/GitHub stats                                                               |
+| `ci-and-workflows`  | [`ci-and-workflows.md`](ci-and-workflows.md)   | Editing `.github/workflows/`, `.github/scripts/`, `PROJECT_DATES.md`, `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/`; local validation before declaring done |
 
 ## Adding a harness
 

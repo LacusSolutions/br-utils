@@ -7,13 +7,13 @@ O BR Utils é construído em código aberto, e toda contribuição conta: a corr
 
 ## Repositórios
 
-| Repositório | O que tem lá |
-| --- | --- |
-| [br-utils-js](https://github.com/LacusSolutions/br-utils-js) | Pacotes JavaScript / TypeScript |
-| [br-utils-php](https://github.com/LacusSolutions/br-utils-php) | Pacotes PHP |
-| [br-utils-py](https://github.com/LacusSolutions/br-utils-py) | Pacotes Python |
-| [br-utils-ruby](https://github.com/LacusSolutions/br-utils-ruby) | Gems Ruby |
-| [br-utils](https://github.com/LacusSolutions/br-utils) | Este site de documentação |
+| Repositório                                                      | O que tem lá                    |
+| ---------------------------------------------------------------- | ------------------------------- |
+| [br-utils-js](https://github.com/LacusSolutions/br-utils-js)     | Pacotes JavaScript / TypeScript |
+| [br-utils-php](https://github.com/LacusSolutions/br-utils-php)   | Pacotes PHP                     |
+| [br-utils-py](https://github.com/LacusSolutions/br-utils-py)     | Pacotes Python                  |
+| [br-utils-ruby](https://github.com/LacusSolutions/br-utils-ruby) | Gems Ruby                       |
+| [br-utils](https://github.com/LacusSolutions/br-utils)           | Este site de documentação       |
 
 ## Reportar um bug
 

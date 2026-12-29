@@ -26,6 +26,7 @@ All structured site content lives in `src/data/`. Components and docs read from 
 - Helpers: `href(lang, path)` builds locale-relative links (`/en/docs/.../`); `packageFolder(lang, key)` maps key → repo folder (differs for Python/Ruby); `readmeUrl(lang, key)` links to the package README on GitHub.
 
 **When changing package data**, keep in sync:
+
 1. `src/data/site.ts` (names, keys, URLs, descriptions).
 2. `src/data/snippets.ts` if the public API examples change.
 3. Docs pages under `src/content/docs/{pt-br,en}/docs/` that mention package names, install commands, or package lists (`packages.mdx`, language pages, `installation.mdx`).

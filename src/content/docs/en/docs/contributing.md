@@ -7,13 +7,13 @@ BR Utils is built in the open, and every contribution counts: a typo fix, a bug 
 
 ## Repositories
 
-| Repository | What lives there |
-| --- | --- |
-| [br-utils-js](https://github.com/LacusSolutions/br-utils-js) | JavaScript / TypeScript packages |
-| [br-utils-php](https://github.com/LacusSolutions/br-utils-php) | PHP packages |
-| [br-utils-py](https://github.com/LacusSolutions/br-utils-py) | Python packages |
-| [br-utils-ruby](https://github.com/LacusSolutions/br-utils-ruby) | Ruby gems |
-| [br-utils](https://github.com/LacusSolutions/br-utils) | This documentation site |
+| Repository                                                       | What lives there                 |
+| ---------------------------------------------------------------- | -------------------------------- |
+| [br-utils-js](https://github.com/LacusSolutions/br-utils-js)     | JavaScript / TypeScript packages |
+| [br-utils-php](https://github.com/LacusSolutions/br-utils-php)   | PHP packages                     |
+| [br-utils-py](https://github.com/LacusSolutions/br-utils-py)     | Python packages                  |
+| [br-utils-ruby](https://github.com/LacusSolutions/br-utils-ruby) | Ruby gems                        |
+| [br-utils](https://github.com/LacusSolutions/br-utils)           | This documentation site          |
 
 ## Report a bug
 

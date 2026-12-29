@@ -100,28 +100,28 @@ Workflow files use SHA-pinned actions with version comments. Preserve that patte
 
 Task-specific instructions live in [`.agents/`](.agents/). Read the catalog at [`.agents/README.md`](.agents/README.md), then read and follow the matching harness file **in full** before starting the task.
 
-| ID | File | Use when |
-| --- | --- | --- |
-| `site-architecture` | [`.agents/site-architecture.md`](.agents/site-architecture.md) | Routing, locales, redirects, Astro/Starlight config, pages, overrides |
-| `docs-authoring` | [`.agents/docs-authoring.md`](.agents/docs-authoring.md) | Creating, editing, translating, or reviewing pages under `src/content/docs/` |
-| `components` | [`.agents/components.md`](.agents/components.md) | Implementing or changing `src/components/**` (home, playground, docs, overrides) |
-| `design-system` | [`.agents/design-system.md`](.agents/design-system.md) | Changing `tokens.css`, `starlight.css`, theming, typography, or visual styling |
-| `data-and-stats` | [`.agents/data-and-stats.md`](.agents/data-and-stats.md) | Changing `src/data/**`, package/language metadata, roadmap, or build-time stats |
-| `ci-and-workflows` | [`.agents/ci-and-workflows.md`](.agents/ci-and-workflows.md) | Editing `.github/workflows/`, `.github/scripts/`, `PROJECT_DATES.md`, ESLint/lint-staged/commitlint/Husky config; deployment validation |
+| ID                  | File                                                           | Use when                                                                                                                                |
+| ------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `site-architecture` | [`.agents/site-architecture.md`](.agents/site-architecture.md) | Routing, locales, redirects, Astro/Starlight config, pages, overrides                                                                   |
+| `docs-authoring`    | [`.agents/docs-authoring.md`](.agents/docs-authoring.md)       | Creating, editing, translating, or reviewing pages under `src/content/docs/`                                                            |
+| `components`        | [`.agents/components.md`](.agents/components.md)               | Implementing or changing `src/components/**` (home, playground, docs, overrides)                                                        |
+| `design-system`     | [`.agents/design-system.md`](.agents/design-system.md)         | Changing `tokens.css`, `starlight.css`, theming, typography, or visual styling                                                          |
+| `data-and-stats`    | [`.agents/data-and-stats.md`](.agents/data-and-stats.md)       | Changing `src/data/**`, package/language metadata, roadmap, or build-time stats                                                         |
+| `ci-and-workflows`  | [`.agents/ci-and-workflows.md`](.agents/ci-and-workflows.md)   | Editing `.github/workflows/`, `.github/scripts/`, `PROJECT_DATES.md`, ESLint/lint-staged/commitlint/Husky config; deployment validation |
 
 ---
 
 ## Key paths
 
-| Purpose | Path |
-| --- | --- |
-| Agent harnesses | `.agents/` |
-| Site config / sidebar | `astro.config.mjs` |
-| Docs content | `src/content/docs/{pt-br,en}/docs/` |
-| Content schema | `src/content.config.ts` |
-| Shared package data | `src/data/site.ts` |
-| Design tokens | `src/styles/tokens.css`, `src/styles/starlight.css` |
-| Redirects | `vercel.json` |
-| CI workflows | `.github/workflows/` |
-| Lint / git hooks | `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/` |
-| Project-dates docs | `.github/PROJECT_DATES.md` |
+| Purpose               | Path                                                             |
+| --------------------- | ---------------------------------------------------------------- |
+| Agent harnesses       | `.agents/`                                                       |
+| Site config / sidebar | `astro.config.mjs`                                               |
+| Docs content          | `src/content/docs/{pt-br,en}/docs/`                              |
+| Content schema        | `src/content.config.ts`                                          |
+| Shared package data   | `src/data/site.ts`                                               |
+| Design tokens         | `src/styles/tokens.css`, `src/styles/starlight.css`              |
+| Redirects             | `vercel.json`                                                    |
+| CI workflows          | `.github/workflows/`                                             |
+| Lint / git hooks      | `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/` |
+| Project-dates docs    | `.github/PROJECT_DATES.md`                                       |

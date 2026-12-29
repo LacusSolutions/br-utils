@@ -27,7 +27,7 @@ All documentation pages live under `src/content/docs/<locale>/docs/`. Paths, fro
 title: Primeiros passos
 description: O que é o BR Utils, ...
 sidebar:
-  label: Primeiros passos   # optional: nav label if different from title
+  label: Primeiros passos # optional: nav label if different from title
 ---
 ```
 
@@ -55,13 +55,13 @@ sidebar:
 
 ## Sidebar groups (`astro.config.mjs`)
 
-| Group (en / pt) | Slugs |
-| --- | --- |
-| Start here / Comece aqui | `docs`, `docs/installation`, `docs/packages`, `docs/faq` |
-| Languages / Linguagens | `docs/js`, `docs/php`, `docs/python`, `docs/ruby` |
-| Playground / Playground | `docs/playground/cpf`, `docs/playground/cnpj` |
-| Concepts / Conceitos | `docs/concepts/cpf`, `docs/concepts/cnpj`, `docs/concepts/errors` |
-| Project / Projeto | `docs/roadmap`, `docs/contributing`, `docs/design-system`, `docs/license` |
+| Group (en / pt)          | Slugs                                                                     |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Start here / Comece aqui | `docs`, `docs/installation`, `docs/packages`, `docs/faq`                  |
+| Languages / Linguagens   | `docs/js`, `docs/php`, `docs/python`, `docs/ruby`                         |
+| Playground / Playground  | `docs/playground/cpf`, `docs/playground/cnpj`                             |
+| Concepts / Conceitos     | `docs/concepts/cpf`, `docs/concepts/cnpj`, `docs/concepts/errors`         |
+| Project / Projeto        | `docs/roadmap`, `docs/contributing`, `docs/design-system`, `docs/license` |
 
 ## MDX components used in docs
 

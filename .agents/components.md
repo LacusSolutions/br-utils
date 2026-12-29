@@ -14,17 +14,17 @@ All UI is plain `.astro` components (no React/Vue/Svelte islands). Client intera
 
 ## Layout
 
-| Path | Role |
-| --- | --- |
-| `src/components/home/Home.astro` | Full landing page per locale: hero, stats, language cards, parity snippets, roadmap, install commands. Receives `lang: Lang`. |
+| Path                                         | Role                                                                                                                                                                             |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/home/Home.astro`             | Full landing page per locale: hero, stats, language cards, parity snippets, roadmap, install commands. Receives `lang: Lang`.                                                    |
 | `src/components/playground/Playground.astro` | Interactive CPF/CNPJ playground (`kind: 'cpf' \| 'cnpj'`) running the real `br-utils`, `@lacussoft/cpf-dv`, `@lacussoft/cnpj-dv` packages in the browser via a `<script>` block. |
-| `src/components/docs/DependencyGraph.astro` | Static layered dependency diagram of the 12 packages. |
-| `src/components/docs/PackageTable.astro` | Table of the 12 packages for one language (`lang` prop) using `LANGUAGES`/`PACKAGE_INFO` from `src/data/site.ts`. |
-| `src/components/docs/NameMatrix.astro` | Published package name per language across all packages. |
-| `src/components/docs/DesignTokens.astro` | Live specimens (`show: 'colors' \| 'type' \| 'components'`) for the design system docs. |
-| `src/components/overrides/Head.astro` | Wraps Starlight's `Head`, mounts `@vercel/analytics`, stores `br-utils:lang` in `localStorage` from `document.documentElement.lang`. |
-| `src/components/overrides/Footer.astro` | Wraps Starlight's `Footer`: custom columns (Docs, Community, …) and a same-page link to the other locale. |
-| `src/components/overrides/Hero.astro` | Intentionally empty — Home renders its own hero; frontmatter `hero` is silenced. |
+| `src/components/docs/DependencyGraph.astro`  | Static layered dependency diagram of the 12 packages.                                                                                                                            |
+| `src/components/docs/PackageTable.astro`     | Table of the 12 packages for one language (`lang` prop) using `LANGUAGES`/`PACKAGE_INFO` from `src/data/site.ts`.                                                                |
+| `src/components/docs/NameMatrix.astro`       | Published package name per language across all packages.                                                                                                                         |
+| `src/components/docs/DesignTokens.astro`     | Live specimens (`show: 'colors' \| 'type' \| 'components'`) for the design system docs.                                                                                          |
+| `src/components/overrides/Head.astro`        | Wraps Starlight's `Head`, mounts `@vercel/analytics`, stores `br-utils:lang` in `localStorage` from `document.documentElement.lang`.                                             |
+| `src/components/overrides/Footer.astro`      | Wraps Starlight's `Footer`: custom columns (Docs, Community, …) and a same-page link to the other locale.                                                                        |
+| `src/components/overrides/Hero.astro`        | Intentionally empty — Home renders its own hero; frontmatter `hero` is silenced.                                                                                                 |
 
 ## Conventions
 
