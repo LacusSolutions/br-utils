@@ -1,6 +1,11 @@
 ---
 // "/" picks the visitor's language: last locale they read, else the browser's, else pt-BR.
+// It is a language router, not an indexable content page: locale home pages carry the hreflang cluster.
 const site = Astro.site!.href.replace(/\/$/, '');
+const title = 'BR Utils — Documentação';
+const description =
+  'Documentação do BR Utils: utilitários para dados brasileiros (CPF, CNPJ e mais) em JavaScript, PHP, Python e Ruby.';
+const socialImage = `${site}/img/social-media.jpg`;
 ---
 
 <!doctype html>
@@ -8,14 +13,24 @@ const site = Astro.site!.href.replace(/\/$/, '');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BR Utils</title>
-    <meta name="description" content="Format, generate and validate Brazilian data (CPF, CNPJ) in JavaScript, PHP, Python and Ruby." />
-    <link rel="alternate" hreflang="pt-BR" href={`${site}/pt-br/`} />
-    <link rel="alternate" hreflang="en" href={`${site}/en/`} />
-    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, follow" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/img/logo-br-utils.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#009c3b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BR Utils" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${site}/`} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1734" />
+    <meta property="og:image:height" content="907" />
+    <meta property="og:image:alt" content="BR Utils — Brazilian data utilities for every language" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="BR Utils — Brazilian data utilities for every language" />
     <script is:inline>
       (function () {
         var saved = null;

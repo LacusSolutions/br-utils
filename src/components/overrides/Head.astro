@@ -1,23 +1,25 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro';
 import Analytics from '@vercel/analytics/astro';
-import { ORG } from '../../data/site';
+import { DOCS_REPO, ORG, SITE_PUBLISHED } from '../../data/site';
 
 const site = Astro.site ?? new URL('https://brutils.lacus.solutions');
 const pathname = Astro.url.pathname;
-const canonical = new URL(pathname, site).href;
-const is404 = pathname === '/404/' || pathname.startsWith('/404.');
 const route = Astro.locals.starlightRoute;
+const is404 = route?.id === '404' || pathname === '/404/' || pathname.startsWith('/404.');
+const canonical = new URL(pathname, site).href;
 const lang = route?.entryMeta?.lang ?? 'pt-BR';
 const isHome = /^\/(?:pt-br|en)\/?$/.test(pathname);
-const orgId = `${ORG}/#organization`;
+const orgId = `${site.origin}/#organization`;
 const websiteId = `${site.origin}/#website`;
 
 const organization = {
+  '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': orgId,
   name: 'Lacus Solutions',
   url: ORG,
+  sameAs: [ORG, DOCS_REPO],
   logo: {
     '@type': 'ImageObject',
     url: new URL('/img/logo-lacus.svg', site).href,
@@ -30,7 +32,7 @@ const website = {
   '@id': websiteId,
   name: 'BR Utils',
   url: new URL('/', site).href,
-  inLanguage: lang,
+  inLanguage: ['pt-BR', 'en'],
   publisher: { '@id': orgId },
 };
 
@@ -40,17 +42,19 @@ const article =
   !is404 && !isHome && pageTitle
     ? {
         '@context': 'https://schema.org',
-        '@type': 'TechArticle',
+        '@type': 'Article',
+        articleSection: 'Documentation',
         headline: pageTitle,
         description: pageDescription ?? '',
         url: canonical,
         mainEntityOfPage: canonical,
         inLanguage: lang,
         isPartOf: { '@id': websiteId },
-        author: organization,
-        publisher: organization,
+        author: { '@id': orgId },
+        publisher: { '@id': orgId },
         image: new URL('/img/social-media.jpg', site).href,
-        ...(route?.lastUpdated ? { dateModified: route.lastUpdated.toISOString() } : {}),
+        datePublished: SITE_PUBLISHED,
+        dateModified: route?.lastUpdated?.toISOString() ?? SITE_PUBLISHED,
       }
     : null;
 
@@ -67,8 +71,10 @@ const jsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c'
 <script type="application/ld+json" set:html={jsonLd(organization)} />
 {article && <script type="application/ld+json" set:html={jsonLd(article)} />}
 <!-- Remember the last locale the visitor read, so "/" sends them back to it. -->
-<script is:inline>
-  try {
-    localStorage.setItem('br-utils:lang', document.documentElement.lang);
-  } catch {}
-</script>
+{!is404 && (
+  <script is:inline>
+    try {
+      localStorage.setItem('br-utils:lang', document.documentElement.lang);
+    } catch {}
+  </script>
+)}

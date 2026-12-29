@@ -1,5 +1,6 @@
 export const ORG = 'https://github.com/LacusSolutions';
 export const DOCS_REPO = `${ORG}/br-utils`;
+export const SITE_PUBLISHED = '2026-12-29';
 
 export type Lang = 'en' | 'pt-br';
 export const LOCALES: Lang[] = ['pt-br', 'en'];

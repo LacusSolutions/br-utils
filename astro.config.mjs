@@ -1,4 +1,5 @@
 // @ts-check
+import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 
@@ -32,6 +33,7 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: REPO }],
       editLink: { baseUrl: `${REPO}/edit/main/` },
       lastUpdated: true,
+      routeMiddleware: './src/starlightRouteData.ts',
       customCss: [
         '@fontsource-variable/inter',
         '@fontsource-variable/space-grotesk',
@@ -54,7 +56,7 @@ export default defineConfig({
           tag: 'link',
           attrs: {
             rel: 'alternate',
-            type: 'text/markdown',
+            type: 'text/plain',
             href: '/llms.txt',
             title: 'LLM documentation index',
           },
@@ -111,6 +113,14 @@ export default defineConfig({
           { slug: 'docs/license' },
         ]),
       ],
+    }),
+    sitemap({
+      // "/" is a noindex language router; the localized home pages carry the hreflang cluster.
+      filter: (page) => page !== `${SITE}/`,
+      i18n: {
+        defaultLocale: 'pt-br',
+        locales: { 'pt-br': 'pt-BR', 'en': 'en' },
+      },
     }),
   ],
 });
