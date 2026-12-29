@@ -1,93 +1,36 @@
 # BR Utils documentation site
 
-This repository is the [Docusaurus](https://docusaurus.io/) site for the **BR Utils** initiative: format, generate, and validate Brazilian CPF and CNPJ identifiers across programming languages.
+Source of <https://brutils.lacus.solutions>: the docs for the **BR Utils** libraries (CPF/CNPJ for JavaScript, PHP, Python and Ruby).
 
-Live site: <https://brutils.lacus.solutions>
+Built with [Astro](https://astro.build) + [Starlight](https://starlight.astro.build), animated with [GSAP](https://gsap.com).
 
 ## Setup
 
-Requires **Node.js >= 22** and [Bun](https://bun.sh/).
+Requires Node.js 22+ and [Bun](https://bun.sh).
 
-```bash
+```sh
 bun install
-bun run dev      # sync READMEs, then start the local server
-bun run build    # sync READMEs, then production build
-bun run serve    # preview the production build
+bun run dev       # http://localhost:4321
+bun run build     # static output in dist/ (fetches live registry stats)
+bun run preview
 ```
 
-## Architecture
+## Structure
 
-| URL | What |
-|-----|------|
-| `/` | Marketing homepage |
-| `/docs` | Language picker |
-| `/docs/js`, `/docs/php`, `/docs/python`, `/docs/ruby` | Per-language docs (independently versioned) |
-| `/en/...` | English locale (default locale is **pt-BR**, unprefixed) |
+| Path | What |
+| --- | --- |
+| `src/content/docs/{pt-br,en}/docs/` | All doc pages, Markdown/MDX. Same file names in both locales. |
+| `src/pages/index.astro` | `/`: redirects to the visitor's language (saved choice → browser language → pt-BR). |
+| `src/pages/[lang]/index.astro` | Home page per locale (`src/components/home/Home.astro`). |
+| `src/components/playground/` | Interactive playground, runs the real `br-utils` npm package client-side. |
+| `src/components/docs/` | Package tables, name matrix, dependency graph, design-system specimens. |
+| `src/data/site.ts` | Languages, package names per registry, links. **Single source for package data.** |
+| `src/data/stats.ts` | npm / Packagist / PyPI / RubyGems / GitHub stats, fetched at build time. |
+| `src/data/home.ts` | Home copy (both locales) and roadmap items. |
+| `src/styles/tokens.css` | "Verde-Amarelo" design tokens. `starlight.css` maps them onto Starlight. |
 
-Each supported language is its own `@docusaurus/plugin-content-docs` instance (`docs-js`, `docs-php`, `docs-python`, `docs-ruby`). Java, Go, and Rust appear on the homepage as “coming soon” and do not have a docs instance yet.
+## Writing docs
 
-## Internationalization
-
-- Default locale: `pt-BR` at `/` (no prefix). English is `/en/`.
-- Do **not** use `/pt` or `/pt-BR` — those aliases redirect to the unprefixed path.
-- English translations live in `i18n/en/`.
-- `docusaurus start` serves **one locale at a time**. Use `bun run dev` for Portuguese and `bun run dev:en` for English (`http://localhost:3000/en/`). To try the navbar locale switch, use `bun run build && bun run serve`.
-- English Getting Started pages live under:
-
-  `i18n/en/docusaurus-plugin-content-docs-<pluginId>/current/`
-
-## README sync
-
-Docs Getting Started pages are **generated** from each language repo’s root README. Do not edit the generated markdown by hand — change the README in `br-utils-js` (etc.) instead.
-
-```bash
-bun run sync
-```
-
-This also runs automatically as `predev` and `prebuild`.
-
-**Read order:** local sibling folder first (`../js/README.md`, `../php`, `../python`, `../ruby`), then GitHub raw content (`https://raw.githubusercontent.com/LacusSolutions/<repo>/main/...`) when the sibling clone is missing (CI / Vercel).
-
-| Locale | Source file | Output |
-|--------|-------------|--------|
-| pt-BR | `README.pt.md` | `docs/<lang>/getting-started.md` |
-| en | `README.md` | `i18n/en/docusaurus-plugin-content-docs-docs-<lang>/current/getting-started.md` |
-
-The shared transform (`scripts/transform-readme.mjs`):
-
-- strips the cover image, CI/license badge rows, and “read in the other language” blockquotes
-- rewrites remaining relative links/images to GitHub blob/raw URLs
-- injects Docusaurus front matter (`id: getting-started`, `slug: /` so the page is `/docs/<lang>`)
-- adds an MDX comment (`{/* AUTO-GENERATED ... */}`) rather than an HTML `<!-- -->` comment, which MDX rejects
-
-Shared pipeline: `scripts/transform-readme.mjs`. Orchestration: `scripts/sync-readmes.mjs`.
-
-## Versioning
-
-Each language versions independently. Do not run this until you are ready to freeze a snapshot:
-
-```bash
-bunx docusaurus docs:version:docs-js 1.2.0
-bunx docusaurus docs:version:docs-php 1.2.0
-bunx docusaurus docs:version:docs-python 1.2.0
-bunx docusaurus docs:version:docs-ruby 1.2.0
-```
-
-That creates `<pluginId>_versions.json`, `<pluginId>_versioned_docs/`, and `<pluginId>_versioned_sidebars/` at the site root. The navbar version dropdown stays hidden until a language has more than one version.
-
-## File map
-
-| Path | Role |
-|------|------|
-| `src/data/languages.ts` | Language registry (homepage, `/docs`, navbar) |
-| `src/pages/index.tsx` | Homepage |
-| `src/pages/docs/index.tsx` | Language picker |
-| `src/theme/NavbarItem/` | Programming-language + scoped version dropdowns |
-| `scripts/sync-readmes.mjs` | README → Getting Started |
-| `docs/<lang>/` | Default-locale (pt-BR) docs |
-| `sidebars/<lang>.ts` | Autogenerated sidebars |
-| `docusaurus.config.ts` | Multi-instance plugins, i18n, navbar |
-
-## License
-
-MIT. See [LICENSE](./LICENSE).
+- Edit the Markdown under `src/content/docs/`. Update **both** `pt-br` and `en`.
+- New page: add the file in both locales, then add its slug to `sidebar` in `astro.config.mjs`.
+- Stats refresh on every build. Trigger a redeploy (or a scheduled deploy hook) to update them.

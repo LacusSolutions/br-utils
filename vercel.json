@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/docs/:lang/getting-started", "destination": "/pt-br/docs/:lang/", "permanent": true },
+    { "source": "/en/docs/:lang/getting-started", "destination": "/en/docs/:lang/", "permanent": true },
+    { "source": "/docs", "destination": "/pt-br/docs/", "permanent": true },
+    { "source": "/docs/:path*", "destination": "/pt-br/docs/:path*", "permanent": true },
+    { "source": "/pt-BR/:path*", "destination": "/pt-br/:path*", "permanent": true }
+  ]
+}

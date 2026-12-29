@@ -1,0 +1,77 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+const SITE = 'https://brutils.lacus.solutions';
+const GITHUB = 'https://github.com/LacusSolutions';
+
+/** Sidebar group helper: English label + pt-BR translation. */
+const group = (label, pt, items) => ({ label, translations: { 'pt-BR': pt }, items });
+
+export default defineConfig({
+  site: SITE,
+  trailingSlash: 'always',
+  integrations: [
+    starlight({
+      title: 'BR Utils',
+      description: 'Format, generate and validate Brazilian data (CPF, CNPJ and more) in JavaScript, PHP, Python and Ruby.',
+      logo: { src: './src/assets/logo.svg', alt: 'BR Utils' },
+      favicon: '/favicon.svg',
+      defaultLocale: 'pt-br',
+      locales: {
+        'pt-br': { label: 'Português', lang: 'pt-BR' },
+        en: { label: 'English', lang: 'en' },
+      },
+      social: [{ icon: 'github', label: 'GitHub', href: GITHUB }],
+      editLink: { baseUrl: `${GITHUB}/br-utils/edit/main/` },
+      lastUpdated: true,
+      customCss: [
+        '@fontsource-variable/inter',
+        '@fontsource-variable/space-grotesk',
+        '@fontsource-variable/jetbrains-mono',
+        './src/styles/tokens.css',
+        './src/styles/starlight.css',
+      ],
+      expressiveCode: { themes: ['github-dark-default', 'github-light-default'] },
+      components: {
+        Head: './src/components/overrides/Head.astro',
+        Footer: './src/components/overrides/Footer.astro',
+        Hero: './src/components/overrides/Hero.astro',
+      },
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/img/social-card.jpg` } },
+        { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#009c3b' } },
+      ],
+      sidebar: [
+        group('Start here', 'Comece aqui', [
+          { slug: 'docs' },
+          { slug: 'docs/installation' },
+          { slug: 'docs/packages' },
+          { slug: 'docs/faq' },
+        ]),
+        group('Languages', 'Linguagens', [
+          { slug: 'docs/js' },
+          { slug: 'docs/php' },
+          { slug: 'docs/python' },
+          { slug: 'docs/ruby' },
+        ]),
+        group('Playground', 'Playground', [
+          { slug: 'docs/playground/cpf' },
+          { slug: 'docs/playground/cnpj' },
+        ]),
+        group('Concepts', 'Conceitos', [
+          { slug: 'docs/concepts/cpf' },
+          { slug: 'docs/concepts/cnpj' },
+          { slug: 'docs/concepts/errors' },
+        ]),
+        group('Project', 'Projeto', [
+          { slug: 'docs/roadmap' },
+          { slug: 'docs/contributing' },
+          { slug: 'docs/design-system' },
+          { slug: 'docs/license' },
+        ]),
+      ],
+    }),
+  ],
+});
