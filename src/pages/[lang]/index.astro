@@ -1,0 +1,36 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Home from '../../components/home/Home.astro';
+import { homeStrings } from '../../data/home';
+import { LOCALES, ORG, type Lang } from '../../data/site';
+
+export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
+const t = homeStrings(lang);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'BR Utils',
+  description: t.metaDescription,
+  codeRepository: ORG,
+  license: 'https://opensource.org/licenses/MIT',
+  programmingLanguage: ['JavaScript', 'TypeScript', 'PHP', 'Python', 'Ruby'],
+  inLanguage: lang === 'en' ? 'en' : 'pt-BR',
+  url: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+
+<StarlightPage
+  frontmatter={{
+    title: t.metaTitle,
+    description: t.metaDescription,
+    template: 'splash',
+    hero: { title: t.metaTitle }, /* rendered as nothing by the Hero override; Home draws its own */
+    editUrl: false,
+    lastUpdated: false,
+    head: [{ tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify(jsonLd) }],
+  }}
+>
+  <Home lang={lang} />
+</StarlightPage>
