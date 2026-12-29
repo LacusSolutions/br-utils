@@ -2,7 +2,7 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import Home from '../../components/home/Home.astro';
 import { homeStrings } from '../../data/home';
-import { LOCALES, ORG, type Lang } from '../../data/site';
+import { DOCS_REPO, LOCALES, type Lang } from '../../data/site';
 
 export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
 
@@ -13,7 +13,7 @@ const jsonLd = {
   '@type': 'SoftwareSourceCode',
   name: 'BR Utils',
   description: t.metaDescription,
-  codeRepository: ORG,
+  codeRepository: DOCS_REPO,
   license: 'https://opensource.org/licenses/MIT',
   programmingLanguage: ['JavaScript', 'TypeScript', 'PHP', 'Python', 'Ruby'],
   inLanguage: lang === 'en' ? 'en' : 'pt-BR',

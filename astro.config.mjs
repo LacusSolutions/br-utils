@@ -3,7 +3,7 @@ import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 
 const SITE = 'https://brutils.lacus.solutions';
-const GITHUB = 'https://github.com/LacusSolutions';
+const REPO = 'https://github.com/LacusSolutions/br-utils';
 
 /**
  * Sidebar group helper: English label + pt-BR translation.
@@ -29,8 +29,8 @@ export default defineConfig({
         'pt-br': { label: 'Português', lang: 'pt-BR' },
         'en': { label: 'English', lang: 'en' },
       },
-      social: [{ icon: 'github', label: 'GitHub', href: GITHUB }],
-      editLink: { baseUrl: `${GITHUB}/br-utils/edit/main/` },
+      social: [{ icon: 'github', label: 'GitHub', href: REPO }],
+      editLink: { baseUrl: `${REPO}/edit/main/` },
       lastUpdated: true,
       customCss: [
         '@fontsource-variable/inter',
