@@ -67,6 +67,6 @@ Astro + Starlight static site for the BR Utils documentation, deployed on Vercel
 
 ## Deployment
 
-- Vercel builds `bun run build` and serves `dist/`. `vercel.json` configures trailing slashes and redirects.
+- Vercel builds `bun run build` and serves `dist/`. `vercel.json` pins the Astro framework, Bun build/install commands, `dist` output directory, trailing slashes and legacy redirects.
 - `@vercel/analytics` is mounted in `src/components/overrides/Head.astro` via its Astro component.
 - Build-time stats (`src/data/stats.ts`) call public registries/GitHub APIs; failures degrade to `null` and never break the static build.
