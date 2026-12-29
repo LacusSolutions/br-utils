@@ -23,7 +23,7 @@ export default defineConfig({
       description:
         'Format, generate and validate Brazilian data (CPF, CNPJ and more) in JavaScript, PHP, Python and Ruby.',
       logo: { src: './src/assets/logo.svg', alt: 'BR Utils' },
-      favicon: '/favicon.svg',
+      favicon: '/favicon.ico',
       defaultLocale: 'pt-br',
       locales: {
         'pt-br': { label: 'Português', lang: 'pt-BR' },
@@ -46,7 +46,11 @@ export default defineConfig({
         Hero: './src/components/overrides/Hero.astro',
       },
       head: [
-        { tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/img/social-card.jpg` } },
+        {
+          tag: 'link',
+          attrs: { rel: 'icon', type: 'image/svg+xml', href: '/img/logo-br-utils.svg' },
+        },
+        { tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/img/social-media.jpg` } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#009c3b' } },
       ],

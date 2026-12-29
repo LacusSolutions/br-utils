@@ -38,7 +38,16 @@ const icons: Record<string, string> = {
   <!-- ═════════ HERO ═════════ -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-bg" aria-hidden="true">
-      <img src="/img/hero.jpg" alt="" class="hero-img" width="1536" height="1024" fetchpriority="high" />
+      <img
+        src="/img/hero.jpg"
+        srcset="/img/hero.jpg 1620w, /img/hero-2k.jpg 2048w, /img/hero-4k.jpg 4096w"
+        sizes="100vw"
+        alt=""
+        class="hero-img"
+        width="1620"
+        height="1080"
+        fetchpriority="high"
+      />
       <canvas class="hero-rain"></canvas>
       <div class="hero-shade"></div>
     </div>
