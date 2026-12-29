@@ -1,10 +1,11 @@
 ---
 id: ci-and-workflows
 title: CI workflows and repository automation
-scope: .github/workflows/**, .github/scripts/**, .github/PROJECT_DATES.md, vercel.json
+scope: .github/workflows/**, .github/scripts/**, .github/PROJECT_DATES.md, vercel.json, eslint.config.mjs, .lintstagedrc, .commitlintrc, .husky/**
 triggers:
   - editing files under .github/workflows/ or .github/scripts/
   - changing the project-dates sync or license-year automation
+  - editing ESLint, lint-staged, commitlint, or Husky hook configuration
   - asking how CI validates changes or what to run locally before declaring done
 ---
 
@@ -41,14 +42,29 @@ node --test .github/scripts/sync-project-dates.test.js
 
 The `test` job runs this before `sync`; keep it green and extending it when changing lifecycle rules.
 
+`.github/scripts/package.json` pins `"type": "commonjs"` because the root `package.json` is `"type": "module"` — without it `node .github/scripts/*.js` fails on `require`. ESLint gets the same treatment: `eslint.config.mjs` layers Node + CommonJS globals on `.github/scripts/**/*.js` (with `no-console` off, since the script logs through `console.log` on purpose).
+
+## Git hooks and commit plumbing
+
+Mirrors `LacusSolutions/open-zap-js`:
+
+- `eslint.config.mjs` — `eslint-config-any` `browser` preset (adapted from `sharedNodeAndBrowser` for this frontend project), ignoring `.astro/` and `.docusaurus/`, plus the CI-scripts override.
+- `.lintstagedrc` — `eslint --fix` on staged `*.{js,cjs,mjs,ts,mts}`.
+- `.commitlintrc` — `@commitlint/config-conventional`.
+- `.husky/pre-commit` → `bun x lint-staged`; `.husky/commit-msg` → `bun x commitlint --edit $1`; `.husky/pre-push` → `bun run type-check` and `bun run build` (replaces the reference repo's `test` step, since this site has no unit test suite).
+
+`prepare` script (`husky`) runs on `bun install`. Do not bypass hooks with `--no-verify`.
+
 ## Local validation before declaring done
 
-There is no lint/test script for the site itself. For site changes run:
+For site changes run:
 
 ```sh
+bun run lint
+bun run type-check
 bun run build
 ```
 
-and spot-check `bun run dev` in both locales (`/pt-br/`, `/en/`). For workflow/script changes run the Node test command above (and, if practical, a dry-run via workflow_dispatch after merging to `main`).
+and spot-check `bun run dev` in both locales (`/pt-br/`, `/en/`). For workflow/script changes run `bun run lint` plus the Node test command above (and, if practical, a dry-run via workflow_dispatch after merging to `main`).
 
 Do not trigger write-mode scheduled workflows or commit generated artifacts (`dist/`, `.astro/`). Deployment is handled by Vercel from `main`.

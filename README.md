@@ -13,7 +13,20 @@ bun install
 bun run dev       # http://localhost:4321
 bun run build     # static output in dist/ (fetches live registry stats)
 bun run preview   # serves the production build locally
+bun run lint      # ESLint (use lint:fix to auto-fix)
+bun run type-check
+bun run commit    # interactive conventional-commit prompt
 ```
+
+## Git hooks
+
+Husky installs hooks on `bun install`:
+
+- **pre-commit** — `lint-staged` runs `eslint --fix` on staged `*.{js,cjs,mjs,ts,mts}` files.
+- **commit-msg** — `commitlint` validates the message against Conventional Commits (`.commitlintrc`).
+- **pre-push** — runs `bun run type-check` and `bun run build`.
+
+If a hook rejects your commit or push, fix the reported problem instead of bypassing it with `--no-verify`.
 
 ## Structure
 
@@ -34,7 +47,8 @@ bun run preview   # serves the production build locally
 | `src/data/snippets.ts` | The same calls in every language (API parity) and install commands. |
 | `src/styles/tokens.css` | "Verde-Amarelo" design tokens. `starlight.css` maps them onto Starlight. |
 | `vercel.json` | Trailing-slash policy and redirects for legacy URLs. |
-| `.github/` | Workflows (project dates, license years, PR author assignment) and their scripts. |
+| `.github/` | Workflows (project dates, license years, PR author assignment) and their scripts (CommonJS). |
+| `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/` | Linting, staged-file checks, commit-message validation and Git hooks. |
 | `AGENTS.md`, `.agents/` | AI agent guidelines and task-specific context harnesses. |
 
 ## Writing docs

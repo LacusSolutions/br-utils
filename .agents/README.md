@@ -30,7 +30,7 @@ Load and apply every layer relevant to the task. A harness **overrides** `AGENTS
 | `components` | [`components.md`](components.md) | Implementing or changing `src/components/**` — home sections, playground, docs widgets, Starlight overrides |
 | `design-system` | [`design-system.md`](design-system.md) | Editing `src/styles/tokens.css` or `src/styles/starlight.css`; colors, typography, spacing, motion, light/dark parity |
 | `data-and-stats` | [`data-and-stats.md`](data-and-stats.md) | Editing `src/data/**`: package/language metadata, home copy, roadmap, snippets, build-time registry/GitHub stats |
-| `ci-and-workflows` | [`ci-and-workflows.md`](ci-and-workflows.md) | Editing `.github/workflows/`, `.github/scripts/`, `PROJECT_DATES.md`; local validation before declaring done |
+| `ci-and-workflows` | [`ci-and-workflows.md`](ci-and-workflows.md) | Editing `.github/workflows/`, `.github/scripts/`, `PROJECT_DATES.md`, `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/`; local validation before declaring done |
 
 ## Adding a harness
 

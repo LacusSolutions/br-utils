@@ -22,10 +22,13 @@ Requires Node.js >= 22 and Bun.
 ## Commands
 
 ```sh
-bun install        # install dependencies; updates bun.lock
+bun install        # install dependencies; updates bun.lock and installs Husky hooks (prepare)
 bun run dev        # Astro dev server at http://localhost:4321
 bun run build      # static output in dist/ (fetches live registry stats)
 bun run preview    # serve the production build locally
+bun run lint       # ESLint (bun run lint:fix auto-fixes)
+bun run type-check # astro check
+bun run commit     # interactive conventional-commit prompt
 ```
 
 The build fetches npm / Packagist / PyPI / RubyGems / GitHub APIs at build time. A failed call degrades to `null`; a flaky network must never break the build. Do not commit `dist/` or `.astro/`.
@@ -75,9 +78,11 @@ Do not assume a different layout or introduce Docusaurus files — the site is A
 
 Ask the developer before adding any new dependency (runtime or dev). Run `bun install` after changing `package.json` so `bun.lock` stays in sync. Keep versions pinned as the existing entries are (Astro and Starlight use exact versions).
 
-## Commit standards
+## Linting and commit standards
 
-Use Conventional Commits, e.g. `docs(en): ...`, `feat(components): ...`, `chore: ...`, `fix: ...`. Keep commits atomic and scoped to one concern. Do not commit build output, `.astro/`, or untracked local artifacts.
+- **ESLint** (flat config in `eslint.config.mjs`) uses `eslint-config-any` with the `browser` preset for the site and adds a Node + CommonJS layer for `.github/scripts/**/*.js`. Run `bun run lint` / `bun run lint:fix`. Do not add separate Prettier config files — formatting is enforced through ESLint.
+- **Husky** hooks (`.husky/`) run on Git operations: `pre-commit` runs `lint-staged` (`eslint --fix` on staged `*.{js,cjs,mjs,ts,mts}`), `commit-msg` runs `commitlint --edit`, and `pre-push` runs `bun run type-check` and `bun run build`. Never bypass them with `--no-verify`.
+- **Conventional Commits** are enforced by `.commitlintrc` (`@commitlint/config-conventional`), e.g. `docs(en): ...`, `feat(components): ...`, `chore: ...`, `fix: ...`. Use `bun run commit` for the interactive prompt. Keep commits atomic and scoped to one concern. Do not commit build output, `.astro/`, or untracked local artifacts.
 
 ## CI and workflows
 
@@ -102,7 +107,7 @@ Task-specific instructions live in [`.agents/`](.agents/). Read the catalog at [
 | `components` | [`.agents/components.md`](.agents/components.md) | Implementing or changing `src/components/**` (home, playground, docs, overrides) |
 | `design-system` | [`.agents/design-system.md`](.agents/design-system.md) | Changing `tokens.css`, `starlight.css`, theming, typography, or visual styling |
 | `data-and-stats` | [`.agents/data-and-stats.md`](.agents/data-and-stats.md) | Changing `src/data/**`, package/language metadata, roadmap, or build-time stats |
-| `ci-and-workflows` | [`.agents/ci-and-workflows.md`](.agents/ci-and-workflows.md) | Editing `.github/workflows/`, `.github/scripts/`, or `PROJECT_DATES.md`; deployment validation |
+| `ci-and-workflows` | [`.agents/ci-and-workflows.md`](.agents/ci-and-workflows.md) | Editing `.github/workflows/`, `.github/scripts/`, `PROJECT_DATES.md`, ESLint/lint-staged/commitlint/Husky config; deployment validation |
 
 ---
 
@@ -118,4 +123,5 @@ Task-specific instructions live in [`.agents/`](.agents/). Read the catalog at [
 | Design tokens | `src/styles/tokens.css`, `src/styles/starlight.css` |
 | Redirects | `vercel.json` |
 | CI workflows | `.github/workflows/` |
+| Lint / git hooks | `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/` |
 | Project-dates docs | `.github/PROJECT_DATES.md` |
