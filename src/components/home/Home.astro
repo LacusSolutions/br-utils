@@ -38,16 +38,22 @@ const icons: Record<string, string> = {
   <!-- ═════════ HERO ═════════ -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-bg" aria-hidden="true">
-      <img
-        src="/img/hero.jpg"
-        srcset="/img/hero.jpg 1620w, /img/hero-2k.jpg 2048w, /img/hero-4k.jpg 4096w"
-        sizes="100vw"
-        alt=""
-        class="hero-img"
-        width="1620"
-        height="1080"
-        fetchpriority="high"
-      />
+      <picture class="hero-img">
+        <source
+          type="image/webp"
+          srcset="/img/hero.webp 1620w, /img/hero-2k.webp 2048w, /img/hero-4k.webp 4096w"
+          sizes="100vw"
+        />
+        <img
+          src="/img/hero.jpg"
+          srcset="/img/hero.jpg 1620w, /img/hero-2k.jpg 2048w, /img/hero-4k.jpg 4096w"
+          sizes="100vw"
+          alt=""
+          width="1620"
+          height="1080"
+          fetchpriority="high"
+        />
+      </picture>
       <canvas class="hero-rain"></canvas>
       <div class="hero-shade"></div>
     </div>
@@ -70,18 +76,28 @@ const icons: Record<string, string> = {
         <div class="install" data-hero data-copy-label={t.copy} data-copied-label={t.copied}>
           <div class="install-tabs" role="tablist" aria-label={lang === 'en' ? 'Language' : 'Linguagem'}>
             {INSTALL_COMMANDS.map((c, i) => (
-              <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-cmd={c.cmd}>{c.label}</button>
+              <button
+                type="button"
+                role="tab"
+                id={`install-tab-${c.id}`}
+                aria-controls="install-panel"
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                data-cmd={c.cmd}
+              >
+                {c.label}
+              </button>
             ))}
           </div>
-          <div class="install-line">
+          <div class="install-line" id="install-panel" role="tabpanel" aria-labelledby="install-tab-js" tabindex="0">
             <span class="install-prompt" aria-hidden="true">$</span>
             <code class="install-cmd">{INSTALL_COMMANDS[0].cmd}</code>
-            <button type="button" class="install-copy">{t.copy}</button>
+            <button type="button" class="install-copy" aria-live="polite">{t.copy}</button>
           </div>
         </div>
       </div>
 
-      <div class="demo br-card" data-hero aria-label={t.demoTitle}>
+      <div class="demo br-card" data-hero>
         <div class="demo-bar">
           <span class="dot g"></span><span class="dot y"></span><span class="dot b"></span>
           <span class="demo-title">{t.demoTitle}</span>
@@ -240,6 +256,7 @@ const icons: Record<string, string> = {
     --wrap: 76rem;
     font-family: var(--br-font-body);
     color: var(--br-text);
+    overflow-x: clip;
   }
   /* Break out of Starlight's centered content column. */
   .home > section {
@@ -267,7 +284,8 @@ const icons: Record<string, string> = {
   }
   .hero-bg, .hero-img, .hero-rain, .hero-shade { position: absolute; inset: 0; }
   .hero-bg { z-index: -1; }
-  .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 30% center; opacity: 0.55; transform-origin: 30% 50%; }
+  .hero-img { display: block; width: 100%; height: 100%; opacity: 0.55; transform-origin: 30% 50%; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 30% center; }
   .hero-rain { width: 100%; height: 100%; mix-blend-mode: screen; }
   .hero-shade {
     background:
@@ -413,13 +431,34 @@ const icons: Record<string, string> = {
   // ── Install command switcher + copy
   const install = root.querySelector<HTMLElement>('.install')!;
   const cmdEl = install.querySelector('.install-cmd')!;
+  const panelEl = install.querySelector<HTMLElement>('.install-line')!;
   const copyBtn = install.querySelector<HTMLButtonElement>('.install-copy')!;
-  install.querySelectorAll<HTMLButtonElement>('[data-cmd]').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      install.querySelectorAll('[data-cmd]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-      cmdEl.textContent = btn.dataset.cmd!;
-    }),
-  );
+  const cmdTabs = [...install.querySelectorAll<HTMLButtonElement>('[data-cmd]')];
+  const selectCmd = (btn: HTMLButtonElement): void => {
+    for (const b of cmdTabs) {
+      const selected = b === btn;
+      b.setAttribute('aria-selected', String(selected));
+      b.tabIndex = selected ? 0 : -1;
+    }
+    panelEl.setAttribute('aria-labelledby', btn.id);
+    cmdEl.textContent = btn.dataset.cmd!;
+  };
+  for (const btn of cmdTabs) {
+    btn.addEventListener('click', () => selectCmd(btn));
+    btn.addEventListener('keydown', (event) => {
+      const current = cmdTabs.indexOf(btn);
+      const next =
+        event.key === 'ArrowRight' ? (current + 1) % cmdTabs.length
+        : event.key === 'ArrowLeft' ? (current - 1 + cmdTabs.length) % cmdTabs.length
+        : event.key === 'Home' ? 0
+        : event.key === 'End' ? cmdTabs.length - 1
+        : null;
+      if (next === null) return;
+      event.preventDefault();
+      cmdTabs[next].focus();
+      selectCmd(cmdTabs[next]);
+    });
+  }
   copyBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(cmdEl.textContent ?? '');

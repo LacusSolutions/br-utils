@@ -1,3 +1,8 @@
 ---
-// Intentionally empty: only the home page sets `hero`, and it renders its own (src/components/home/Home.astro).
+import Default from '@astrojs/starlight/components/Hero.astro';
+
+// The home page renders its own hero; Starlight's 404 page relies on the default one.
+const isHome = /^\/(?:pt-br|en)\/?$/.test(Astro.url.pathname);
 ---
+
+{!isHome && <Default />}

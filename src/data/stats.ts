@@ -76,9 +76,11 @@ const json = <T>(url: string): Promise<null | T> =>
   (memo.get(url) ?? memo.set(url, fetchJson<unknown>(url)).get(url)!) as Promise<null | T>;
 
 const sum = (xs: Array<null | number>): null | number => {
-  const ok = xs.filter((x): x is number => typeof x === 'number');
+  const values = xs.filter((x): x is number => x !== null);
 
-  return ok.length ? ok.reduce((a, b) => a + b, 0) : null;
+  return values.length > 0 && values.length === xs.length
+    ? values.reduce((total, value) => total + value, 0)
+    : null;
 };
 
 async function monthlyDownloads(lang: Language, name: string): Promise<null | number> {
@@ -181,7 +183,8 @@ async function load(): Promise<SiteStats> {
 
   return {
     packages: LANGUAGES.length * PACKAGE_KEYS.length,
-    monthlyDownloads: sum(languages.map((l) => l.monthly)),
+    // RubyGems has no monthly API; only sum registries that expose monthly data.
+    monthlyDownloads: sum(languages.filter((l) => l.slug !== 'ruby').map((l) => l.monthly)),
     stars: sum(languages.map((l) => l.stars)),
     languages,
     fetchedAt: new Date().toISOString(),

@@ -10,29 +10,40 @@ const isCnpj = kind === 'cnpj';
 const L = en
   ? { validate: 'Validate', format: 'Format', generate: 'Generate', dv: 'Check digits', input: 'Input', output: 'Result',
       valid: 'Valid', invalid: 'Invalid', empty: 'Type something to start', options: 'Options', hidden: 'Mask digits',
-      hiddenKey: 'Mask key', hiddenStart: 'Mask start', hiddenEnd: 'Mask end', escape: 'Escape HTML', encode: 'URL-encode',
+      hiddenKey: 'Mask key', hiddenStart: 'Mask start', hiddenEnd: 'Mask end', dotKey: 'Dot character', slashKey: 'Slash character', dashKey: 'Dash character',
+      formatOutput: 'Format output', escape: 'Escape HTML', encode: 'URL-encode',
       prefix: 'Prefix', count: 'How many', type: 'Character type', caseSensitive: 'Case sensitive', run: 'Generate',
-      base: 'Base', first: '1st digit', second: '2nd digit', full: 'Full value', code: 'Same call in your language', copy: 'Copy' }
+      base: 'Base', first: '1st digit', second: '2nd digit', full: 'Full value', code: 'Same call in your language', copy: 'Copy',
+      tools: 'Playground tools', langs: 'Code language' }
   : { validate: 'Validar', format: 'Formatar', generate: 'Gerar', dv: 'Dígitos verificadores', input: 'Entrada', output: 'Resultado',
       valid: 'Válido', invalid: 'Inválido', empty: 'Digite algo para começar', options: 'Opções', hidden: 'Mascarar dígitos',
-      hiddenKey: 'Caractere da máscara', hiddenStart: 'Início da máscara', hiddenEnd: 'Fim da máscara', escape: 'Escapar HTML', encode: 'Codificar para URL',
+      hiddenKey: 'Caractere da máscara', hiddenStart: 'Início da máscara', hiddenEnd: 'Fim da máscara', dotKey: 'Caractere de ponto', slashKey: 'Caractere de barra', dashKey: 'Caractere de hífen',
+      formatOutput: 'Formatar resultado', escape: 'Escapar HTML', encode: 'Codificar para URL',
       prefix: 'Prefixo', count: 'Quantidade', type: 'Tipo de caractere', caseSensitive: 'Diferenciar maiúsculas', run: 'Gerar',
-      base: 'Base', first: '1º dígito', second: '2º dígito', full: 'Valor completo', code: 'A mesma chamada na sua linguagem', copy: 'Copiar' };
+      base: 'Base', first: '1º dígito', second: '2º dígito', full: 'Valor completo', code: 'A mesma chamada na sua linguagem', copy: 'Copiar',
+      tools: 'Ferramentas do playground', langs: 'Linguagem do código' };
 const sample = isCnpj ? '12ABC34501DE35' : '11144477735';
 const maxIdx = isCnpj ? 13 : 10;
 ---
 
 <div class="pg not-content" data-kind={kind} data-labels={JSON.stringify(L)}>
-  <div class="pg-tabs" role="tablist" aria-label={kind.toUpperCase()}>
-    <button role="tab" aria-selected="true" data-tool="validate">{L.validate}</button>
-    <button role="tab" aria-selected="false" data-tool="format">{L.format}</button>
-    <button role="tab" aria-selected="false" data-tool="generate">{L.generate}</button>
-    <button role="tab" aria-selected="false" data-tool="dv">{L.dv}</button>
+  <div class="pg-tabs" role="tablist" aria-label={L.tools}>
+    {(['validate', 'format', 'generate', 'dv'] as const).map((tool, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${kind}-tab-${tool}`}
+        aria-controls={`${kind}-panel-${tool}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        data-tool={tool}
+      >{tool === 'validate' ? L.validate : tool === 'format' ? L.format : tool === 'generate' ? L.generate : L.dv}</button>
+    ))}
   </div>
 
   <div class="pg-body">
     <!-- validate -->
-    <section data-panel="validate">
+    <section data-panel="validate" role="tabpanel" id={`${kind}-panel-validate`} aria-labelledby={`${kind}-tab-validate`} tabindex="0">
       <label class="field">
         <span>{L.input}</span>
         <input name="value" value={isCnpj ? '12.ABC.345/01DE-35' : '111.444.777-35'} autocomplete="off" spellcheck="false" />
@@ -48,7 +59,7 @@ const maxIdx = isCnpj ? 13 : 10;
     </section>
 
     <!-- format -->
-    <section data-panel="format" hidden>
+    <section data-panel="format" role="tabpanel" id={`${kind}-panel-format`} aria-labelledby={`${kind}-tab-format`} tabindex="0" hidden>
       <label class="field"><span>{L.input}</span><input name="value" value={sample} autocomplete="off" spellcheck="false" /></label>
       <fieldset class="opts">
         <legend>{L.options}</legend>
@@ -56,18 +67,18 @@ const maxIdx = isCnpj ? 13 : 10;
         <label class="field inline"><span>{L.hiddenKey}</span><input name="hiddenKey" value="*" size="3" /></label>
         <label class="field inline"><span>{L.hiddenStart}</span><input name="hiddenStart" type="number" min="0" max={maxIdx} value={isCnpj ? 5 : 3} /></label>
         <label class="field inline"><span>{L.hiddenEnd}</span><input name="hiddenEnd" type="number" min="0" max={maxIdx} value={maxIdx} /></label>
-        <label class="field inline"><span>dotKey</span><input name="dotKey" value="." size="3" /></label>
-        {isCnpj && <label class="field inline"><span>slashKey</span><input name="slashKey" value="/" size="3" /></label>}
-        <label class="field inline"><span>dashKey</span><input name="dashKey" value="-" size="3" /></label>
+        <label class="field inline"><span>{L.dotKey}</span><input name="dotKey" value="." size="3" /></label>
+        {isCnpj && <label class="field inline"><span>{L.slashKey}</span><input name="slashKey" value="/" size="3" /></label>}
+        <label class="field inline"><span>{L.dashKey}</span><input name="dashKey" value="-" size="3" /></label>
         <label class="check"><input type="checkbox" name="escape" /> {L.escape}</label>
         <label class="check"><input type="checkbox" name="encode" /> {L.encode}</label>
       </fieldset>
     </section>
 
     <!-- generate -->
-    <section data-panel="generate" hidden>
+    <section data-panel="generate" role="tabpanel" id={`${kind}-panel-generate`} aria-labelledby={`${kind}-tab-generate`} tabindex="0" hidden>
       <div class="opts">
-        <label class="check"><input type="checkbox" name="format" checked /> format</label>
+        <label class="check"><input type="checkbox" name="format" checked /> {L.formatOutput}</label>
         <label class="field inline"><span>{L.prefix}</span><input name="prefix" placeholder={isCnpj ? '12ABC' : '123'} maxlength={isCnpj ? 12 : 9} size="12" /></label>
         {isCnpj && (
           <label class="field inline"><span>{L.type}</span>
@@ -80,7 +91,7 @@ const maxIdx = isCnpj ? 13 : 10;
     </section>
 
     <!-- check digits -->
-    <section data-panel="dv" hidden>
+    <section data-panel="dv" role="tabpanel" id={`${kind}-panel-dv`} aria-labelledby={`${kind}-tab-dv`} tabindex="0" hidden>
       <label class="field">
         <span>{L.base} ({isCnpj ? '12' : '9'})</span>
         <input name="value" value={isCnpj ? '12ABC34501DE' : '111444777'} maxlength="20" autocomplete="off" spellcheck="false" />
@@ -96,14 +107,14 @@ const maxIdx = isCnpj ? 13 : 10;
   <div class="pg-code">
     <div class="pg-code-head">
       <span>{L.code}</span>
-      <div class="pg-langs" role="tablist">
-        <button role="tab" aria-selected="true" data-lang="js">JavaScript</button>
-        <button role="tab" aria-selected="false" data-lang="php">PHP</button>
-        <button role="tab" aria-selected="false" data-lang="py">Python</button>
-        <button role="tab" aria-selected="false" data-lang="rb">Ruby</button>
+      <div class="pg-langs" role="tablist" aria-label={L.langs}>
+        <button type="button" role="tab" id={`${kind}-lang-js`} aria-controls={`${kind}-snippet`} aria-selected="true" tabindex="0" data-lang="js">JavaScript</button>
+        <button type="button" role="tab" id={`${kind}-lang-php`} aria-controls={`${kind}-snippet`} aria-selected="false" tabindex="-1" data-lang="php">PHP</button>
+        <button type="button" role="tab" id={`${kind}-lang-py`} aria-controls={`${kind}-snippet`} aria-selected="false" tabindex="-1" data-lang="py">Python</button>
+        <button type="button" role="tab" id={`${kind}-lang-rb`} aria-controls={`${kind}-snippet`} aria-selected="false" tabindex="-1" data-lang="rb">Ruby</button>
       </div>
     </div>
-    <pre><code class="pg-snippet"></code></pre>
+    <pre id={`${kind}-snippet`} role="tabpanel" aria-labelledby={`${kind}-lang-js`} tabindex="0"><code class="pg-snippet"></code></pre>
   </div>
 </div>
 
@@ -282,21 +293,47 @@ const maxIdx = isCnpj ? 13 : 10;
       renderCode();
     };
 
-    root.querySelectorAll<HTMLButtonElement>('[data-tool]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        tool = btn.dataset.tool!;
-        root.querySelectorAll('[data-tool]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-        root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== tool));
-        run();
-      }),
-    );
-    root.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        codeLang = btn.dataset.lang as Lang;
-        root.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-        renderCode();
-      }),
-    );
+    const wireTabs = (buttons: Array<HTMLButtonElement>, activate: (btn: HTMLButtonElement) => void): void => {
+      buttons.forEach((btn, index) => {
+        btn.addEventListener('click', () => activate(btn));
+        btn.addEventListener('keydown', (event) => {
+          const last = buttons.length - 1;
+          const next =
+            event.key === 'ArrowRight' ? (index === last ? 0 : index + 1)
+            : event.key === 'ArrowLeft' ? (index === 0 ? last : index - 1)
+            : event.key === 'Home' ? 0
+            : event.key === 'End' ? last
+            : null;
+          if (next === null) return;
+          event.preventDefault();
+          buttons[next].focus();
+          activate(buttons[next]);
+        });
+      });
+    };
+    const toolTabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tool]')];
+    const langTabs = [...root.querySelectorAll<HTMLButtonElement>('[data-lang]')];
+    const snippetPanel = root.querySelector<HTMLElement>('.pg-code pre')!;
+    wireTabs(toolTabs, (btn) => {
+      tool = btn.dataset.tool!;
+      for (const b of toolTabs) {
+        const selected = b === btn;
+        b.setAttribute('aria-selected', String(selected));
+        b.tabIndex = selected ? 0 : -1;
+      }
+      root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== tool));
+      run();
+    });
+    wireTabs(langTabs, (btn) => {
+      codeLang = btn.dataset.lang as Lang;
+      for (const b of langTabs) {
+        const selected = b === btn;
+        b.setAttribute('aria-selected', String(selected));
+        b.tabIndex = selected ? 0 : -1;
+      }
+      snippetPanel.setAttribute('aria-labelledby', btn.id);
+      renderCode();
+    });
     root.querySelector('.pg-body')!.addEventListener('input', (e) => {
       if ((e.target as HTMLElement).closest('[data-panel="generate"]')) return; // generate runs on click
       run();

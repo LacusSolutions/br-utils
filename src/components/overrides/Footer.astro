@@ -5,7 +5,10 @@ import { DOCS_REPO, ORG, href, type Lang } from '../../data/site';
 const lang = (Astro.locals.starlightRoute.locale ?? 'pt-br') as Lang;
 const en = lang === 'en';
 // Same page in the other locale: Starlight hides its language picker on mobile splash pages.
-const otherLocale = Astro.url.pathname.replace(/^\/(en|pt-br)\//, en ? '/pt-br/' : '/en/');
+const pathname = Astro.url.pathname;
+const otherLocale = pathname.startsWith('/404')
+  ? en ? '/pt-br/' : '/en/'
+  : pathname.replace(/^\/(en|pt-br)\//, en ? '/pt-br/' : '/en/');
 const cols = [
   {
     title: en ? 'Docs' : 'Documentação',
@@ -37,12 +40,12 @@ const cols = [
 ---
 
 <Default />
-<nav class="site-footer not-content" aria-label={en ? 'Site' : 'Site'}>
+<nav class="site-footer not-content" aria-label="Site">
   <div class="brand">
     <strong>BR Utils</strong>
     <p>{en ? 'Brazilian data utilities, open source and MIT licensed.' : 'Utilitários para dados brasileiros, open source e licença MIT.'}</p>
-    <p><a href={otherLocale} hreflang={en ? 'pt-BR' : 'en'}>🌐 {en ? 'Ler em português' : 'Read in English'}</a></p>
-    <p class="made">{en ? 'Made with 💚💛 by' : 'Feito com 💚💛 por'} <a href={ORG} rel="noopener">Lacus Solutions</a></p>
+    <p><a href={otherLocale} hreflang={en ? 'pt-BR' : 'en'}><span aria-hidden="true">🌐</span> {en ? 'Ler em português' : 'Read in English'}</a></p>
+    <p class="made">{en ? 'Made with' : 'Feito com'} <span aria-hidden="true">💚💛</span> {en ? 'by' : 'por'} <a href={ORG} rel="noopener">Lacus Solutions</a></p>
   </div>
   {cols.map((c) => (
     <div>
