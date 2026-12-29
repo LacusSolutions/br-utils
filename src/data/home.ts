@@ -105,7 +105,7 @@ export const ROADMAP: RoadmapItem[] = [
 
 const strings = {
   'en': {
-    metaTitle: 'BR Utils — Brazilian data utilities for every language',
+    metaTitle: 'Brazilian data utilities for every language',
     metaDescription:
       'Format, generate and validate CPF and CNPJ (including the new alphanumeric CNPJ) with one consistent API in JavaScript, TypeScript, PHP, Python and Ruby.',
     badge: 'Alphanumeric CNPJ (2026) ready',
@@ -174,7 +174,7 @@ const strings = {
     ctaIssue: 'Report an issue',
   },
   'pt-br': {
-    metaTitle: 'BR Utils — Utilitários para dados brasileiros em qualquer linguagem',
+    metaTitle: 'Utilitários para dados brasileiros em qualquer linguagem',
     metaDescription:
       'Formate, gere e valide CPF e CNPJ (incluindo o novo CNPJ alfanumérico) com uma API consistente em JavaScript, TypeScript, PHP, Python e Ruby.',
     badge: 'Pronto para o CNPJ alfanumérico (2026)',

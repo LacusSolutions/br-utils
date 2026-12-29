@@ -50,8 +50,36 @@ export default defineConfig({
           tag: 'link',
           attrs: { rel: 'icon', type: 'image/svg+xml', href: '/img/logo-br-utils.svg' },
         },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'alternate',
+            type: 'text/markdown',
+            href: '/llms.txt',
+            title: 'LLM documentation index',
+          },
+        },
         { tag: 'meta', attrs: { property: 'og:image', content: `${SITE}/img/social-media.jpg` } },
+        { tag: 'meta', attrs: { property: 'og:image:type', content: 'image/jpeg' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1734' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '907' } },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:alt',
+            content: 'BR Utils — Brazilian data utilities for every language',
+          },
+        },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: `${SITE}/img/social-media.jpg` } },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'twitter:image:alt',
+            content: 'BR Utils — Brazilian data utilities for every language',
+          },
+        },
+        { tag: 'meta', attrs: { name: 'author', content: 'Lacus Solutions' } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#009c3b' } },
       ],
       sidebar: [

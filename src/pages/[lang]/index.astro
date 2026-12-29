@@ -2,12 +2,13 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import Home from '../../components/home/Home.astro';
 import { homeStrings } from '../../data/home';
-import { DOCS_REPO, LOCALES, type Lang } from '../../data/site';
+import { DOCS_REPO, LOCALES, ORG, type Lang } from '../../data/site';
 
 export const getStaticPaths = () => LOCALES.map((lang) => ({ params: { lang } }));
 
 const lang = Astro.params.lang as Lang;
 const t = homeStrings(lang);
+const site = Astro.site ?? new URL('https://brutils.lacus.solutions');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareSourceCode',
@@ -17,7 +18,27 @@ const jsonLd = {
   license: 'https://opensource.org/licenses/MIT',
   programmingLanguage: ['JavaScript', 'TypeScript', 'PHP', 'Python', 'Ruby'],
   inLanguage: lang === 'en' ? 'en' : 'pt-BR',
-  url: new URL(Astro.url.pathname, Astro.site).href,
+  url: new URL(Astro.url.pathname, site).href,
+  image: new URL('/img/social-media.jpg', site).href,
+  author: {
+    '@type': 'Organization',
+    name: 'Lacus Solutions',
+    url: ORG,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Lacus Solutions',
+    url: ORG,
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL('/img/logo-lacus.svg', site).href,
+    },
+  },
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'BR Utils',
+    url: new URL('/', site).href,
+  },
 };
 ---
 
