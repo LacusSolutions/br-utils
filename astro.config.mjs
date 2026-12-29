@@ -1,11 +1,17 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { defineConfig } from 'astro/config';
 
 const SITE = 'https://brutils.lacus.solutions';
 const GITHUB = 'https://github.com/LacusSolutions';
 
-/** Sidebar group helper: English label + pt-BR translation. */
+/**
+ * Sidebar group helper: English label + pt-BR translation.
+ *
+ * @param {string} label
+ * @param {string} pt
+ * @param {{ slug: string }[]} items
+ */
 const group = (label, pt, items) => ({ label, translations: { 'pt-BR': pt }, items });
 
 export default defineConfig({
@@ -14,13 +20,14 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'BR Utils',
-      description: 'Format, generate and validate Brazilian data (CPF, CNPJ and more) in JavaScript, PHP, Python and Ruby.',
+      description:
+        'Format, generate and validate Brazilian data (CPF, CNPJ and more) in JavaScript, PHP, Python and Ruby.',
       logo: { src: './src/assets/logo.svg', alt: 'BR Utils' },
       favicon: '/favicon.svg',
       defaultLocale: 'pt-br',
       locales: {
         'pt-br': { label: 'Português', lang: 'pt-BR' },
-        en: { label: 'English', lang: 'en' },
+        'en': { label: 'English', lang: 'en' },
       },
       social: [{ icon: 'github', label: 'GitHub', href: GITHUB }],
       editLink: { baseUrl: `${GITHUB}/br-utils/edit/main/` },

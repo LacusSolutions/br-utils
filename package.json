@@ -7,10 +7,15 @@
     "url": "https://github.com/juliolmuller"
   },
   "scripts": {
+    "prepare": "husky",
+    "commit": "commit",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "type-check": "astro check",
+    "lint": "eslint",
+    "lint:fix": "bun run lint --fix"
   },
   "engines": {
     "node": ">=22"
@@ -27,5 +32,16 @@
     "br-utils": "3.0.0",
     "gsap": "3.15.1",
     "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/prompt-cli": "^21.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-any": "^3.0.0-beta.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "typescript": "~6.0.3"
   }
 }
