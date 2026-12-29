@@ -1,0 +1,62 @@
+---
+title: Design system
+description: Verde-Amarelo, the BR Utils design system. Colors from the Brazilian flag, type, tokens and components.
+---
+
+import DesignTokens from '../../../../components/docs/DesignTokens.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+**Verde-Amarelo** is the design system behind this site. It takes the three colors of the Brazilian flag, rebuilds them as accessible scales, and pairs them with a technical, modern type system.
+
+All tokens live in a single file, [`src/styles/tokens.css`](https://github.com/LacusSolutions/br-utils/blob/main/src/styles/tokens.css), as CSS custom properties. Starlight's own theme variables are mapped onto them in `src/styles/starlight.css`, so the docs and the custom pages always match.
+
+## Principles
+
+1. **Flag colors, used with intent.** Green is *action and success*, yellow is *the one thing to click* (primary CTA, highlights), blue is *information*. White space does the rest.
+2. **Dark first, light ready.** Every semantic token has a dark and a light value. Toggle the theme in the header to compare.
+3. **Code is a first-class citizen.** Monospace type, terminal-like surfaces and real output from the libraries.
+4. **Motion with purpose.** Animations reveal content and show the libraries working. They are disabled when `prefers-reduced-motion` is set.
+
+## Color
+
+Primitive scales. The swatch with a white ring is the official flag color (`#009C3B`, `#FFDF00`, `#002776`).
+
+<DesignTokens show="colors" />
+
+Components never use primitives directly. They use **semantic tokens**:
+
+| Token | Role |
+| --- | --- |
+| `--br-bg`, `--br-bg-raised`, `--br-surface` | Page, raised sections, cards |
+| `--br-text`, `--br-text-muted`, `--br-text-subtle` | Text hierarchy |
+| `--br-primary` | Links, success, focus (verde) |
+| `--br-highlight` | Primary CTA and emphasis (amarelo) |
+| `--br-info` | Informational accents (azul) |
+| `--br-border`, `--br-border-strong` | Hairlines and outlines |
+| `--br-gradient-flag`, `--br-gradient-text` | Signature gradients |
+
+## Typography
+
+<DesignTokens show="type" />
+
+| Token | Font | Use |
+| --- | --- | --- |
+| `--br-font-display` | Space Grotesk | Headings, numbers, buttons |
+| `--br-font-body` | Inter | Body text |
+| `--br-font-mono` | JetBrains Mono | Code, eyebrows, data |
+
+Sizes go from `--br-text-xs` to `--br-text-display`. The two largest are fluid and scale with the viewport through `clamp()`.
+
+## Components
+
+<DesignTokens show="components" />
+
+<Aside type="tip">
+  Building something for BR Utils? Use these classes and tokens, not hex values, so it adapts to both themes automatically.
+</Aside>
+
+## Spacing, radius and motion
+
+- **Space:** `--br-space-1` (4px) up to `--br-space-24` (96px), on a 4px grid.
+- **Radius:** `sm` 6px for inputs, `md` 12px for small cards, `lg` 20px for panels, `pill` for buttons and chips.
+- **Motion:** `--br-ease` (`cubic-bezier(0.22, 1, 0.36, 1)`) and `--br-duration` (240ms) for UI transitions. Page-level animation uses [GSAP](https://gsap.com/).

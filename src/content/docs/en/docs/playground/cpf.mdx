@@ -1,0 +1,25 @@
+---
+title: CPF playground
+description: Validate, format, generate and compute check digits of CPF numbers in your browser, and copy the same call for JavaScript, PHP, Python or Ruby.
+sidebar:
+  label: CPF
+---
+
+import Playground from '../../../../../components/playground/Playground.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+Everything below runs the real [`br-utils`](https://www.npmjs.com/package/br-utils) package **in your browser**. Nothing you type leaves your machine. Pick a tool, change the input or the options, and copy the equivalent call in your language.
+
+<Playground kind="cpf" />
+
+## Things to try
+
+- **Validate** `111.444.777-35`, then change the last digit. Formatting characters are ignored, so `11144477735` works too.
+- **Validate** `111.111.111-11`. The check digits add up, but repeated-digit sequences are rejected.
+- **Format** with *Mask digits* on, then move the mask range. Set the start past `10` to see the `CpfFormatterOptionsHiddenRangeInvalidException` error.
+- **Generate** with prefix `123456` to get valid CPFs that start with those digits.
+- **Check digits**: type any 9 digits to see how the last two are computed. [How it works](/en/docs/concepts/cpf/#check-digits).
+
+<Aside type="caution">
+  Generated numbers are mathematically valid but random. They may belong to a real person. Use them only for tests and never to impersonate anyone. See the [terms of use](/en/docs/license/#terms-of-use).
+</Aside>

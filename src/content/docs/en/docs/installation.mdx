@@ -1,0 +1,179 @@
+---
+title: Installation
+description: Install BR Utils with npm, pnpm, Yarn, Bun, Deno, Composer, pip, uv, Poetry, RubyGems or Bundler.
+---
+
+import { Tabs, TabItem, Aside, Steps } from '@astrojs/starlight/components';
+
+Pick your language, then your package manager. The examples install the umbrella package (`br-utils` / `br-utilities`), which pulls in everything for CPF and CNPJ. To install a single feature instead, see [installing only what you need](#installing-only-what-you-need).
+
+<Tabs syncKey="lang">
+  <TabItem label="JavaScript" icon="seti:javascript">
+    **Requirements:** Node.js 16+, Bun 1.0+ or any modern browser. Ships ESM, CommonJS, UMD and TypeScript types.
+
+    <Tabs syncKey="pm-js">
+      <TabItem label="npm">
+        ```sh
+        npm install br-utils
+        ```
+      </TabItem>
+      <TabItem label="pnpm">
+        ```sh
+        pnpm add br-utils
+        ```
+      </TabItem>
+      <TabItem label="Yarn">
+        ```sh
+        yarn add br-utils
+        ```
+      </TabItem>
+      <TabItem label="Bun">
+        ```sh
+        bun add br-utils
+        ```
+      </TabItem>
+      <TabItem label="Deno">
+        ```sh
+        deno add npm:br-utils
+        ```
+      </TabItem>
+      <TabItem label="CDN">
+        No build step: the UMD bundle exposes a global `brUtils`.
+
+        ```html
+        <script src="https://cdn.jsdelivr.net/npm/br-utils@3/dist/br-utils.min.js"></script>
+        <script>
+          brUtils.cpf.isValid('111.444.777-35') // true
+        </script>
+        ```
+      </TabItem>
+    </Tabs>
+
+    ```ts
+    // ES modules
+    import brUtils, { cpfFmt, cnpjVal } from 'br-utils'
+    // CommonJS
+    const brUtils = require('br-utils')
+    ```
+  </TabItem>
+
+  <TabItem label="PHP" icon="seti:php">
+    **Requirements:** PHP 8.2 or newer (tested on 8.2 – 8.5).
+
+    ```sh
+    composer require lacus/br-utils
+    ```
+
+    Composer's autoloader takes care of the rest:
+
+    ```php
+    <?php
+    require 'vendor/autoload.php';
+
+    use Lacus\BrUtils;
+    use function Lacus\BrUtils\Cpf\cpf_val;
+
+    cpf_val('111.444.777-35'); // true
+    ```
+  </TabItem>
+
+  <TabItem label="Python" icon="seti:python">
+    **Requirements:** Python 3.10 or newer (tested on 3.10 – 3.14).
+
+    <Tabs syncKey="pm-py">
+      <TabItem label="pip">
+        ```sh
+        pip install br-utilities
+        ```
+      </TabItem>
+      <TabItem label="uv">
+        ```sh
+        uv add br-utilities
+        ```
+      </TabItem>
+      <TabItem label="Poetry">
+        ```sh
+        poetry add br-utilities
+        ```
+      </TabItem>
+      <TabItem label="Pipenv">
+        ```sh
+        pipenv install br-utilities
+        ```
+      </TabItem>
+    </Tabs>
+
+    ```python
+    from br_utils import br_utils
+    from br_utils.cpf import cpf_val
+
+    cpf_val('111.444.777-35')  # True
+    ```
+
+    <Aside>The distribution is called `br-utilities`, but the import name is `br_utils`.</Aside>
+  </TabItem>
+
+  <TabItem label="Ruby" icon="seti:ruby">
+    **Requirements:** Ruby 3.1 or newer (tested on 3.1 – 4.0).
+
+    <Tabs syncKey="pm-rb">
+      <TabItem label="Bundler">
+        ```sh
+        bundle add br-utilities
+        ```
+        or add it to your `Gemfile` and run `bundle install`:
+        ```ruby
+        gem 'br-utilities'
+        ```
+      </TabItem>
+      <TabItem label="RubyGems">
+        ```sh
+        gem install br-utilities
+        ```
+      </TabItem>
+    </Tabs>
+
+    ```ruby
+    require 'br-utilities'
+
+    CpfVal.cpf_val('111.444.777-35') # => true
+    ```
+  </TabItem>
+</Tabs>
+
+## Installing only what you need
+
+Every feature is also published on its own. If you only validate CPF on a form, install just the validator:
+
+<Tabs syncKey="lang">
+  <TabItem label="JavaScript">
+    ```sh
+    npm install @lacussoft/cpf-val
+    ```
+  </TabItem>
+  <TabItem label="PHP">
+    ```sh
+    composer require lacus/cpf-val
+    ```
+  </TabItem>
+  <TabItem label="Python">
+    ```sh
+    pip install cpf-val
+    ```
+  </TabItem>
+  <TabItem label="Ruby">
+    ```sh
+    gem install cpf-val
+    ```
+  </TabItem>
+</Tabs>
+
+See [isolated vs. aggregator packages](/en/docs/packages/) for how to choose, and the per-language pages ([JavaScript](/en/docs/js/), [PHP](/en/docs/php/), [Python](/en/docs/python/), [Ruby](/en/docs/ruby/)) for every package name.
+
+## Check your installation
+
+<Steps>
+1. Install the package with one of the commands above.
+2. Run a validation on a known-good CPF, such as `111.444.777-35`. It should return `true`.
+3. Run it on `111.444.777-36`. It should return `false`, with no exception.
+</Steps>

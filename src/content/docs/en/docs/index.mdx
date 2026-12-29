@@ -1,0 +1,102 @@
+---
+title: Getting started
+description: What BR Utils is, which packages it ships, and how to make your first call in JavaScript, PHP, Python or Ruby.
+sidebar:
+  label: Getting started
+---
+
+import { Tabs, TabItem, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
+
+**BR Utils** is an open-source family of libraries for handling Brazilian data: **CPF** (individual taxpayer ID) and **CNPJ** (business tax ID) today, with more data types on the [roadmap](/en/docs/roadmap/). Each library **formats**, **validates**, **generates** and computes **check digits**, and works the same way in every language it supports.
+
+<Aside type="tip" title="Ready for the alphanumeric CNPJ">
+  Starting July 2026, the Receita Federal issues CNPJs with letters in the first 12 positions. Every BR Utils CNPJ package supports the new format and the classic numeric one. [Learn more](/en/docs/concepts/cnpj/).
+</Aside>
+
+## Why BR Utils?
+
+- **One mental model, many languages.** JavaScript/TypeScript, PHP, Python and Ruby share the same packages, options and behavior. See [parity](/en/docs/packages/#same-everywhere).
+- **Pick only what you need.** Use a tiny, single-purpose package (`cpf-val`) or the all-in-one aggregator (`br-utils`). [Isolated vs. aggregator packages](/en/docs/packages/).
+- **Safe by default.** Validators return `false` on bad input instead of throwing; formatters let you mask sensitive digits, escape HTML and URL-encode output.
+- **Typed and tested.** Full TypeScript definitions, type hints in PHP and Python, and CI on every supported runtime.
+- **MIT licensed.** Free for personal and commercial use.
+
+## Quick start
+
+Install the umbrella package for your language and call it:
+
+<Tabs syncKey="lang">
+  <TabItem label="JavaScript" icon="seti:javascript">
+    ```sh
+    npm install br-utils
+    ```
+    ```ts
+    import brUtils from 'br-utils'
+
+    brUtils.cpf.isValid('111.444.777-35')        // true
+    brUtils.cpf.format('11144477735')            // '111.444.777-35'
+    brUtils.cnpj.generate({ format: true })      // e.g. 'AB.123.CDE/0001-96'
+    ```
+  </TabItem>
+  <TabItem label="PHP" icon="seti:php">
+    ```sh
+    composer require lacus/br-utils
+    ```
+    ```php
+    <?php
+    use Lacus\BrUtils;
+
+    $utils = new BrUtils();
+    $utils->cpf->isValid('111.444.777-35');   // true
+    $utils->cpf->format('11144477735');       // '111.444.777-35'
+    $utils->cnpj->generate();                 // e.g. '1GJTR3J3XSSA96'
+    ```
+  </TabItem>
+  <TabItem label="Python" icon="seti:python">
+    ```sh
+    pip install br-utilities
+    ```
+    ```python
+    from br_utils import br_utils
+
+    br_utils.cpf.is_valid('111.444.777-35')   # True
+    br_utils.cpf.format('11144477735')        # '111.444.777-35'
+    br_utils.cnpj.generate()                  # e.g. '1GJTR3J3XSSA96'
+    ```
+  </TabItem>
+  <TabItem label="Ruby" icon="seti:ruby">
+    ```sh
+    gem install br-utilities
+    ```
+    ```ruby
+    require 'br-utilities'
+
+    BrUtils.cpf.is_valid('111.444.777-35')    # => true
+    BrUtils.cpf.format('11144477735')         # => "111.444.777-35"
+    BrUtils.cnpj.generate(format: true)       # => e.g. "AB.123.CDE/0001-55"
+    ```
+  </TabItem>
+</Tabs>
+
+## What's in the box
+
+Every language ships the same **12 packages**, layered from low-level to all-in-one:
+
+| Layer | Packages | Use it when… |
+| --- | --- | --- |
+| Umbrella aggregator | `br-utils` | You want CPF **and** CNPJ (and future types) behind one import. |
+| Domain aggregators | `cpf-utils`, `cnpj-utils` | You only deal with one document type but need several operations. |
+| Isolated | `cpf-fmt`, `cpf-gen`, `cpf-val`, `cnpj-fmt`, `cnpj-gen`, `cnpj-val` | You need exactly one operation and the smallest footprint. |
+| Check digits | `cpf-dv`, `cnpj-dv` | You are building your own logic on top of the check-digit algorithm. |
+| Internals | `utils` | Shared helpers; you never need to install it directly. |
+
+Published names vary slightly per ecosystem (for example `br-utilities` on PyPI and RubyGems). The [packages page](/en/docs/packages/#package-names) lists all of them.
+
+## Where to next
+
+<CardGrid>
+  <LinkCard title="Installation" description="Every package manager, every language." href="/en/docs/installation/" />
+  <LinkCard title="Playground" description="Try format, validate, generate and check digits in the browser." href="/en/docs/playground/cpf/" />
+  <LinkCard title="Isolated vs. aggregators" description="All the same, but different: choose the right package." href="/en/docs/packages/" />
+  <LinkCard title="How CPF and CNPJ work" description="Structure, check-digit math and the 2026 alphanumeric CNPJ." href="/en/docs/concepts/cpf/" />
+</CardGrid>
