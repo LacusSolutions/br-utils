@@ -11,7 +11,7 @@ O **CNPJ** (Cadastro Nacional da Pessoa Jurídica) identifica empresas e outras 
 
 O CNPJ tem **14 caracteres**, escritos como `00.000.000/0000-00`:
 
-```
+```text
  1 2 . A B C . 3 4 5 / 0 1 D E - 3 5
  └──── raiz (8) ────┘ └ filial ┘ └┴─ dígitos verificadores
 ```

@@ -11,7 +11,7 @@ O **CPF** (Cadastro de Pessoas Físicas) é o número de identificação do cont
 
 O CPF tem **11 dígitos**, normalmente escritos como `000.000.000-00`:
 
-```
+```text
  1 1 1 . 4 4 4 . 7 7 7 - 3 5
  └──── base (8) ───┘ │   └┴─ dígitos verificadores
                      └────── região fiscal
@@ -27,7 +27,7 @@ Os dois dígitos usam uma soma ponderada **módulo 11**.
 
 **Primeiro dígito:** multiplique os 9 primeiros dígitos pelos pesos `10, 9, 8, …, 2`, some os produtos e pegue o resto da divisão da soma por 11. Se o resto for menor que 2, o dígito é `0`; senão, é `11 − resto`.
 
-```
+```text
 dígitos  1   1   1   4   4   4   7   7   7
 pesos   10   9   8   7   6   5   4   3   2
          10 + 9 + 8 + 28 + 24 + 20 + 28 + 21 + 14 = 162
@@ -36,7 +36,7 @@ pesos   10   9   8   7   6   5   4   3   2
 
 **Segundo dígito:** mesma ideia com os 10 primeiros dígitos (incluindo o novo `3`) e pesos `11, 10, …, 2`.
 
-```
+```text
 dígitos  1   1   1   4   4   4   7   7   7   3
 pesos   11  10   9   8   7   6   5   4   3   2
          11 + 10 + 9 + 32 + 28 + 24 + 35 + 28 + 21 + 6 = 204

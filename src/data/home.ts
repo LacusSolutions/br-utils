@@ -1,37 +1,110 @@
-import type { Lang } from './site';
+import { type Lang } from './site';
 
-export type RoadmapStatus = 'done' | 'next' | 'exploring';
+export type RoadmapStatus = 'done' | 'exploring' | 'next';
 export interface RoadmapItem {
-  id: string;
-  status: RoadmapStatus;
-  name: Record<Lang, string>;
   hint: Record<Lang, string>;
+  id: string;
+  name: Record<Lang, string>;
+  status: RoadmapStatus;
 }
 
-const i = (id: string, status: RoadmapStatus, en: string, pt: string, hintEn: string, hintPt: string): RoadmapItem => ({
-  id, status, name: { en, 'pt-br': pt }, hint: { en: hintEn, 'pt-br': hintPt },
+const i = (
+  id: string,
+  status: RoadmapStatus,
+  en: string,
+  pt: string,
+  hintEn: string,
+  hintPt: string,
+): RoadmapItem => ({
+  id,
+  status,
+  name: { en, 'pt-br': pt },
+  hint: { 'en': hintEn, 'pt-br': hintPt },
 });
 
 export const ROADMAP: RoadmapItem[] = [
   i('cpf', 'done', 'CPF', 'CPF', 'Individual taxpayer ID', 'Cadastro de Pessoa Física'),
-  i('cnpj', 'done', 'CNPJ', 'CNPJ', 'Business tax ID, numeric', 'Cadastro Nacional da Pessoa Jurídica'),
-  i('cnpj-alpha', 'done', 'Alphanumeric CNPJ', 'CNPJ alfanumérico', 'New 2026 format', 'Novo formato de 2026'),
+  i(
+    'cnpj',
+    'done',
+    'CNPJ',
+    'CNPJ',
+    'Business tax ID, numeric',
+    'Cadastro Nacional da Pessoa Jurídica',
+  ),
+  i(
+    'cnpj-alpha',
+    'done',
+    'Alphanumeric CNPJ',
+    'CNPJ alfanumérico',
+    'New 2026 format',
+    'Novo formato de 2026',
+  ),
   i('cep', 'next', 'CEP', 'CEP', 'Postal code', 'Código de Endereçamento Postal'),
-  i('pis', 'next', 'PIS / PASEP / NIT', 'PIS / PASEP / NIT', 'Social security number', 'Número de inscrição social'),
-  i('titulo', 'next', 'Voter ID', 'Título de Eleitor', 'Título de Eleitor', 'Com dígitos verificadores'),
+  i(
+    'pis',
+    'next',
+    'PIS / PASEP / NIT',
+    'PIS / PASEP / NIT',
+    'Social security number',
+    'Número de inscrição social',
+  ),
+  i(
+    'titulo',
+    'next',
+    'Voter ID',
+    'Título de Eleitor',
+    'Título de Eleitor',
+    'Com dígitos verificadores',
+  ),
   i('cnh', 'next', 'CNH', 'CNH', "Driver's license", 'Carteira Nacional de Habilitação'),
   i('renavam', 'next', 'RENAVAM', 'RENAVAM', 'Vehicle registry', 'Registro de veículos'),
-  i('placa', 'next', 'License plate', 'Placa de veículo', 'Legacy and Mercosul', 'Padrão antigo e Mercosul'),
-  i('pix', 'exploring', 'PIX key', 'Chave PIX', 'Detect & validate key type', 'Detecta e valida o tipo de chave'),
-  i('boleto', 'exploring', 'Boleto', 'Boleto', 'Typeable line & barcode', 'Linha digitável e código de barras'),
-  i('ie', 'exploring', 'State registration', 'Inscrição Estadual', '27 state-specific rules', '27 regras estaduais'),
+  i(
+    'placa',
+    'next',
+    'License plate',
+    'Placa de veículo',
+    'Legacy and Mercosul',
+    'Padrão antigo e Mercosul',
+  ),
+  i(
+    'pix',
+    'exploring',
+    'PIX key',
+    'Chave PIX',
+    'Detect & validate key type',
+    'Detecta e valida o tipo de chave',
+  ),
+  i(
+    'boleto',
+    'exploring',
+    'Boleto',
+    'Boleto',
+    'Typeable line & barcode',
+    'Linha digitável e código de barras',
+  ),
+  i(
+    'ie',
+    'exploring',
+    'State registration',
+    'Inscrição Estadual',
+    '27 state-specific rules',
+    '27 regras estaduais',
+  ),
   i('rg', 'exploring', 'RG', 'RG', 'State-issued ID (varies by UF)', 'Varia por UF'),
   i('cns', 'exploring', 'CNS', 'CNS', 'National health card', 'Cartão Nacional de Saúde'),
-  i('phone', 'exploring', 'Phone numbers', 'Telefones', 'DDD + mobile/landline', 'DDD + celular/fixo'),
+  i(
+    'phone',
+    'exploring',
+    'Phone numbers',
+    'Telefones',
+    'DDD + mobile/landline',
+    'DDD + celular/fixo',
+  ),
 ];
 
 const strings = {
-  en: {
+  'en': {
     metaTitle: 'BR Utils — Brazilian data utilities for every language',
     metaDescription:
       'Format, generate and validate CPF and CNPJ (including the new alphanumeric CNPJ) with one consistent API in JavaScript, TypeScript, PHP, Python and Ruby.',
@@ -55,10 +128,26 @@ const strings = {
     featEyebrow: 'What it does',
     featTitle: 'Four verbs. Every edge case.',
     features: [
-      { k: 'format', t: 'Format', d: 'Punctuate, mask sensitive digits, escape HTML or URL-encode in one call.' },
-      { k: 'validate', t: 'Validate', d: 'Strict check-digit validation for formatted or raw input. Never throws on bad data.' },
-      { k: 'generate', t: 'Generate', d: 'Valid test data on demand: with prefix, formatted, numeric or alphanumeric.' },
-      { k: 'dv', t: 'Check digits', d: 'Compute the verifier digits yourself with the low-level dv packages.' },
+      {
+        k: 'format',
+        t: 'Format',
+        d: 'Punctuate, mask sensitive digits, escape HTML or URL-encode in one call.',
+      },
+      {
+        k: 'validate',
+        t: 'Validate',
+        d: 'Strict check-digit validation for formatted or raw input. Never throws on bad data.',
+      },
+      {
+        k: 'generate',
+        t: 'Generate',
+        d: 'Valid test data on demand: with prefix, formatted, numeric or alphanumeric.',
+      },
+      {
+        k: 'dv',
+        t: 'Check digits',
+        d: 'Compute the verifier digits yourself with the low-level dv packages.',
+      },
     ],
     parityEyebrow: 'Parity is the product',
     parityTitle: 'Learn it once. Use it everywhere.',
@@ -79,7 +168,8 @@ const strings = {
     roadExploring: 'Exploring',
     roadMore: 'See the full roadmap',
     ctaTitle: 'Built in the open, for the community.',
-    ctaText: 'Star the repos, report a bug, suggest a data type or send a pull request. Every contribution counts.',
+    ctaText:
+      'Star the repos, report a bug, suggest a data type or send a pull request. Every contribution counts.',
     ctaContribute: 'How to contribute',
     ctaIssue: 'Report an issue',
   },
@@ -107,10 +197,26 @@ const strings = {
     featEyebrow: 'O que faz',
     featTitle: 'Quatro verbos. Todos os casos de borda.',
     features: [
-      { k: 'format', t: 'Formatar', d: 'Pontue, mascare dígitos sensíveis, escape HTML ou codifique para URL em uma chamada.' },
-      { k: 'validate', t: 'Validar', d: 'Validação rigorosa dos dígitos verificadores, com ou sem máscara. Nunca lança erro por dado ruim.' },
-      { k: 'generate', t: 'Gerar', d: 'Dados de teste válidos sob demanda: com prefixo, formatados, numéricos ou alfanuméricos.' },
-      { k: 'dv', t: 'Dígitos verificadores', d: 'Calcule os dígitos verificadores você mesmo com os pacotes de baixo nível dv.' },
+      {
+        k: 'format',
+        t: 'Formatar',
+        d: 'Pontue, mascare dígitos sensíveis, escape HTML ou codifique para URL em uma chamada.',
+      },
+      {
+        k: 'validate',
+        t: 'Validar',
+        d: 'Validação rigorosa dos dígitos verificadores, com ou sem máscara. Nunca lança erro por dado ruim.',
+      },
+      {
+        k: 'generate',
+        t: 'Gerar',
+        d: 'Dados de teste válidos sob demanda: com prefixo, formatados, numéricos ou alfanuméricos.',
+      },
+      {
+        k: 'dv',
+        t: 'Dígitos verificadores',
+        d: 'Calcule os dígitos verificadores você mesmo com os pacotes de baixo nível dv.',
+      },
     ],
     parityEyebrow: 'Paridade é o produto',
     parityTitle: 'Aprenda uma vez. Use em qualquer lugar.',
@@ -131,7 +237,8 @@ const strings = {
     roadExploring: 'Em estudo',
     roadMore: 'Ver o roadmap completo',
     ctaTitle: 'Feito em código aberto, para a comunidade.',
-    ctaText: 'Dê uma estrela, reporte um bug, sugira um tipo de dado ou envie um pull request. Toda contribuição conta.',
+    ctaText:
+      'Dê uma estrela, reporte um bug, sugira um tipo de dado ou envie um pull request. Toda contribuição conta.',
     ctaContribute: 'Como contribuir',
     ctaIssue: 'Reportar um problema',
   },

@@ -1,4 +1,6 @@
-/** The same three calls in every language — used to show API parity. */
+/**
+ * The same three calls in every language — used to show API parity.
+ */
 export const PARITY_SNIPPETS = [
   {
     label: 'JavaScript',

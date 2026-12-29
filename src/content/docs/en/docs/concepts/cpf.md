@@ -11,7 +11,7 @@ The **CPF** (*Cadastro de Pessoas Físicas*) is the individual taxpayer ID issue
 
 A CPF has **11 digits**, usually written as `000.000.000-00`:
 
-```
+```text
  1 1 1 . 4 4 4 . 7 7 7 - 3 5
  └──── base (8) ───┘ │   └┴─ check digits
                      └────── fiscal region
@@ -27,7 +27,7 @@ Both digits use a **modulo 11** weighted sum.
 
 **First digit:** multiply the first 9 digits by the weights `10, 9, 8, …, 2`, add the products, and take the remainder of the sum divided by 11. If the remainder is less than 2 the digit is `0`, otherwise it is `11 − remainder`.
 
-```
+```text
 digits   1   1   1   4   4   4   7   7   7
 weights 10   9   8   7   6   5   4   3   2
          10 + 9 + 8 + 28 + 24 + 20 + 28 + 21 + 14 = 162
@@ -36,7 +36,7 @@ weights 10   9   8   7   6   5   4   3   2
 
 **Second digit:** same idea with the first 10 digits (including the new `3`) and weights `11, 10, …, 2`.
 
-```
+```text
 digits   1   1   1   4   4   4   7   7   7   3
 weights 11  10   9   8   7   6   5   4   3   2
          11 + 10 + 9 + 32 + 28 + 24 + 35 + 28 + 21 + 6 = 204

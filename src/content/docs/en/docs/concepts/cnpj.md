@@ -11,7 +11,7 @@ The **CNPJ** (*Cadastro Nacional da Pessoa Jurídica*) identifies companies and 
 
 A CNPJ has **14 characters**, written as `00.000.000/0000-00`:
 
-```
+```text
  1 2 . A B C . 3 4 5 / 0 1 D E - 3 5
  └──── root (8) ────┘ └ branch ┘ └┴─ check digits
 ```

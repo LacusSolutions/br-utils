@@ -4,11 +4,22 @@ export const DOCS_REPO = `${ORG}/br-utils`;
 export type Lang = 'en' | 'pt-br';
 export const LOCALES: Lang[] = ['pt-br', 'en'];
 
-/** The 12 packages every language ships, in dependency order. Keys are the JS folder names. */
+/**
+ * The 12 packages every language ships, in dependency order. Keys are the JS
+ * folder names.
+ */
 export const PACKAGE_KEYS = [
   'utils',
-  'cpf-dv', 'cpf-fmt', 'cpf-gen', 'cpf-val', 'cpf-utils',
-  'cnpj-dv', 'cnpj-fmt', 'cnpj-gen', 'cnpj-val', 'cnpj-utils',
+  'cpf-dv',
+  'cpf-fmt',
+  'cpf-gen',
+  'cpf-val',
+  'cpf-utils',
+  'cnpj-dv',
+  'cnpj-fmt',
+  'cnpj-gen',
+  'cnpj-val',
+  'cnpj-utils',
   'br-utils',
 ] as const;
 export type PackageKey = (typeof PACKAGE_KEYS)[number];
@@ -16,20 +27,25 @@ export type PackageKey = (typeof PACKAGE_KEYS)[number];
 export type Registry = 'npm' | 'packagist' | 'pypi' | 'rubygems';
 
 export interface Language {
-  slug: 'js' | 'php' | 'python' | 'ruby';
-  name: string;
-  icon: string;
   color: string;
-  repo: string;
-  registry: Registry;
-  registryLabel: string;
-  /** Published name per package key. */
+  icon: string;
+  name: string;
+  /**
+   * Published name per package key.
+   */
   names: Record<PackageKey, string>;
   packageUrl: (name: string) => string;
+  registry: Registry;
+  registryLabel: string;
+  repo: string;
+  slug: 'js' | 'php' | 'python' | 'ruby';
 }
 
 const same = (map: Partial<Record<PackageKey, string>> = {}, prefix = '') =>
-  Object.fromEntries(PACKAGE_KEYS.map((k) => [k, map[k] ?? `${prefix}${k}`])) as Record<PackageKey, string>;
+  Object.fromEntries(PACKAGE_KEYS.map((k) => [k, map[k] ?? `${prefix}${k}`])) as Record<
+    PackageKey,
+    string
+  >;
 
 export const LANGUAGES: Language[] = [
   {
@@ -40,7 +56,10 @@ export const LANGUAGES: Language[] = [
     repo: `${ORG}/br-utils-js`,
     registry: 'npm',
     registryLabel: 'npm',
-    names: same({ 'cpf-utils': 'cpf-utils', 'cnpj-utils': 'cnpj-utils', 'br-utils': 'br-utils' }, '@lacussoft/'),
+    names: same(
+      { 'cpf-utils': 'cpf-utils', 'cnpj-utils': 'cnpj-utils', 'br-utils': 'br-utils' },
+      '@lacussoft/',
+    ),
     packageUrl: (n) => `https://www.npmjs.com/package/${n}`,
   },
   {
@@ -62,7 +81,7 @@ export const LANGUAGES: Language[] = [
     repo: `${ORG}/br-utils-py`,
     registry: 'pypi',
     registryLabel: 'PyPI',
-    names: same({ utils: 'lacus.utils', 'br-utils': 'br-utilities' }),
+    names: same({ 'utils': 'lacus.utils', 'br-utils': 'br-utilities' }),
     packageUrl: (n) => `https://pypi.org/project/${n}/`,
   },
   {
@@ -74,7 +93,7 @@ export const LANGUAGES: Language[] = [
     registry: 'rubygems',
     registryLabel: 'RubyGems',
     names: same({
-      utils: 'lacus-utils',
+      'utils': 'lacus-utils',
       'cpf-utils': 'cpf-utilities',
       'cnpj-utils': 'cnpj-utilities',
       'br-utils': 'br-utilities',
@@ -89,28 +108,66 @@ export const PLANNED_LANGUAGES = [
   { name: 'Rust', icon: '/img/languages/rust.svg', color: '#dea584' },
 ];
 
-/** Same-slug link in the given locale. */
-export const href = (lang: Lang, path = '') => `/${lang}/${path}`.replace(/\/+$/, '') + '/';
+/**
+ * Same-slug link in the given locale.
+ */
+export const href = (lang: Lang, path = '') => `${`/${lang}/${path}`.replace(/\/+$/, '')}/`;
 
-export type Tier = 'internal' | 'isolated' | 'aggregator';
-export const PACKAGE_INFO: Record<PackageKey, { tier: Tier; en: string; pt: string }> = {
-  utils: { tier: 'internal', en: 'Shared internals (sequences, type descriptions, escaping).', pt: 'Utilitários internos compartilhados (sequências, descrição de tipos, escape).' },
-  'cpf-dv': { tier: 'isolated', en: 'Calculates CPF check digits.', pt: 'Calcula os dígitos verificadores do CPF.' },
+export type Tier = 'aggregator' | 'internal' | 'isolated';
+export const PACKAGE_INFO: Record<PackageKey, { en: string; pt: string; tier: Tier }> = {
+  'utils': {
+    tier: 'internal',
+    en: 'Shared internals (sequences, type descriptions, escaping).',
+    pt: 'Utilitários internos compartilhados (sequências, descrição de tipos, escape).',
+  },
+  'cpf-dv': {
+    tier: 'isolated',
+    en: 'Calculates CPF check digits.',
+    pt: 'Calcula os dígitos verificadores do CPF.',
+  },
   'cpf-fmt': { tier: 'isolated', en: 'Formats and masks CPF.', pt: 'Formata e mascara CPF.' },
-  'cpf-gen': { tier: 'isolated', en: 'Generates valid CPF for tests.', pt: 'Gera CPF válido para testes.' },
+  'cpf-gen': {
+    tier: 'isolated',
+    en: 'Generates valid CPF for tests.',
+    pt: 'Gera CPF válido para testes.',
+  },
   'cpf-val': { tier: 'isolated', en: 'Validates CPF.', pt: 'Valida CPF.' },
-  'cpf-utils': { tier: 'aggregator', en: 'Everything CPF in one package.', pt: 'Tudo de CPF em um só pacote.' },
-  'cnpj-dv': { tier: 'isolated', en: 'Calculates CNPJ check digits (numeric and alphanumeric).', pt: 'Calcula os dígitos verificadores do CNPJ (numérico e alfanumérico).' },
+  'cpf-utils': {
+    tier: 'aggregator',
+    en: 'Everything CPF in one package.',
+    pt: 'Tudo de CPF em um só pacote.',
+  },
+  'cnpj-dv': {
+    tier: 'isolated',
+    en: 'Calculates CNPJ check digits (numeric and alphanumeric).',
+    pt: 'Calcula os dígitos verificadores do CNPJ (numérico e alfanumérico).',
+  },
   'cnpj-fmt': { tier: 'isolated', en: 'Formats and masks CNPJ.', pt: 'Formata e mascara CNPJ.' },
-  'cnpj-gen': { tier: 'isolated', en: 'Generates valid CNPJ for tests.', pt: 'Gera CNPJ válido para testes.' },
+  'cnpj-gen': {
+    tier: 'isolated',
+    en: 'Generates valid CNPJ for tests.',
+    pt: 'Gera CNPJ válido para testes.',
+  },
   'cnpj-val': { tier: 'isolated', en: 'Validates CNPJ.', pt: 'Valida CNPJ.' },
-  'cnpj-utils': { tier: 'aggregator', en: 'Everything CNPJ in one package.', pt: 'Tudo de CNPJ em um só pacote.' },
-  'br-utils': { tier: 'aggregator', en: 'CPF + CNPJ (and future data types) in one entry point.', pt: 'CPF + CNPJ (e futuros tipos de dados) em um único ponto de entrada.' },
+  'cnpj-utils': {
+    tier: 'aggregator',
+    en: 'Everything CNPJ in one package.',
+    pt: 'Tudo de CNPJ em um só pacote.',
+  },
+  'br-utils': {
+    tier: 'aggregator',
+    en: 'CPF + CNPJ (and future data types) in one entry point.',
+    pt: 'CPF + CNPJ (e futuros tipos de dados) em um único ponto de entrada.',
+  },
 };
 
-/** Repo folder of a package (differs from the JS key in Python/Ruby). */
+/**
+ * Repo folder of a package (differs from the JS key in Python/Ruby).
+ */
 export const packageFolder = (lang: Language, key: PackageKey) =>
-  lang.registry === 'npm' || lang.registry === 'packagist' ? key : lang.names[key].replace('lacus.utils', 'utils');
+  lang.registry === 'npm' || lang.registry === 'packagist'
+    ? key
+    : lang.names[key].replace('lacus.utils', 'utils');
 // READMEs link to their pt-BR twin at the top; not every package has one, so always link the main file.
 export const readmeUrl = (lang: Language, key: PackageKey) =>
   `${lang.repo}/blob/main/packages/${packageFolder(lang, key)}/README.md`;
