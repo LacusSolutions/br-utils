@@ -23,9 +23,9 @@ bun run release   # Semantic Release (CI / maintainers only)
 
 Husky installs hooks on `bun install`:
 
-- **pre-commit** — `lint-staged` runs `eslint --fix` on staged `*.{js,cjs,mjs,ts,mts,json,jsonc,md}` files.
-- **commit-msg** — `commitlint` validates the message against Conventional Commits (`.commitlintrc`).
-- **pre-push** — runs `bun run type-check` and `bun run build`.
+- **pre-commit**: `lint-staged` runs `eslint --fix` on staged `*.{js,cjs,mjs,ts,mts,json,jsonc,md}` files.
+- **commit-msg**: `commitlint` validates the message against Conventional Commits (`.commitlintrc`).
+- **pre-push**: runs `bun run type-check` and `bun run build`.
 
 If a hook rejects your commit or push, fix the reported problem instead of bypassing it with `--no-verify`.
 
@@ -51,24 +51,19 @@ If a hook rejects your commit or push, fix the reported problem instead of bypas
 | `.github/`                                                       | Workflows (release, project dates, license years, PR author assignment) and their scripts. |
 | `eslint.config.mjs`, `.lintstagedrc`, `.commitlintrc`, `.husky/` | Linting, staged-file checks, commit-message validation and Git hooks.                      |
 | `.releaserc`, `.nvmrc`, `.bun-version`                           | Semantic Release config and Node/Bun version pins.                                         |
-| `AGENTS.md`, `.agents/`                                          | AI agent guidelines and task-specific context harnesses.                                   |
 
 ## Writing docs
 
 - Edit the Markdown under `src/content/docs/`. Update **both** `pt-br` and `en`.
 - New page: add the file in both locales with matching paths, then add its slug to `sidebar` in `astro.config.mjs`.
 - Frontmatter requires at least `title` and `description`; use `sidebar.label` for the nav label.
-- Links between pages use locale-relative paths (`/pt-br/docs/...`, `/en/docs/...`) — there is no unprefixed default locale.
+- Links between pages use locale-relative paths (`/pt-br/docs/...`, `/en/docs/...`). There is no unprefixed default locale.
 - Stats refresh on every build. Trigger a redeploy (or a scheduled deploy hook) to update them.
 - Keep `/` redirect logic and the canonical URL (`https://brutils.lacus.solutions`) intact.
 
 ## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, Git hooks, validation, code style, and the pull request process.
-
-## Agents
-
-AI agents should start with [`AGENTS.md`](AGENTS.md) for baseline rules and [`.agents/README.md`](.agents/README.md) for the catalog of task-specific context files (site architecture, docs authoring, components, design system, data & stats, CI). `.agents/` is the source of truth for task harnesses; `AGENTS.md` links to it.
 
 ## CI
 
@@ -80,11 +75,11 @@ AI agents should start with [`AGENTS.md`](AGENTS.md) for baseline rules and [`.a
 | `pr-author-assign.yml` | PR opened/reopened/synchronized | Assigns the PR author.                                                                                                                                                                            |
 | `release.yml`          | Push to `main` + manual         | Runs **semantic-release** (`.releaserc`): analyzes Conventional Commits, tags the release and creates a GitHub Release. First release is `v1.0.0`.                                                |
 
-The project-dates workflow lives only in this repository so a single job covers the whole organization Project — do not copy it into language repos.
+The project-dates workflow lives only in this repository so a single job covers the whole organization Project. Do not copy it into language repos.
 
 ## Releases
 
 - Versioning uses **semantic-release** (`.releaserc`): `feat` → minor, `fix`/`docs`/`chore`/`ci`/`style`/`refactor`/`perf`/`test` → patch, `BREAKING CHANGE` → major.
 - `release.yml` runs `bun run release` on every push to `main` (or manually via `workflow_dispatch`), using Node from `.nvmrc` and Bun from `.bun-version`.
-- The package is private — nothing is published to npm; releases are GitHub Releases/tags plus the Vercel deployment to <https://brutils.lacus.solutions>.
+- The package is private; nothing is published to npm. Releases are GitHub Releases/tags plus the Vercel deployment to <https://brutils.lacus.solutions>.
 - Do not bump `version` in `package.json` or create release tags by hand; semantic-release owns them.
