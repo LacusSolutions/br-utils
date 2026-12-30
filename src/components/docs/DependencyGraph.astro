@@ -1,12 +1,12 @@
 ---
-/** utils → *-dv → *-{fmt,gen,val} → *-utils → br-utils, drawn as layered rows. */
+/** commons → *-dv → *-{fmt,gen,val} → *-utils → br-utils, drawn as layered rows. */
 const en = Astro.locals.starlightRoute.locale === 'en';
 const rows = [
   { label: en ? 'Umbrella aggregator' : 'Agregador geral', items: ['br-utils'], tone: 'agg' },
   { label: en ? 'Domain aggregators' : 'Agregadores por domínio', items: ['cpf-utils', 'cnpj-utils'], tone: 'agg' },
   { label: en ? 'Isolated: one job each' : 'Isolados: uma tarefa cada', items: ['cpf-fmt', 'cpf-gen', 'cpf-val', 'cnpj-fmt', 'cnpj-gen', 'cnpj-val'], tone: 'iso' },
   { label: en ? 'Isolated: check digits' : 'Isolados: dígitos verificadores', items: ['cpf-dv', 'cnpj-dv'], tone: 'iso' },
-  { label: en ? 'Shared internals' : 'Internos compartilhados', items: ['utils'], tone: 'int' },
+  { label: en ? 'Shared internals' : 'Internos compartilhados', items: ['commons'], tone: 'int' },
 ];
 ---
 

@@ -139,7 +139,7 @@ const dependencyGraph = (lang: Lang): string => {
     [labels.domain, ['cpf-utils', 'cnpj-utils']],
     [labels.iso, ['cpf-fmt', 'cpf-gen', 'cpf-val', 'cnpj-fmt', 'cnpj-gen', 'cnpj-val']],
     [labels.dv, ['cpf-dv', 'cnpj-dv']],
-    [labels.internal, ['utils']],
+    [labels.internal, ['commons']],
   ];
 
   return rows

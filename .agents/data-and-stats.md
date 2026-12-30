@@ -17,13 +17,13 @@ All structured site content lives in `src/data/`. Components and docs read from 
 
 - `ORG`, `DOCS_REPO` — GitHub org and docs repo URLs.
 - `Lang` (`'en' | 'pt-br'`), `LOCALES` (`['pt-br', 'en']`).
-- `PACKAGE_KEYS` — the 12 package keys in dependency order: `utils`, `cpf-dv/fmt/gen/val/utils`, `cnpj-dv/fmt/gen/val/utils`, `br-utils`.
+- `PACKAGE_KEYS` — the 12 package keys in dependency order: `commons`, `cpf-dv/fmt/gen/val/utils`, `cnpj-dv/fmt/gen/val/utils`, `br-utils`.
 - `Registry`: `'npm' | 'packagist' | 'pypi' | 'rubygems'`.
 - `LANGUAGES`: `js`, `php`, `python`, `ruby` with `name`, `icon`, `color`, `repo`, `registry`, `registryLabel`, published `names` per key, and `packageUrl(name)`.
-  - Naming patterns via `same(map, prefix)`: JS prefix `@lacussoft/` (exceptions: `cpf-utils`, `cnpj-utils`, `br-utils` unprefixed), PHP prefix `lacus/`, Python overrides `utils → lacus.utils`, `br-utils → br-utilities`, Ruby overrides `utils → lacus-utils`, `cpf-utils → cpf-utilities`, `cnpj-utils → cnpj-utilities`, `br-utils → br-utilities`.
+  - Naming patterns via `same(map, prefix)`: JS prefix `@lacussoft/` (exceptions: `commons → @lacussoft/br-utils-commons`, `cpf-utils`, `cnpj-utils`, `br-utils` unprefixed), PHP prefix `lacus/` (exception: `commons → lacus/br-utils-commons`), Python overrides `commons → br-utils-commons`, `br-utils → br-utilities`, Ruby overrides `commons → br-utils-commons`, `cpf-utils → cpf-utilities`, `cnpj-utils → cnpj-utilities`, `br-utils → br-utilities`.
 - `PLANNED_LANGUAGES`: Java/Kotlin, Go, Rust (coming soon; icons only, no docs/registry).
 - `PACKAGE_INFO`: per key `{ tier: 'internal' | 'isolated' | 'aggregator', en, pt }` descriptions.
-- Helpers: `href(lang, path)` builds locale-relative links (`/en/docs/.../`); `packageFolder(lang, key)` maps key → repo folder (differs for Python/Ruby); `readmeUrl(lang, key)` links to the package README on GitHub.
+- Helpers: `href(lang, path)` builds locale-relative links (`/en/docs/.../`); `packageFolder(lang, key)` maps key → repo folder (`commons` in every language; Python/Ruby otherwise use the published name); `readmeUrl(lang, key)` links to the package README on GitHub.
 
 **When changing package data**, keep in sync:
 

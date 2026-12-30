@@ -10,7 +10,7 @@ export const LOCALES: Lang[] = ['pt-br', 'en'];
  * folder names.
  */
 export const PACKAGE_KEYS = [
-  'utils',
+  'commons',
   'cpf-dv',
   'cpf-fmt',
   'cpf-gen',
@@ -61,7 +61,12 @@ export const LANGUAGES: Language[] = [
     registry: 'npm',
     registryLabel: 'npm',
     names: same(
-      { 'cpf-utils': 'cpf-utils', 'cnpj-utils': 'cnpj-utils', 'br-utils': 'br-utils' },
+      {
+        'commons': '@lacussoft/br-utils-commons',
+        'cpf-utils': 'cpf-utils',
+        'cnpj-utils': 'cnpj-utils',
+        'br-utils': 'br-utils',
+      },
       '@lacussoft/',
     ),
     packageUrl: (n) => `https://www.npmjs.com/package/${n}`,
@@ -74,7 +79,7 @@ export const LANGUAGES: Language[] = [
     repo: `${ORG}/br-utils-php`,
     registry: 'packagist',
     registryLabel: 'Packagist',
-    names: same({}, 'lacus/'),
+    names: same({ commons: 'lacus/br-utils-commons' }, 'lacus/'),
     packageUrl: (n) => `https://packagist.org/packages/${n}`,
   },
   {
@@ -85,7 +90,7 @@ export const LANGUAGES: Language[] = [
     repo: `${ORG}/br-utils-py`,
     registry: 'pypi',
     registryLabel: 'PyPI',
-    names: same({ 'utils': 'lacus.utils', 'br-utils': 'br-utilities' }),
+    names: same({ 'commons': 'br-utils-commons', 'br-utils': 'br-utilities' }),
     packageUrl: (n) => `https://pypi.org/project/${n}/`,
   },
   {
@@ -97,7 +102,7 @@ export const LANGUAGES: Language[] = [
     registry: 'rubygems',
     registryLabel: 'RubyGems',
     names: same({
-      'utils': 'lacus-utils',
+      'commons': 'br-utils-commons',
       'cpf-utils': 'cpf-utilities',
       'cnpj-utils': 'cnpj-utilities',
       'br-utils': 'br-utilities',
@@ -119,10 +124,10 @@ export const href = (lang: Lang, path = ''): string => `${`/${lang}/${path}`.rep
 
 export type Tier = 'aggregator' | 'internal' | 'isolated';
 export const PACKAGE_INFO: Record<PackageKey, { en: string; pt: string; tier: Tier }> = {
-  'utils': {
+  'commons': {
     tier: 'internal',
-    en: 'Shared internals (sequences, type descriptions, escaping).',
-    pt: 'Utilitários internos compartilhados (sequências, descrição de tipos, escape).',
+    en: 'Shared internals for BR Utils packages (sequences, type descriptions, escaping).',
+    pt: 'Utilitários internos compartilhados entre os pacotes BR Utils (sequências, descrição de tipos, escape).',
   },
   'cpf-dv': {
     tier: 'isolated',
@@ -166,12 +171,15 @@ export const PACKAGE_INFO: Record<PackageKey, { en: string; pt: string; tier: Ti
 };
 
 /**
- * Repo folder of a package (differs from the JS key in Python/Ruby).
+ * Repo folder of a package. The foundation package lives in `commons` in every
+ * language; Python/Ruby folders otherwise follow their published names.
  */
 export const packageFolder = (lang: Language, key: PackageKey): string =>
-  lang.registry === 'npm' || lang.registry === 'packagist'
-    ? key
-    : lang.names[key].replace('lacus.utils', 'utils');
+  key === 'commons'
+    ? 'commons'
+    : lang.registry === 'npm' || lang.registry === 'packagist'
+      ? key
+      : lang.names[key];
 // READMEs link to their pt-BR twin at the top; not every package has one, so always link the main file.
 export const readmeUrl = (lang: Language, key: PackageKey): string =>
   `${lang.repo}/blob/main/packages/${packageFolder(lang, key)}/README.md`;
